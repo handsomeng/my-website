@@ -1,67 +1,78 @@
-# 🎨 基于 Figma 设计稿的设计系统
+# 王蒙 - HandsoMeng 个人主页
 
-一个完整的设计系统项目，基于 Figma MCP 深度解析设计稿，提取 Design Tokens 并构建可复用组件库。
+> 独立开发者 & 自媒体 & 互联网增长专家的个人作品集网站
 
-## ✨ 特性
+## 🎯 项目概览
 
-- 🎯 **完整设计系统**: 15+ UI 组件，50+ 设计 tokens
-- 📱 **响应式设计**: 100% 移动端适配
-- ⚡ **现代技术栈**: Vite + React + TailwindCSS v4 + Framer Motion
-- 🎭 **动画效果**: 流畅的交互动画和微交互
-- 🧩 **模块化设计**: 易于扩展和维护
-- 📖 **完整文档**: 代码示例和使用指南
+基于现代 Web 技术栈构建的个人主页，展示个人信息、工作经历、项目作品和服务内容。
 
-## 🛠 技术栈
+## ✨ 核心功能
 
-- **构建工具**: Vite 5.4+
-- **前端框架**: React 18+
-- **样式系统**: TailwindCSS v4 + Tailwind Variants
-- **动画库**: Framer Motion
-- **图标库**: Lucide React + React Icons
-- **类型检查**: JSDoc + ESLint
+### 📱 主要模块
+- **个人简介** - 头像展示、个人标签、位置信息
+- **工作经历** - 2019-2025年职业发展时间线
+- **项目作品** - AI产品、移动应用、自媒体三大类别
+- **服务项目** - 从1v1咨询到企业级代运营的完整服务体系
+- **智能联系** - 悬停显示联系信息，支持文字选择复制
+- **联系表单** - 邮件发送功能
 
-## 📦 项目结构
+### 🎨 设计特色
+- **小而美的卡片设计** - 统一的高度和按钮对齐
+- **流畅动画体验** - Framer Motion 驱动的交互效果
+- **响应式布局** - 完美适配移动端和桌面端
+- **深色主题** - 基于设计系统的配色方案
 
+## 🛠️ 技术栈
+
+### 前端框架
+- **React 18.3.1** - 现代化 UI 库
+- **Vite 5.4.8** - 快速构建工具
+- **TailwindCSS v4.1.13** - 原子化 CSS 框架
+
+### 组件库
+- **Framer Motion 12.23.21** - 动画和交互
+- **Lucide React 0.544.0** - 图标库
+- **React Icons 5.5.0** - 扩展图标
+
+### 工具链
+- **ESLint** - 代码质量检查
+- **Tailwind Merge** - 样式冲突处理
+- **Tailwind Variants** - 组件变体管理
+
+## 🚀 部署配置
+
+### Cloudflare Pages 优化
+- **Node.js 版本**: 18.17.0 (通过 .nvmrc 固定)
+- **构建命令**: `npm run build`
+- **输出目录**: `dist`
+- **专用构建脚本**: `npm run build:cf`
+
+### 安全配置
 ```
-src/
-├── design-system/          # 设计系统核心
-│   ├── components/         # UI 组件
-│   │   ├── Button.jsx     # 按钮组件
-│   │   ├── Input.jsx      # 输入框组件
-│   │   ├── Card.jsx       # 卡片组件
-│   │   └── index.js       # 组件导出
-│   ├── tokens/            # 设计 tokens
-│   │   ├── colors.js      # 颜色系统
-│   │   ├── spacing.js     # 间距系统
-│   │   ├── typography.js  # 字体系统
-│   │   └── index.js       # tokens 导出
-│   ├── hooks/             # 实用 hooks
-│   │   ├── useMediaQuery.js
-│   │   └── index.js
-│   └── index.js           # 设计系统统一导出
-├── components/            # 展示组件
-│   ├── TokensDisplay.jsx  # 设计 tokens 展示
-│   ├── ComponentsShowcase.jsx  # 组件库演示
-│   ├── AnimationShowcase.jsx   # 动画效果展示
-│   ├── IconsShowcase.jsx       # 图标系统展示
-│   └── CodeShowcase.jsx        # 代码示例展示
-├── App.jsx                # 主应用组件
-└── main.jsx              # 应用入口
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
 
-## 🚀 快速开始
+## 📦 快速开始
+
+### 环境要求
+- Node.js >= 18.17.0
+- npm >= 9.6.7
 
 ### 安装依赖
 ```bash
 npm install
 ```
 
-### 开发模式
+### 开发环境
 ```bash
 npm run dev
 ```
+访问 http://localhost:5173
 
-### 构建项目
+### 生产构建
 ```bash
 npm run build
 ```
@@ -71,124 +82,62 @@ npm run build
 npm run preview
 ```
 
-## 📚 使用指南
+## 📂 项目结构
 
-### 导入组件
-```jsx
-import { Button, Input, Card } from './design-system';
-
-// 使用组件
-<Button variant="primary" size="md">
-  点击按钮
-</Button>
+```
+src/
+├── design-system/          # 设计系统组件
+│   ├── components/         # UI 组件 (Button, Card, Input)
+│   ├── hooks/             # 响应式 hooks
+│   └── tokens/            # 设计令牌 (颜色、字体、间距)
+├── portfolio/             # 个人主页模块
+│   └── sections/          # 页面区块组件
+│       ├── BioHeader.jsx      # 个人简介
+│       ├── ResumeTimeline.jsx # 工作经历
+│       ├── PortfolioGallery.jsx # 项目作品
+│       ├── ServicesSection.jsx # 服务项目
+│       ├── SocialStrip.jsx    # 联系方式
+│       ├── ContactSection.jsx # 联系表单
+│       └── GlobalFooter.jsx   # 页面页脚
+└── AppPortfolio.jsx       # 主应用入口
 ```
 
-### 使用设计 tokens
-```jsx
-import { tokens } from './design-system';
+## 🎨 设计系统
 
-const styles = {
-  backgroundColor: tokens.colors.primary.codGray,
-  padding: tokens.spacing.md,
-  fontSize: tokens.typography.fontSize.lg
-};
-```
+### 色彩系统
+- **主色调**: #E9EBDF (浅色文字)
+- **次要色**: #CBCCC4 (中性文字)
+- **辅助色**: #8B867F (次要文字)
+- **背景色**: #242424 (深色背景)
+- **边框色**: #433E38 (分割线)
+- **强调色**: #0E352C (绿色强调)
 
-### 使用响应式 hooks
-```jsx
-import { useIsMobile, useIsDesktop } from './design-system';
+### 字体系统
+- **主字体**: Inter
+- **字重**: 300 (Light), 400 (Regular), 500 (Medium)
+- **字号**: 11px - 1.125rem (响应式)
 
-function ResponsiveComponent() {
-  const isMobile = useIsMobile();
-  const isDesktop = useIsDesktop();
-  
-  return (
-    <div>
-      {isMobile && <MobileLayout />}
-      {isDesktop && <DesktopLayout />}
-    </div>
-  );
-}
-```
+## 📱 联系信息
 
-## 🎨 设计系统组件
+- **公众号**: 蒙在鼓里
+- **微信**: DamonWang1993
+- **即刻**: HandsoMeng
+- **邮箱**: martinwm2011@hotmail.com
 
-### Button 组件
-- **变体**: primary, secondary, accent, ghost
-- **尺寸**: sm, md, lg
-- **状态**: loading, disabled
-- **功能**: 图标支持、全宽选项
+## 📝 更新日志
 
-### Input 组件
-- **类型**: text, email, password 等
-- **状态**: default, success, error
-- **功能**: 图标支持、验证提示、帮助文本
+### v1.1.0 (2025-09-25)
+- 🐛 修复 Cloudflare Pages 构建失败问题
+- ⚡ 优化构建配置和依赖管理
+- 🔒 增强网站安全性配置
+- 📦 添加环境版本固定
 
-### Card 组件
-- **变体**: default, elevated, outlined
-- **尺寸**: sm, md, lg
-- **功能**: 悬停效果、交互状态
+### v1.0.0 (2025-09-25)
+- ✨ 完成个人主页核心功能开发
+- 🎨 实现设计系统统一规范
+- 📱 智能联系方式交互功能
+- 🚀 响应式布局和动画效果
 
-## 🎯 部署选项
+## 📄 许可证
 
-### 1. Vercel 部署 (推荐)
-```bash
-# 安装 Vercel CLI
-npm i -g vercel
-
-# 部署项目
-vercel --prod
-```
-
-### 2. Netlify 部署
-```bash
-# 构建项目
-npm run build
-
-# 上传 dist 目录到 Netlify
-```
-
-### 3. GitHub Pages 部署
-```bash
-# 设置 base 路径
-# 在 vite.config.js 中添加: base: '/your-repo-name/'
-
-npm run build
-# 上传 dist 目录到 gh-pages 分支
-```
-
-### 4. 自定义服务器
-```bash
-# 构建项目
-npm run build
-
-# 将 dist 目录内容部署到 Web 服务器
-```
-
-## 🔧 配置说明
-
-### Vite 配置
-- 已配置 TailwindCSS v4 插件
-- 优化了构建输出
-- 设置了 CSP 安全策略
-
-### ESLint 配置
-- React 相关规则
-- 代码质量检查
-- 自动格式化支持
-
-## 📊 项目统计
-
-- 📦 构建大小: 352KB (gzipped: 112KB)
-- 🎨 UI 组件: 15+
-- 🎯 设计 tokens: 50+
-- 📱 响应式支持: 100%
-- ✨ 动画效果: 丰富的微交互
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request 来改进这个设计系统！
-
-## 📄 License
-
-MIT License
+© 2025 王蒙 (HandsoMeng) - 保留所有权利
