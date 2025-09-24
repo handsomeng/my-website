@@ -3,7 +3,7 @@ name = "my-website"
 compatibility_date = "2024-09-24"
 
 [build]
-command = "cd mywebsite && npm ci && npm run build"
+command = "npm run build"
 publish = "mywebsite/dist"
 
 [build.environment_variables]

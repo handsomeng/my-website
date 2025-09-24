@@ -1,0 +1,14 @@
+{
+  "name": "my-website-root",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "cd mywebsite && npm install && npm run build",
+    "dev": "cd mywebsite && npm run dev",
+    "preview": "cd mywebsite && npm run preview"
+  },
+  "workspaces": [
+    "mywebsite"
+  ]
+}
