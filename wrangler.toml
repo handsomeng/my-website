@@ -7,7 +7,7 @@ command = "npm run build"
 publish = "mywebsite/dist"
 
 [build.environment_variables]
-NODE_VERSION = "18.17.0"
+NODE_VERSION = "18.18.0"
 NPM_VERSION = "9.6.7"
 
 # 如果构建失败，可以尝试这些替代命令
