@@ -1,10 +1,10 @@
 # Cloudflare Pages 配置文件
 name = "my-website"
 compatibility_date = "2024-09-24"
+pages_build_output_dir = "mywebsite/dist"
 
 [build]
 command = "npm run build"
-publish = "mywebsite/dist"
 
 [build.environment_variables]
 NODE_VERSION = "18.18.0"
