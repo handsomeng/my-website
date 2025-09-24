@@ -3,8 +3,8 @@ name = "my-website"
 compatibility_date = "2024-09-24"
 
 [build]
-command = "npm run build"
-publish = "dist"
+command = "cd mywebsite && npm ci && npm run build"
+publish = "mywebsite/dist"
 
 [build.environment_variables]
 NODE_VERSION = "18.17.0"
