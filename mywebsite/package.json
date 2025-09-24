@@ -36,6 +36,7 @@
     "vite": "^5.4.8"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.52.2"
+    "@rollup/rollup-linux-x64-gnu": "^4.52.2",
+    "lightningcss-linux-x64-gnu": "^1.30.1"
   }
 }

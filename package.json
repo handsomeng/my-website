@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "cd mywebsite && rm -rf node_modules package-lock.json && npm install --legacy-peer-deps && npm install @rollup/rollup-linux-x64-gnu --save-optional && npm run build",
+    "build": "cd mywebsite && rm -rf node_modules package-lock.json && npm install --legacy-peer-deps && npm install @rollup/rollup-linux-x64-gnu lightningcss-linux-x64-gnu --save-optional && npm run build",
     "dev": "cd mywebsite && npm run dev",
     "preview": "cd mywebsite && npm run preview"
   },
