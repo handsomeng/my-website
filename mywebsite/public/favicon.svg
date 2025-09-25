@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- 深色背景 -->
+  <rect width="32" height="32" fill="#242424" rx="6"/>
+  
+  <!-- 字母 G (郭) -->
+  <text x="16" y="22" 
+        font-family="Inter, -apple-system, sans-serif" 
+        font-size="18" 
+        font-weight="600" 
+        text-anchor="middle" 
+        fill="#E9EBDF">G</text>
+  
+  <!-- 装饰性边框 -->
+  <rect width="32" height="32" fill="none" stroke="#433E38" stroke-width="1" rx="6"/>
+</svg>
