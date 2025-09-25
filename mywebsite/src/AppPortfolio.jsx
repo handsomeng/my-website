@@ -10,7 +10,7 @@ function AppPortfolio() {
   const personalInfo = {
     name: "郭瀚森",
     tagline: "独立开发者 & 自媒体 & 互联网增长专家",
-    avatarSrc: "/images/avatar.jpg", // 使用真实头像
+    avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
     email: "martinwm2011@hotmail.com",
     location: "银湖 · 杭州 · 北京"
   };
