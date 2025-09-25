@@ -91,7 +91,7 @@ export const Navigation = ({ className = "" }) => {
               color: '#E9EBDF'
             }}
           >
-            王蒙
+            郭瀚森
           </h1>
         </motion.div>
 

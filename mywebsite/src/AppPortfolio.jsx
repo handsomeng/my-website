@@ -8,7 +8,7 @@ import { PortfolioApp } from './portfolio';
 function AppPortfolio() {
   // 个人信息配置
   const personalInfo = {
-    name: "王蒙",
+    name: "郭瀚森",
     tagline: "独立开发者 & 自媒体 & 互联网增长专家",
     avatarSrc: "/images/avatar.jpg", // 使用真实头像
     email: "martinwm2011@hotmail.com",
@@ -173,7 +173,7 @@ function AppPortfolio() {
 
   // 版权信息
   const footerInfo = {
-    copyright: "© 2025 王蒙",
+    copyright: "© 2025 郭瀚森",
     beianInfo: "" // 暂无备案信息
   };
 

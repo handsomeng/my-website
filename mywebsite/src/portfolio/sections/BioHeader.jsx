@@ -264,7 +264,7 @@ export const BioHeader = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4 }}
               >
-                被你抓到了，郭瀚森也是我
+                被你抓到了，王蒙也是我
               </motion.p>
               
               {/* 关闭提示 */}

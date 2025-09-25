@@ -6,6 +6,7 @@ import {
   Zap,
   Phone
 } from 'lucide-react';
+import { useIsMobile } from '../../design-system';
 
 /**
  * FloatingSocial - 右侧悬浮联系方式
@@ -15,6 +16,7 @@ export const FloatingSocial = ({
   socialLinks = [],
   className = ""
 }) => {
+  const isMobile = useIsMobile();
   const [isExpanded, setIsExpanded] = useState(false);
   const [hoveredQrCode, setHoveredQrCode] = useState(null); // 当前悬浮显示的二维码
 
@@ -82,11 +84,13 @@ export const FloatingSocial = ({
 
   const containerVariants = {
     collapsed: {
-      width: 60,
+      width: isMobile ? "100%" : 60,
+      height: isMobile ? 60 : "auto",
       transition: { duration: 0.2, ease: "easeInOut" }
     },
     expanded: {
-      width: 280,
+      width: isMobile ? "100%" : 280,
+      height: "auto",
       transition: { duration: 0.25, ease: "easeOut" }
     }
   };
@@ -127,37 +131,44 @@ export const FloatingSocial = ({
   return (
     <>
       <motion.div
-        className={`fixed right-6 top-1/2 -translate-y-1/2 z-40 ${className}`}
-        initial={{ opacity: 0, x: 100 }}
-        animate={{ opacity: 1, x: 0 }}
+        className={`fixed z-40 ${
+          isMobile 
+            ? 'bottom-6 right-4 left-4' 
+            : 'right-6 top-1/2 -translate-y-1/2'
+        } ${className}`}
+        initial={{ opacity: 0, x: isMobile ? 0 : 100, y: isMobile ? 100 : 0 }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration: 0.6, delay: 1 }}
-        onMouseEnter={() => setIsExpanded(true)}
-        onMouseLeave={() => setIsExpanded(false)}
+        onMouseEnter={() => !isMobile && setIsExpanded(true)}
+        onMouseLeave={() => !isMobile && setIsExpanded(false)}
+        onClick={() => isMobile && setIsExpanded(!isExpanded)}
       >
       <motion.div
         className="bg-[#242424]/95 backdrop-blur-md border border-[#433E38] rounded-2xl shadow-2xl overflow-hidden"
         variants={containerVariants}
         animate={isExpanded ? "expanded" : "collapsed"}
       >
-        <div className="p-4">
-          {/* 标题 - 始终显示 */}
-          <div className="text-center mb-4">
-            <motion.h3
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 400,
-                fontSize: '11px',
-                lineHeight: 1.3,
-                letterSpacing: '0.01em',
-                color: '#8B867F',
-                textTransform: 'uppercase'
-              }}
-            >
-              与我连接
-            </motion.h3>
-          </div>
+        <div className={`${isMobile && !isExpanded ? 'p-2' : 'p-4'}`}>
+          {/* 标题 - 展开时或桌面端显示 */}
+          {(isExpanded || !isMobile) && (
+            <div className="text-center mb-4">
+              <motion.h3
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                style={{
+                  fontFamily: 'Inter, sans-serif',
+                  fontWeight: 400,
+                  fontSize: '11px',
+                  lineHeight: 1.3,
+                  letterSpacing: '0.01em',
+                  color: '#8B867F',
+                  textTransform: 'uppercase'
+                }}
+              >
+                与我连接
+              </motion.h3>
+            </div>
+          )}
 
           {/* 联系方式列表 */}
           <div className="space-y-3">
@@ -220,8 +231,8 @@ export const FloatingSocial = ({
                 ))}
               </AnimatePresence>
             ) : (
-              // 收缩状态 - 只显示图标
-              <div className="space-y-2">
+              // 收缩状态 - 移动端横向排列，桌面端纵向排列
+              <div className={`${isMobile ? 'flex justify-center space-x-3' : 'space-y-2'}`}>
                 {linksToShow.slice(0, 4).map((link, index) => (
                   <motion.div
                     key={link.name}
@@ -291,27 +302,35 @@ export const FloatingSocial = ({
       <AnimatePresence>
         {hoveredQrCode && (
           <motion.div
-            className="fixed right-80 top-1/2 -translate-y-1/2 z-50"
-            initial={{ opacity: 0, x: 20, scale: 0.9 }}
+            className={`fixed z-50 ${
+              isMobile 
+                ? 'inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm'
+                : 'right-80 top-1/2 -translate-y-1/2'
+            }`}
+            initial={{ opacity: 0, x: isMobile ? 0 : 20, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 20, scale: 0.9 }}
+            exit={{ opacity: 0, x: isMobile ? 0 : 20, scale: 0.9 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
+            onClick={() => isMobile && setHoveredQrCode(null)}
           >
             <motion.div 
-              className="bg-[#242424] border border-[#433E38] rounded-2xl shadow-2xl overflow-hidden backdrop-blur-md"
+              className={`bg-[#242424] border border-[#433E38] rounded-2xl shadow-2xl overflow-hidden backdrop-blur-md ${
+                isMobile ? 'mx-6 max-w-xs' : ''
+              }`}
               style={{
                 boxShadow: '0 25px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(233, 235, 223, 0.1)'
               }}
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: isMobile ? 1 : 1.02 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              onClick={(e) => e.stopPropagation()}
             >
               {/* 二维码图片区域 */}
-              <div className="p-4 bg-[#151515] border-b border-[#433E38]">
+              <div className={`bg-[#151515] border-b border-[#433E38] ${isMobile ? 'p-3' : 'p-4'}`}>
                 <div className="bg-white rounded-xl p-2 shadow-inner">
                   <img 
                     src={hoveredQrCode}
                     alt="扫描二维码"
-                    className="w-40 h-40 object-cover rounded-lg"
+                    className={`object-cover rounded-lg ${isMobile ? 'w-32 h-32' : 'w-40 h-40'}`}
                     style={{
                       imageRendering: 'crisp-edges'
                     }}
@@ -320,13 +339,13 @@ export const FloatingSocial = ({
               </div>
               
               {/* 提示文字区域 */}
-              <div className="p-4">
+              <div className={`${isMobile ? 'p-3' : 'p-4'}`}>
                 <p 
                   className="text-center mb-2"
                   style={{
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 400,
-                    fontSize: '13px',
+                    fontSize: isMobile ? '12px' : '13px',
                     lineHeight: 1.3,
                     letterSpacing: '0.01em',
                     color: '#E9EBDF'
@@ -339,7 +358,7 @@ export const FloatingSocial = ({
                   style={{
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 400,
-                    fontSize: '11px',
+                    fontSize: isMobile ? '10px' : '11px',
                     lineHeight: 1.3,
                     letterSpacing: '0.01em',
                     color: '#8B867F',
@@ -348,6 +367,21 @@ export const FloatingSocial = ({
                 >
                   QR Code
                 </p>
+                {isMobile && (
+                  <p 
+                    className="text-center mt-2"
+                    style={{
+                      fontFamily: 'Inter, sans-serif',
+                      fontWeight: 400,
+                      fontSize: '10px',
+                      lineHeight: 1.3,
+                      letterSpacing: '0.01em',
+                      color: '#8B867F'
+                    }}
+                  >
+                    点击任意地方关闭
+                  </p>
+                )}
               </div>
             </motion.div>
           </motion.div>

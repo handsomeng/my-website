@@ -61,7 +61,7 @@ export const GlobalFooter = ({
                   color: '#E9EBDF'
                 }}
               >
-                王蒙
+                郭瀚森
               </h3>
               <p 
                 className="mb-4"
