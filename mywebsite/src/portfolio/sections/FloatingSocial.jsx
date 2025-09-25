@@ -185,14 +185,29 @@ export const FloatingSocial = ({
                     exit="hidden"
                     custom={index}
                     whileHover={{ x: 4, scale: 1.02 }}
-                    onClick={() => handleContactClick(link)}
+                    onClick={(e) => {
+                      if (isMobile && link.qrCode) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // 添加小延迟避免事件冲突
+                        setTimeout(() => {
+                          setHoveredQrCode(link.qrCode);
+                        }, 50);
+                      } else if (isMobile && !link.qrCode) {
+                        handleContactClick(link);
+                      } else if (!isMobile) {
+                        handleContactClick(link);
+                      }
+                    }}
                     onMouseEnter={() => {
-                      if (link.qrCode) {
+                      if (!isMobile && link.qrCode) {
                         setHoveredQrCode(link.qrCode);
                       }
                     }}
                     onMouseLeave={() => {
-                      setHoveredQrCode(null);
+                      if (!isMobile) {
+                        setHoveredQrCode(null);
+                      }
                     }}
                   >
                     <div className="w-8 h-8 rounded-lg bg-[#151515] flex items-center justify-center flex-shrink-0">
@@ -250,14 +265,29 @@ export const FloatingSocial = ({
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     title={link.description}
-                    onClick={() => handleContactClick(link)}
+                    onClick={(e) => {
+                      if (isMobile && link.qrCode) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // 添加小延迟避免事件冲突
+                        setTimeout(() => {
+                          setHoveredQrCode(link.qrCode);
+                        }, 50);
+                      } else if (isMobile && !link.qrCode) {
+                        handleContactClick(link);
+                      } else if (!isMobile) {
+                        handleContactClick(link);
+                      }
+                    }}
                     onMouseEnter={() => {
-                      if (link.qrCode) {
+                      if (!isMobile && link.qrCode) {
                         setHoveredQrCode(link.qrCode);
                       }
                     }}
                     onMouseLeave={() => {
-                      setHoveredQrCode(null);
+                      if (!isMobile) {
+                        setHoveredQrCode(null);
+                      }
                     }}
                   >
                     {renderIcon(link.icon, 14)}
