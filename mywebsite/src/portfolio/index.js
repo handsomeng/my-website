@@ -4,12 +4,13 @@ export { sections } from './sections/index.js';
 
 // 重新导出各个section组件，方便单独使用
 export {
+  Navigation,
+  FloatingSocial,
   AvatarHero,
   BioHeader,
-  SocialStrip,
   ResumeTimeline,
   PortfolioGallery,
-  ContactSection,
+  ServicesSection,
   GlobalFooter
 } from './sections/index.js';
 

@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
+  Navigation,
+  FloatingSocial,
   BioHeader,
-  SocialStrip,
   ResumeTimeline,
   PortfolioGallery,
   ServicesSection,
-  ContactSection,
   GlobalFooter
 } from './sections';
 
@@ -39,9 +39,6 @@ export const PortfolioApp = ({
     beianInfo: "京ICP备12345678号"
   },
   
-  // 联系表单提交处理
-  onContactSubmit,
-  
   className = ""
 }) => {
   // 页面加载动画配置
@@ -63,37 +60,42 @@ export const PortfolioApp = ({
       initial="initial"
       animate="animate"
     >
+      {/* 顶部导航栏 */}
+      <Navigation />
+
+      {/* 右侧悬浮联系方式 */}
+      <FloatingSocial socialLinks={socialLinks} />
+
       {/* 01 ▸ BioHeader - 名称 + 一句话简介 + 头像 */}
-      <BioHeader 
-        displayName={personalInfo.name}
-        tagline={personalInfo.tagline}
-        avatarSrc={personalInfo.avatarSrc}
-      />
+      <section id="home">
+        <BioHeader 
+          displayName={personalInfo.name}
+          tagline={personalInfo.tagline}
+          avatarSrc={personalInfo.avatarSrc}
+        />
+      </section>
 
-      {/* 02 ▸ SocialStrip - 社媒链接条 */}
-      <SocialStrip 
-        socialLinks={socialLinks}
-      />
 
-      {/* 03 ▸ ResumeTimeline - 工作经历时间线 */}
-      <ResumeTimeline 
-        timelineData={timelineData}
-      />
+      {/* 02 ▸ ResumeTimeline - 工作经历时间线 */}
+      <section id="experience">
+        <ResumeTimeline 
+          timelineData={timelineData}
+        />
+      </section>
 
-      {/* 04 ▸ PortfolioGallery - 现在在做什么 */}
-      <PortfolioGallery 
-        portfolioData={portfolioData}
-      />
+      {/* 03 ▸ PortfolioGallery - 现在在做什么 */}
+      <section id="projects">
+        <PortfolioGallery 
+          portfolioData={portfolioData}
+        />
+      </section>
 
-      {/* 05 ▸ ServicesSection - 我可以为你做什么 */}
-      <ServicesSection />
+      {/* 04 ▸ ServicesSection - 我可以为你做什么 */}
+      <section id="services">
+        <ServicesSection />
+      </section>
 
-      {/* 06 ▸ ContactSection - 联系我表单或邮箱按钮 */}
-      <ContactSection 
-        onSubmit={onContactSubmit}
-      />
-
-      {/* 07 ▸ GlobalFooter - 页脚 – 版权 & 备案信息 */}
+      {/* 05 ▸ GlobalFooter - 页脚 – 版权 & 备案信息 */}
       <GlobalFooter 
         copyright={footerInfo.copyright}
         beianInfo={footerInfo.beianInfo}

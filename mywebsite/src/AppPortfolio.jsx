@@ -21,13 +21,15 @@ function AppPortfolio() {
       name: '公众号',
       description: '关注我的公众号',
       content: '蒙在鼓里',
-      icon: 'MessageCircle'
+      icon: 'MessageCircle',
+      qrCode: '/images/qrcodes/wechat-public.png'
     },
     {
       name: '微信',
       description: '添加微信好友',
       content: 'DamonWang1993',
-      icon: 'Phone'
+      icon: 'Phone',
+      qrCode: '/images/qrcodes/wechat-friend.png'
     },
     {
       name: '即刻',
@@ -48,13 +50,15 @@ function AppPortfolio() {
     {
       id: 1,
       type: 'work',
-      title: '杭州个体户',
-      company: '独立创业',
+      title: '独立开发者 · 自媒体 · 企业顾问',
+      company: '杭州',
       location: '杭州',
       period: '2025 - 至今',
-      description: '专注于独立产品开发和自媒体内容创作，打造个人品牌。运营多个产品线和内容平台，积累了丰富的增长和运营经验。',
-      technologies: ['产品开发', '自媒体运营', '增长策略', '个人品牌'],
-      icon: '🚀'
+      description: '专注于独立产品开发和自媒体内容创作，也承担多个公司的企业顾问，专攻增长和精细化运营方向。通过多元化的业务布局，积累了丰富的创业和运营经验。',
+      technologies: ['独立开发', '自媒体创作', '企业顾问', '增长运营', '精细化运营'],
+      icon: '🚀',
+      highlight: true, // 标记为高亮
+      current: true // 当前职位
     },
     {
       id: 2,
@@ -95,10 +99,12 @@ function AppPortfolio() {
   const portfolioData = [
     {
       id: 1,
-      title: '青松简历',
-      description: '一款 AI 简历润色和模拟面试产品。利用人工智能技术帮助求职者优化简历内容，提供个性化的面试训练，提升求职成功率。',
+      title: '青松求职',
+      subtitle: '一款 web 端 AI 求职产品',
+      description: '利用人工智能技术帮助求职者优化简历内容，提供个性化的面试训练，提升求职成功率。通过智能分析和建议，让求职变得更加高效。',
       category: 'ai-product',
       technologies: ['AI', '简历优化', '面试训练', '求职服务'],
+      logoUrl: '/images/logos/qingsong-resume.png', // 青松求职 logo
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
@@ -112,9 +118,11 @@ function AppPortfolio() {
     {
       id: 2,
       title: '溪流',
-      description: '一款脑波白噪音专注 iOS 应用。结合脑波音频技术和白噪音，帮助用户提升专注力，改善睡眠质量，创造更好的工作学习环境。',
+      subtitle: 'iOS APP',
+      description: '结合脑波音频技术和白噪音，帮助用户提升专注力，改善睡眠质量，创造更好的工作学习环境。专为提升效率和放松休息而设计。',
       category: 'mobile-app',
       technologies: ['iOS', '脑波音频', '白噪音', '专注力'],
+      logoUrl: '/images/logos/xiliu.png', // 溪流 logo
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
@@ -127,10 +135,12 @@ function AppPortfolio() {
     },
     {
       id: 3,
-      title: '郭瀚森',
-      description: '自媒体账号运营项目，专注于互联网增长和个人品牌建设内容创作。目前已积累 20w+ 粉丝，持续输出高质量内容。',
+      title: '郭瀚森 IP账号',
+      subtitle: '全网 20w+ 粉丝',
+      description: '专注于互联网增长和个人品牌建设内容创作，持续输出高质量内容。通过深度思考和实战经验分享，已积累大量忠实粉丝。',
       category: 'media',
       technologies: ['内容创作', '社媒运营', '个人品牌', '增长策略'],
+      logoUrl: '/images/logos/guohanson.png', // 郭瀚森 logo
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
@@ -144,9 +154,11 @@ function AppPortfolio() {
     {
       id: 4,
       title: '《蒙在鼓里》',
-      description: '我的日更公众号，专注于分享个人成长、创业思考和互联网洞察。已经持续日更 600+ 天，为读者提供有价值的思考和启发。',
+      subtitle: '公众号日更中，已持续 600+天',
+      description: '专注于分享个人成长、创业思考和互联网洞察，为读者提供有价值的思考和启发。通过坚持日更，记录和分享创业路上的点滴感悟。',
       category: 'media',
       technologies: ['日更写作', '个人成长', '创业思考', '内容运营'],
+      logoUrl: '/images/logos/mengzaiguli.png', // 蒙在鼓里 logo
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
@@ -165,32 +177,6 @@ function AppPortfolio() {
     beianInfo: "" // 暂无备案信息
   };
 
-  // 联系表单提交处理
-  const handleContactSubmit = async (formData) => {
-    try {
-      // 这里可以集成真实的邮件发送服务
-      console.log('表单提交数据:', formData);
-      
-      // 模拟API调用
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-      });
-      
-      if (!response.ok) {
-        throw new Error('提交失败');
-      }
-      
-      return await response.json();
-    } catch (error) {
-      console.error('联系表单提交错误:', error);
-      throw error;
-    }
-  };
-
   return (
     <PortfolioApp
       personalInfo={personalInfo}
@@ -198,7 +184,6 @@ function AppPortfolio() {
       timelineData={timelineData}
       portfolioData={portfolioData}
       footerInfo={footerInfo}
-      onContactSubmit={handleContactSubmit}
     />
   );
 }

@@ -127,7 +127,11 @@ export const ResumeTimeline = ({
             >
               {/* 时间线节点 */}
               <motion.div 
-                className="absolute left-0 top-1 w-6 h-6 rounded-full bg-[#0E352C] border-2 border-[#242424] flex items-center justify-center"
+                className={`absolute left-0 top-1 w-6 h-6 rounded-full flex items-center justify-center ${
+                  item.highlight 
+                    ? 'bg-[#0E352C] border-2 border-[#E9EBDF] shadow-lg shadow-[#0E352C]/50' 
+                    : 'bg-[#0E352C] border-2 border-[#242424]'
+                }`}
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 transition={{ 
@@ -140,11 +144,31 @@ export const ResumeTimeline = ({
                 <span className="text-[#E9EBDF] text-xs">
                   {item.icon}
                 </span>
+                
+                {/* 当前职位的脉动效果 */}
+                {item.current && (
+                  <motion.div
+                    className="absolute inset-0 rounded-full border-2 border-[#0E352C] opacity-60"
+                    animate={{ 
+                      scale: [1, 1.3, 1],
+                      opacity: [0.6, 0.2, 0.6]
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                )}
               </motion.div>
 
               {/* 精简的内容卡片 */}
               <motion.div 
-                className="bg-[#242424] border border-[#433E38] rounded-lg p-4 hover:bg-[#2a2a2a] transition-all duration-200"
+                className={`rounded-lg p-4 transition-all duration-200 ${
+                  item.highlight 
+                    ? 'bg-gradient-to-br from-[#0E352C]/20 to-[#242424] border-2 border-[#0E352C] hover:bg-gradient-to-br hover:from-[#0E352C]/30 hover:to-[#2a2a2a] shadow-lg shadow-[#0E352C]/20' 
+                    : 'bg-[#242424] border border-[#433E38] hover:bg-[#2a2a2a]'
+                }`}
                 whileHover={{ x: 4, scale: 1.01 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
@@ -186,9 +210,43 @@ export const ResumeTimeline = ({
                     </div>
                   </div>
                   
-                  <div className="mt-2 sm:mt-0 sm:ml-4">
+                  <div className="mt-2 sm:mt-0 sm:ml-4 flex flex-col sm:flex-row gap-2 sm:items-center">
+                    {/* 当前职位标签 */}
+                    {item.current && (
+                      <motion.span 
+                        className="inline-flex items-center gap-1 text-[#E9EBDF] bg-[#0E352C] px-2 py-1 rounded text-xs border border-[#0E352C]"
+                        style={{
+                          fontFamily: 'Inter, sans-serif',
+                          fontWeight: 500,
+                          letterSpacing: '0.01em'
+                        }}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.05 + 0.2 }}
+                      >
+                        <motion.div
+                          className="w-1.5 h-1.5 rounded-full bg-[#E9EBDF]"
+                          animate={{ 
+                            opacity: [1, 0.3, 1],
+                            scale: [1, 0.8, 1]
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                          }}
+                        />
+                        当前
+                      </motion.span>
+                    )}
+                    
+                    {/* 时间标签 */}
                     <span 
-                      className="inline-block text-[#8B867F] bg-[#151515] px-2 py-1 rounded text-xs"
+                      className={`inline-block px-2 py-1 rounded text-xs ${
+                        item.highlight 
+                          ? 'text-[#E9EBDF] bg-[#151515]/80 border border-[#433E38]' 
+                          : 'text-[#8B867F] bg-[#151515]'
+                      }`}
                       style={{
                         fontFamily: 'Inter, sans-serif',
                         fontWeight: 400,

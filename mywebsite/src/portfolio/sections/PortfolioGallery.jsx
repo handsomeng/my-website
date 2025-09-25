@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Eye, Star, GitFork } from 'lucide-react';
+import { ExternalLink, Eye, Star, GitFork } from 'lucide-react';
 import { Card, Button, useIsMobile } from '../../design-system';
 
 /**
@@ -224,50 +224,83 @@ export const PortfolioGallery = ({
                 >
                   {/* 项目头部 */}
                   <div className="flex items-start gap-4 mb-4">
-                    {/* 项目图标 */}
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#433E38] to-[#8B867F] flex items-center justify-center flex-shrink-0">
-                      <span className="text-xl">
+                    {/* 项目图标/Logo */}
+                    <motion.div 
+                      className="relative w-16 h-16 rounded-2xl bg-white/8 border border-white/15 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-md hover:shadow-lg transition-all duration-300"
+                      whileHover={{ 
+                        scale: 1.02,
+                        transition: { duration: 0.2 }
+                      }}
+                    >
+                      {project.logoUrl ? (
+                        <img 
+                          src={project.logoUrl}
+                          alt={`${project.title} logo`}
+                          className="w-12 h-12 object-cover rounded-xl"
+                          style={{
+                            imageRendering: 'crisp-edges'
+                          }}
+                          onError={(e) => {
+                            // 如果 logo 加载失败，显示默认图标
+                            e.target.style.display = 'none';
+                            e.target.nextSibling.style.display = 'block';
+                          }}
+                        />
+                      ) : null}
+                      <span 
+                        className="text-2xl"
+                        style={{ 
+                          display: project.logoUrl ? 'none' : 'block'
+                        }}
+                      >
                         {project.category === 'ai-product' ? '🤖' : 
                          project.category === 'mobile-app' ? '📱' : 
                          project.category === 'media' ? '📢' : '💼'}
                       </span>
-                    </div>
+                    </motion.div>
                     
                     <div className="flex-1">
                       <div className="flex items-start justify-between mb-2">
-                        <h3 
-                          style={{
-                            fontFamily: 'Inter, sans-serif',
-                            fontWeight: 300,
-                            fontSize: '1.125rem',
-                            lineHeight: 1.29,
-                            letterSpacing: '-0.01em',
-                            color: '#E9EBDF'
-                          }}
-                        >
-                          {project.title}
-                        </h3>
+                        <div className="flex-1">
+                          <h3 
+                            style={{
+                              fontFamily: 'Inter, sans-serif',
+                              fontWeight: 300,
+                              fontSize: '1.125rem',
+                              lineHeight: 1.29,
+                              letterSpacing: '-0.01em',
+                              color: '#E9EBDF'
+                            }}
+                          >
+                            {project.title}
+                          </h3>
+                          
+                          {/* 小标题 */}
+                          {project.subtitle && (
+                            <p 
+                              className="mt-2"
+                              style={{
+                                fontFamily: 'Inter, sans-serif',
+                                fontWeight: 400,
+                                fontSize: '12px',
+                                lineHeight: 1.3,
+                                letterSpacing: '0.01em',
+                                color: '#8B867F'
+                              }}
+                            >
+                              {project.subtitle}
+                            </p>
+                          )}
+                        </div>
                         
                         {/* 特色标签 */}
                         {project.featured && (
-                          <span className="bg-[#0E352C] text-[#E9EBDF] px-2 py-0.5 rounded text-xs border border-[#433E38] flex items-center gap-1">
+                          <span className="bg-[#0E352C] text-[#E9EBDF] px-2 py-0.5 rounded text-xs border border-[#433E38] flex items-center gap-1 flex-shrink-0">
                             <Star size={10} fill="currentColor" />
                             <span>精选</span>
                           </span>
                         )}
                       </div>
-                      
-                      {/* 项目状态统计 */}
-                      {project.stats && (project.stats.stars > 0 || project.category === 'media') && (
-                        <div className="flex items-center gap-3 text-xs text-[#8B867F] mb-2">
-                          {project.category === 'media' && project.stats.stars > 0 && (
-                            <div className="flex items-center gap-1">
-                              <span>👥</span>
-                              <span>{project.stats.stars === 600 ? '600+ 天' : project.stats.stars === 200000 ? '20w+ 粉丝' : project.stats.stars}</span>
-                            </div>
-                          )}
-                        </div>
-                      )}
                     </div>
                   </div>
 
@@ -321,20 +354,6 @@ export const PortfolioGallery = ({
           </AnimatePresence>
         </motion.div>
 
-        {/* 查看更多按钮 */}
-        <motion.div 
-          className="text-center mt-12"
-          variants={itemVariants}
-        >
-          <Button
-            variant="ghost"
-            size="lg"
-            icon={<Github size={18} />}
-            onClick={() => window.open('https://github.com', '_blank')}
-          >
-            查看更多项目
-          </Button>
-        </motion.div>
       </div>
     </motion.section>
   );

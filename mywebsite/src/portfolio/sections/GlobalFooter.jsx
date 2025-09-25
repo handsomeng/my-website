@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Copyright, ArrowUp } from 'lucide-react';
+import { Copyright, ArrowUp } from 'lucide-react';
 import { Button } from '../../design-system';
 
 /**
@@ -75,7 +75,7 @@ export const GlobalFooter = ({
               >
                 独立开发者 & 自媒体 & 互联网增长专家。
                 <br />
-                专注于创造有价值的产品和内容。
+                专注于用语言和产品，帮助普通人找到幸福感。
               </p>
               
               {/* 在线状态 */}
@@ -207,7 +207,7 @@ export const GlobalFooter = ({
                     color: '#8B867F'
                   }}
                 >
-                  银湖 · 杭州 · 北京
+                  银湖 · 杭州
                 </p>
               </div>
 
@@ -273,43 +273,6 @@ export const GlobalFooter = ({
             )}
           </div>
 
-          <div className="flex items-center gap-2">
-            <span 
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 400,
-                fontSize: '13.34px',
-                lineHeight: 1.05,
-                color: '#8B867F'
-              }}
-            >
-              用
-            </span>
-            <motion.div
-              animate={{ 
-                scale: [1, 1.2, 1],
-                color: ['#8B867F', '#E9EBDF', '#8B867F']
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              <Heart size={14} fill="currentColor" />
-            </motion.div>
-            <span 
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 400,
-                fontSize: '13.34px',
-                lineHeight: 1.05,
-                color: '#8B867F'
-              }}
-            >
-              制作
-            </span>
-          </div>
         </motion.div>
       </div>
     </motion.footer>
