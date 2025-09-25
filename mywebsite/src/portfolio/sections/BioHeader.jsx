@@ -59,7 +59,7 @@ export const BioHeader = ({
 
   return (
     <motion.section 
-      className={`min-h-screen flex items-center justify-center px-6 py-16 ${className}`}
+      className={`flex items-center justify-center px-6 pt-56 md:pt-64 pb-12 md:pb-16 ${className}`}
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"

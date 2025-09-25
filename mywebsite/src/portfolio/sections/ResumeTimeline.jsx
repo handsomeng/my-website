@@ -95,7 +95,7 @@ export const ResumeTimeline = ({
 
   return (
     <motion.section 
-      className={`py-12 md:py-16 px-6 ${className}`}
+      className={`pt-40 md:pt-44 pb-12 md:pb-16 px-6 ${className}`}
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
