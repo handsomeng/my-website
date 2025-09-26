@@ -2,143 +2,123 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   MessageSquare, 
-  Target, 
+  FileText, 
   Users, 
-  Briefcase,
-  FileText,
-  Star,
+  Target,
+  Clock,
   CheckCircle,
-  ArrowRight
+  ArrowRight,
+  Star,
+  Calendar,
+  X,
+  QrCode
 } from 'lucide-react';
-import { Button, useIsMobile } from '../../design-system';
+import { Button, Card, useIsMobile } from '../../design-system';
 
 /**
- * ServicesSection - 服务项目展示组件
- * 分为个人服务和企业服务两个部分
+ * 全新的ServicesSection - 专注于4个核心服务
+ * 1. 职业咨询
+ * 2. 简历润色  
+ * 3. 模拟面试
+ * 4. 求职陪跑
  */
 export const ServicesSection = ({ 
   className = ""
 }) => {
   const isMobile = useIsMobile();
-  const [activeTab, setActiveTab] = useState('personal'); // 'personal' 或 'enterprise'
+  const [selectedService, setSelectedService] = useState(null);
+  const [showQRCode, setShowQRCode] = useState(false);
+  const [currentService, setCurrentService] = useState(null);
 
-  // 个人服务数据
-  const personalServicesData = [
+  // 4个核心服务数据
+  const servicesData = [
     {
-      id: 1,
-      title: '职业规划咨询',
+      id: 'career-consulting',
+      title: '职业发展&职场问题',
+      subtitle: '个性化职业规划与问题解决',
       icon: <Target size={24} />,
-      description: '为个人职业发展提供专业建议和规划',
+      description: '针对你目前的职场情况，结合个人特点进行深度分析，为遇到的问题提供具体可落地的解决方案',
       features: [
-        '职业发展路径分析',
-        '技能提升建议',
-        '行业趋势解读',
-        '个人品牌建设指导'
+        '个人特点深度分析（性格、能力模型等）',
+        '职场问题拆解与有效建议',
+        '具体可落地的职业发展方向',
+        '人际关系处理建议',
+        '专业咨询报告 + 后续答疑'
       ],
+      pricing: {
+        amount: '499',
+        unit: '元/次',
+        duration: '50分钟',
+        sessions: '1次电话沟通',
+        discount: '毕业2年内享8折优惠 (399元/次)'
+      },
       highlight: false,
-      buttonText: '开始咨询'
+      popular: true
     },
     {
-      id: 2,
+      id: 'job-coaching',
       title: '求职陪跑',
-      icon: <Users size={24} />,
-      description: '全程陪伴求职过程，提升求职成功率',
+      subtitle: '全程求职指导服务',
+      icon: <MessageSquare size={24} />,
+      description: '直接护送你拿到 offer，包括但不限于 1v1 的进行：职业规划、过往经历梳理、简历修改、模拟面试多次、实际投递建议、面试反馈、谈薪帮助。\n方案 A：服务三个月，我会提供所有服务，7999\n方案 B：持续服务，一直到你拿 offer 为止，12999',
       features: [
         '求职策略制定',
-        '投递渠道优化',
         '面试技巧指导',
-        '薪资谈判建议'
+        '薪资谈判支持',
+        '签署正式合同'
       ],
-      highlight: true,
-      buttonText: '立即预约'
+      pricing: {
+        amount: '7999起',
+        unit: '元',
+        duration: '详情咨询',
+        sessions: '两种方案可选'
+      },
+      highlight: false,
+      popular: true
     },
     {
-      id: 3,
-      title: '简历润色和模拟面试',
+      id: 'resume-polish',
+      title: '简历修改',
+      subtitle: '专业简历优化服务',
       icon: <FileText size={24} />,
-      description: '专业简历优化和真实面试场景模拟',
+      description: '我会为你提供专业的简历修改服务，需要你把简历和 JD 发我，我来帮你做2 次润色，第一次是调整结构，你再去改；第二次是打磨细节话术，然后你再改；基本上两次就没问题了。',
       features: [
-        '简历内容优化',
-        '格式美化调整',
-        '模拟面试训练',
-        '面试问题解析'
+        '简历内容优化建议',
+        '两版修改服务',
+        '电话沟通指导',
+        '后续文字答疑',
+        '格式美化调整'
       ],
+      pricing: {
+        amount: '299',
+        unit: '元/2版',
+        duration: '按需约电话',
+        sessions: '含后续答疑'
+      },
       highlight: false,
-      buttonText: '优化简历'
+      popular: false
     },
     {
-      id: 4,
-      title: '互联网业务咨询',
-      icon: <MessageSquare size={24} />,
-      description: '为个人创业项目提供业务指导',
-      features: [
-        '商业模式分析',
-        '市场定位建议',
-        '产品策略指导',
-        '运营方案制定'
-      ],
-      highlight: false,
-      buttonText: '业务咨询'
-    }
-  ];
-
-  // 企业服务数据
-  const enterpriseServicesData = [
-    {
-      id: 5,
-      title: '增长/产品问题 1v1 咨询',
-      icon: <MessageSquare size={24} />,
-      description: '针对具体问题的深度诊断和解决方案',
-      features: [
-        '增长/产品问题诊断及方向建议',
-        '下一步工作计划梳理',
-        '招人规划（带着文档走）'
-      ],
-      highlight: false,
-      buttonText: '立即咨询'
-    },
-    {
-      id: 6,
-      title: '增长/产品规划解决方案',
-      icon: <Target size={24} />,
-      description: '完整的增长/产品规划方案制定',
-      features: [
-        '增长/产品规划产出',
-        '投放/裂变策略设计',
-        'IP/私域运营打法',
-        '用户精细化运营策略'
-      ],
-      highlight: true,
-      buttonText: '了解详情'
-    },
-    {
-      id: 7,
-      title: '增长/产品运营企业级陪跑',
+      id: 'mock-interview',
+      title: '模拟面试',
+      subtitle: '真实场景面试训练',
       icon: <Users size={24} />,
-      description: '深度参与企业增长运营全流程',
+      description: '请你提前给我简历和 JD ，我们进行一轮模拟面试，我会现场提问，并现场诊断，帮助你找到面试时最根本的问题，一般来讲最多约 2 次就够了。',
       features: [
-        '参加重要会议',
-        '协助分析数据',
-        '挖掘增长空间',
-        '定位团队及战略问题',
-        '产出方案框架'
+        '真实面试场景模拟',
+        '专业面试问题解析',
+        '表达技巧指导',
+        '面试反馈报告',
+        '心理素质训练'
       ],
+      pricing: {
+        amount: '299',
+        unit: '元/次',
+        duration: '30分钟',
+        sessions: '电话面试'
+      },
       highlight: false,
-      buttonText: '深度合作'
-    },
-    {
-      id: 8,
-      title: '增长/产品运营企业级代运营',
-      icon: <Briefcase size={24} />,
-      description: '全权负责增长运营业务执行',
-      features: [
-        '业务规划产出',
-        '活动方案设计',
-        'MRD/PRD 文档',
-        '执行落地负责'
-      ],
-      highlight: false,
-      buttonText: '项目合作'
+      popular: false
     }
   ];
 
@@ -178,52 +158,41 @@ export const ServicesSection = ({
     }
   };
 
-  // Tab 配置
-  const tabs = [
-    { 
-      id: 'personal', 
-      label: '面向个人服务', 
-      description: '助力个人职业发展和技能提升',
-      data: personalServicesData 
-    },
-    { 
-      id: 'enterprise', 
-      label: '面向企业服务', 
-      description: '专注企业增长和产品运营',
-      data: enterpriseServicesData 
-    }
-  ];
+  // 处理服务预约 - 显示微信二维码
+  const handleBookService = (service) => {
+    setCurrentService(service);
+    setShowQRCode(true);
+  };
 
-  const activeTabData = tabs.find(tab => tab.id === activeTab);
-  
-  // 调试：检查当前状态
-  console.log('当前 activeTab:', activeTab);
-  console.log('当前 activeTabData:', activeTabData);
-  console.log('当前 activeTabData.data 长度:', activeTabData?.data?.length);
+  // 关闭二维码弹窗
+  const handleCloseQRCode = () => {
+    setShowQRCode(false);
+    setCurrentService(null);
+  };
 
   return (
     <motion.section 
-      className={`py-12 md:py-16 px-6 ${className}`}
+      className={`py-16 px-6 ${className}`}
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px" }}
     >
-      <div className="max-w-7xl mx-auto">
-        {/* 主标题 */}
+      <div className="max-w-6xl mx-auto">
+        {/* 主标题区域 */}
         <motion.div 
-          className="text-center mb-12"
+          className="text-center mb-16"
           variants={itemVariants}
         >
           <h2 
             style={{
               fontFamily: 'Inter, sans-serif',
               fontWeight: 300,
-              fontSize: '2rem',
+              fontSize: '2.5rem',
               lineHeight: 1.12,
               letterSpacing: '-0.01em',
               color: '#E9EBDF',
-              marginBottom: '0.5rem'
+              marginBottom: '1rem'
             }}
           >
             我可以为你做什么
@@ -232,236 +201,355 @@ export const ServicesSection = ({
             style={{
               fontFamily: 'Inter, sans-serif',
               fontWeight: 400,
-              fontSize: '13.34px',
-              lineHeight: 1.05,
-              color: '#8B867F'
+              fontSize: '18px',
+              lineHeight: 1.4,
+              color: '#CBCCC4',
+              maxWidth: '600px',
+              margin: '0 auto'
             }}
           >
-            提供专业的个人成长和企业发展服务
+            基于多年互联网行业经验，为你提供专业的职业发展服务
           </p>
         </motion.div>
 
-        {/* Tab 切换器 */}
-        <motion.div 
-          className="flex justify-center mb-12"
-          variants={itemVariants}
-        >
-          <div className="flex bg-[#242424] border border-[#433E38] rounded-xl p-1 gap-1">
-            {tabs.map((tab) => (
-              <motion.button
-                key={tab.id}
-                className={`px-6 py-3 rounded-lg transition-all duration-300 ${
-                  activeTab === tab.id
-                    ? 'bg-[#0E352C] text-[#E9EBDF] shadow-lg'
-                    : 'text-[#8B867F] hover:text-[#CBCCC4] hover:bg-[#2a2a2a]'
-                }`}
-                style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 400,
-                  fontSize: '14px',
-                  lineHeight: 1.4,
-                  letterSpacing: '0.01em',
-                  border: 'none',
-                  cursor: 'pointer'
-                }}
-                onClick={() => setActiveTab(tab.id)}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {tab.label}
-              </motion.button>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Tab 内容区域 */}
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-        >
-            {/* 当前 Tab 的描述 */}
-            <motion.div 
-              className="text-center mb-8"
-              variants={itemVariants}
+        {/* 服务卡片网格 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          {servicesData.map((service, index) => (
+            <motion.div
+              key={service.id}
+              variants={cardVariants}
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <p 
-                style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: 1.4,
-                  color: '#CBCCC4'
-                }}
+              <div 
+                className={`relative bg-[#242424] border rounded-xl p-8 h-full flex flex-col transition-all duration-300 ${
+                  service.highlight 
+                    ? 'border-[#0E352C] bg-gradient-to-br from-[#242424] to-[#1a1a1a] shadow-lg' 
+                    : 'border-[#433E38] hover:border-[#CBCCC4]'
+                } ${
+                  selectedService === service.id ? 'ring-2 ring-[#0E352C]' : ''
+                }`}
               >
-                {activeTabData?.description}
-              </p>
-            </motion.div>
+                {/* 推荐标签 */}
+                {service.popular && (
+                  <div className="absolute -top-3 right-6">
+                    <span className="bg-[#0E352C] text-[#E9EBDF] px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1">
+                      <Star size={12} fill="currentColor" />
+                      {service.id === 'job-coaching' ? '护送到底' : '最受欢迎'}
+                    </span>
+                  </div>
+                )}
 
-            {/* 服务卡片网格 */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-              {activeTabData?.data && activeTabData.data.length > 0 ? activeTabData.data.map((service, index) => (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
-                  whileHover={{ y: -3, scale: 1.01 }}
-                >
-                  <motion.div 
-                    className={`bg-[#242424] border border-[#433E38] rounded-lg p-5 hover:bg-[#2a2a2a] transition-all duration-200 h-full flex flex-col ${
-                      service.highlight 
-                        ? 'border-[#0E352C] bg-gradient-to-br from-[#242424] to-[#1a1a1a]' 
-                        : ''
-                    }`}
-                  >
-                    {/* 服务头部 */}
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="w-10 h-10 rounded-lg bg-[#0E352C] flex items-center justify-center flex-shrink-0">
-                        <span className="text-[#E9EBDF] text-lg">
-                          {service.icon}
-                        </span>
-                      </div>
-                      
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between mb-2">
-                          <h4 
-                            style={{
-                              fontFamily: 'Inter, sans-serif',
-                              fontWeight: 300,
-                              fontSize: '1.125rem',
-                              lineHeight: 1.29,
-                              letterSpacing: '-0.01em',
-                              color: '#E9EBDF'
-                            }}
-                          >
-                            {service.title}
-                          </h4>
-                          
-                          {/* 推荐标签 */}
-                          {service.highlight && (
-                            <span className="bg-[#0E352C] text-[#E9EBDF] px-2 py-0.5 rounded text-xs border border-[#433E38] flex items-center gap-1">
-                              <Star size={10} fill="currentColor" />
-                              <span>推荐</span>
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
+                {/* 高亮标签 */}
+                {service.highlight && (
+                  <div className="absolute -top-3 left-6">
+                    <span className="bg-gradient-to-r from-[#0E352C] to-[#433E38] text-[#E9EBDF] px-3 py-1 rounded-full text-xs font-medium">
+                      推荐服务
+                    </span>
+                  </div>
+                )}
 
-                    {/* 服务描述 */}
+                {/* 服务头部 */}
+                <div className="flex items-start gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-[#0E352C] flex items-center justify-center flex-shrink-0">
+                    <span className="text-[#E9EBDF]">
+                      {service.icon}
+                    </span>
+                  </div>
+                  
+                  <div className="flex-1">
+                    <h3 
+                      style={{
+                        fontFamily: 'Inter, sans-serif',
+                        fontWeight: 300,
+                        fontSize: '1.5rem',
+                        lineHeight: 1.29,
+                        letterSpacing: '-0.01em',
+                        color: '#E9EBDF',
+                        marginBottom: '0.25rem'
+                      }}
+                    >
+                      {service.title}
+                    </h3>
                     <p 
-                      className="text-[#CBCCC4] mb-3 line-clamp-2"
                       style={{
                         fontFamily: 'Inter, sans-serif',
                         fontWeight: 400,
-                        fontSize: '13.34px',
-                        lineHeight: 1.4
+                        fontSize: '14px',
+                        lineHeight: 1.4,
+                        color: '#8B867F'
                       }}
                     >
-                      {service.description}
+                      {service.subtitle}
                     </p>
+                  </div>
+                </div>
 
-                    {/* 服务特性列表 - 精简版，固定高度 */}
-                    <div className="mb-4 flex-1">
-                      <div className="min-h-[72px]">
-                        {service.features.slice(0, 3).map((feature, featureIndex) => (
-                          <motion.div 
-                            key={featureIndex}
-                            className="flex items-center gap-2 mb-1.5"
-                            initial={{ opacity: 0, x: -10 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.05 + featureIndex * 0.02 }}
-                          >
-                            <CheckCircle size={14} className="text-[#0E352C] flex-shrink-0" />
-                            <span 
-                              className="text-xs"
-                              style={{
-                                fontFamily: 'Inter, sans-serif',
-                                fontWeight: 400,
-                                color: '#CBCCC4'
-                              }}
-                            >
-                              {feature}
-                            </span>
-                          </motion.div>
-                        ))}
-                        {service.features.length > 3 && (
-                          <span 
-                            className="text-xs text-[#8B867F]"
-                            style={{
-                              fontFamily: 'Inter, sans-serif',
-                              fontWeight: 400
-                            }}
-                          >
-                            +{service.features.length - 3} 项服务
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                {/* 服务描述 */}
+                <p 
+                  className="text-[#CBCCC4] mb-6 flex-1"
+                  style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontWeight: 400,
+                    fontSize: '15px',
+                    lineHeight: 1.5,
+                    whiteSpace: 'pre-line'
+                  }}
+                >
+                  {service.description}
+                </p>
 
-                    {/* 行动按钮 - 固定在底部 */}
-                    <div className="mt-auto">
-                      <Button
-                        variant={service.highlight ? 'accent' : 'secondary'}
-                        size="sm"
-                        fullWidth
-                        icon={<ArrowRight size={14} />}
-                        onClick={() => {
-                          const subject = encodeURIComponent(`咨询服务：${service.title}`);
-                          const body = encodeURIComponent(`您好，我对您的"${service.title}"服务很感兴趣，希望了解更多详情。\n\n`);
-                          window.location.href = `mailto:martinwm2011@hotmail.com?subject=${subject}&body=${body}`;
+                {/* 服务特性 */}
+                <div className="mb-6">
+                  <div className="grid grid-cols-1 gap-2 mb-4">
+                    {service.features.map((feature, featureIndex) => (
+                      <motion.div 
+                        key={featureIndex}
+                        className="flex items-center gap-3"
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.1 + featureIndex * 0.05 }}
+                      >
+                        <CheckCircle size={16} className="text-[#CBCCC4] flex-shrink-0" />
+                        <span 
+                          className="text-sm text-[#E9EBDF]"
+                          style={{
+                            fontFamily: 'Inter, sans-serif',
+                            fontWeight: 400
+                          }}
+                        >
+                          {feature}
+                        </span>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                </div>
+
+                {/* 价格信息 */}
+                <div className="bg-[#151515] rounded-lg p-4 mb-6 border border-[#433E38]">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[#CBCCC4] text-base font-medium">¥</span>
+                      <span 
+                        className="text-[#E9EBDF] font-medium"
+                        style={{
+                          fontFamily: 'Inter, sans-serif',
+                          fontSize: '18px'
                         }}
                       >
-                        {service.buttonText}
-                      </Button>
+                        {service.pricing.amount}
+                        <span className="text-sm text-[#CBCCC4] ml-1">
+                          {service.pricing.unit}
+                        </span>
+                      </span>
                     </div>
-                  </motion.div>
-                </motion.div>
-              )) : (
-                <div className="col-span-full text-center py-8">
-                  <p style={{ 
-                    fontFamily: 'Inter, sans-serif',
-                    color: '#8B867F',
-                    fontSize: '14px'
-                  }}>
-                    暂无服务数据
-                  </p>
+                    
+                    {/* 优惠信息移到右侧与价格持平 */}
+                    {service.pricing.discount && (
+                      <span 
+                        className="text-xs text-[#E9EBDF] bg-[#0E352C]/20 px-2 py-1 rounded border border-[#0E352C]/30"
+                        style={{
+                          fontFamily: 'Inter, sans-serif',
+                          fontWeight: 400
+                        }}
+                      >
+                        {service.pricing.discount}
+                      </span>
+                    )}
+                  </div>
+                  
+                  <div className="flex items-center justify-between text-sm">
+                    <div className="flex items-center gap-2 text-[#E9EBDF]">
+                      <Clock size={14} className="text-[#CBCCC4]" />
+                      <span>{service.pricing.duration}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#E9EBDF]">
+                      <Calendar size={14} className="text-[#CBCCC4]" />
+                      <span>{service.pricing.sessions}</span>
+                    </div>
+                  </div>
                 </div>
-              )}
-            </div>
-        </motion.div>
 
-        {/* 底部说明 */}
+                {/* 预约按钮 */}
+                <Button
+                  variant={service.highlight ? 'accent' : 'secondary'}
+                  size="md"
+                  fullWidth
+                  icon={<QrCode size={16} />}
+                  onClick={() => handleBookService(service)}
+                  className="mt-auto"
+                >
+                  微信预约
+                </Button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* 底部说明和联系方式 */}
         <motion.div 
-          className="text-center"
+          className="text-center bg-[#242424] rounded-xl p-8 border border-[#433E38]"
           variants={itemVariants}
         >
+          <h3 
+            style={{
+              fontFamily: 'Inter, sans-serif',
+              fontWeight: 300,
+              fontSize: '1.25rem',
+              lineHeight: 1.29,
+              color: '#E9EBDF',
+              marginBottom: '1rem'
+            }}
+          >
+            需要定制化服务？
+          </h3>
           <p 
+            className="text-[#CBCCC4] mb-6"
             style={{
               fontFamily: 'Inter, sans-serif',
               fontWeight: 400,
-              fontSize: '13.34px',
-              lineHeight: 1.4,
-              color: '#8B867F'
+              fontSize: '15px',
+              lineHeight: 1.5,
+              maxWidth: '600px',
+              margin: '0 auto 1.5rem'
             }}
           >
-            有特殊需求？也可以{' '}
-            <span 
-              className="text-[#0E352C] cursor-pointer hover:underline"
+            我同时也提供企业服务，包括但不限于互联网增长问题咨询、企业级陪跑、企业内训等，有需要的朋友，可以私聊我具体情况和诉求，我来判断可否帮到你。
+          </p>
+          
+          <div className="flex justify-center">
+            <Button
+              variant="primary"
+              size="md"
+              icon={<MessageSquare size={16} />}
               onClick={() => {
-                const subject = encodeURIComponent('定制化服务咨询');
-                const body = encodeURIComponent('您好，我希望咨询定制化服务方案。\n\n');
-                window.location.href = `mailto:martinwm2011@hotmail.com?subject=${subject}&body=${body}`;
+                setCurrentService({
+                  title: '定制化服务',
+                  pricing: {
+                    amount: '面议',
+                    unit: '',
+                    duration: '详情咨询'
+                  }
+                });
+                setShowQRCode(true);
               }}
             >
-              联系我
-            </span>{' '}
-            讨论定制化服务方案
-          </p>
+              联系定制服务
+            </Button>
+          </div>
         </motion.div>
       </div>
+
+      {/* 微信二维码弹窗 */}
+      <AnimatePresence>
+        {showQRCode && currentService && (
+          <motion.div
+            className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={handleCloseQRCode}
+          >
+            <motion.div
+              className="bg-[#242424] border border-[#433E38] rounded-2xl p-8 max-w-md w-full mx-auto"
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* 弹窗头部 */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  <QrCode size={24} className="text-[#0E352C]" />
+                  <h3 
+                    style={{
+                      fontFamily: 'Inter, sans-serif',
+                      fontWeight: 300,
+                      fontSize: '1.25rem',
+                      color: '#E9EBDF'
+                    }}
+                  >
+                    微信预约服务
+                  </h3>
+                </div>
+                <button
+                  onClick={handleCloseQRCode}
+                  className="w-8 h-8 rounded-lg bg-[#151515] border border-[#433E38] flex items-center justify-center hover:bg-[#2a2a2a] transition-colors"
+                >
+                  <X size={16} className="text-[#CBCCC4]" />
+                </button>
+              </div>
+
+              {/* 服务信息 */}
+              <div className="mb-6 p-4 bg-[#151515] rounded-lg border border-[#433E38]">
+                <h4 
+                  className="text-[#E9EBDF] font-medium mb-2"
+                  style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: '16px'
+                  }}
+                >
+                  {currentService.title}
+                </h4>
+                <div className="flex items-center gap-4 text-sm text-[#CBCCC4]">
+                  <span>{currentService.pricing.amount}{currentService.pricing.unit}</span>
+                  <span>•</span>
+                  <span>{currentService.pricing.duration}</span>
+                </div>
+              </div>
+
+              {/* 微信二维码 */}
+              <div className="text-center">
+                <div className="bg-white rounded-xl p-4 mb-4 inline-block">
+                  <img 
+                    src="/images/qrcodes/wechat-friend.png" 
+                    alt="微信二维码"
+                    className="w-48 h-48 object-contain"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <p 
+                    style={{
+                      fontFamily: 'Inter, sans-serif',
+                      fontWeight: 400,
+                      fontSize: '16px',
+                      color: '#E9EBDF'
+                    }}
+                  >
+                    扫描二维码添加微信
+                  </p>
+                  <p 
+                    style={{
+                      fontFamily: 'Inter, sans-serif',
+                      fontWeight: 400,
+                      fontSize: '14px',
+                      color: '#8B867F'
+                    }}
+                  >
+                    备注：{currentService.title} - 预约咨询
+                  </p>
+                </div>
+              </div>
+
+              {/* 温馨提示 */}
+              <div className="mt-6 p-3 bg-[#0E352C]/10 border border-[#0E352C]/20 rounded-lg">
+                <p 
+                  className="text-xs text-[#CBCCC4] text-center"
+                  style={{
+                    fontFamily: 'Inter, sans-serif',
+                    lineHeight: 1.4
+                  }}
+                >
+                  添加微信时请备注服务名称，我会尽快回复并安排服务时间
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.section>
   );
 };

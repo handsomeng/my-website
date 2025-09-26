@@ -279,7 +279,7 @@ export const ResumeTimeline = ({
 
                 {/* 精简的描述 */}
                 <p 
-                  className="text-[#CBCCC4] mb-3 line-clamp-2"
+                  className="text-[#CBCCC4] mb-3"
                   style={{
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 400,
@@ -328,7 +328,7 @@ export const ResumeTimeline = ({
           ))}
         </motion.ul>
 
-        {/* 查看详细版按钮 */}
+        {/* 直接阅读我的故事按钮 */}
         <motion.div 
           className="text-center mt-12"
           initial={{ opacity: 0, y: 20 }}
@@ -352,7 +352,7 @@ export const ResumeTimeline = ({
                 color: '#E9EBDF'
               }}
             >
-              {isDetailedStoryExpanded ? '收起详细版' : '查看详细版'}
+              {isDetailedStoryExpanded ? '收起我的故事' : '直接阅读我的故事'}
             </span>
             {isDetailedStoryExpanded ? (
               <ChevronUp size={16} className="text-[#8B867F] group-hover:text-[#E9EBDF] transition-colors" />

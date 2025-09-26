@@ -202,7 +202,7 @@ export const BioHeader = ({
                   textTransform: 'uppercase'
                 }}
               >
-                银湖 · 杭州
+                杭州 / 北京
               </p>
             </motion.div>
           </motion.div>

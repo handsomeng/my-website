@@ -12,7 +12,7 @@ function AppPortfolio() {
     tagline: "独立开发者 & 自媒体 & 互联网增长专家",
     avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
     email: "martinwm2011@hotmail.com",
-    location: "银湖 · 杭州 · 北京"
+    location: "杭州 / 北京"
   };
 
   // 社交媒体链接配置
@@ -51,10 +51,10 @@ function AppPortfolio() {
       id: 1,
       type: 'work',
       title: '独立开发者 · 自媒体 · 企业顾问',
-      company: '杭州',
+      company: '富春江边 · 杭州',
       location: '杭州',
       period: '2025 - 至今',
-      description: '专注于独立产品开发和自媒体内容创作，也承担多个公司的企业顾问，专攻增长和精细化运营方向。通过多元化的业务布局，积累了丰富的创业和运营经验。',
+      description: '专注于独立产品开发和自媒体内容创作，也承担多个公司的企业顾问，专攻增长和精细化运营方向。但更多的时候是在富春江边写诗看景色。',
       technologies: ['独立开发', '自媒体创作', '企业顾问', '增长运营', '精细化运营'],
       icon: '🚀',
       highlight: true, // 标记为高亮
@@ -63,11 +63,11 @@ function AppPortfolio() {
     {
       id: 2,
       type: 'work',
-      title: '增长负责人',
+      title: '业务负责人',
       company: 'E 轮在线教育公司',
       location: '北京',
       period: '2022 - 2025',
-      description: '负责公司整体增长策略制定和执行，管理增长团队，通过数据驱动的方式实现用户增长和营收提升。建立完善的增长体系和运营流程。',
+      description: '主导增长策略制定和 GMV 达成，管理 15 人团队，负责裂变、用户运营、私域及 MOT 业务，建立完善的增长体系和运营流程。',
       technologies: ['增长策略', '数据分析', '用户运营', '团队管理'],
       icon: '📈'
     },
@@ -85,11 +85,11 @@ function AppPortfolio() {
     {
       id: 4,
       type: 'work',
-      title: '增长运营',
-      company: '教育创业公司',
+      title: '曲折前行',
+      company: '锤子科技→中科院→科技创业公司 · 北京',
       location: '北京',
-      period: '2019 - 2020',
-      description: '在教育创业公司从事增长运营工作，负责用户获取、转化和留存。通过多渠道运营和数据分析，建立了有效的增长运营体系。',
+      period: '2016-2020',
+      description: '刚毕业的履历太难讲，跳槽了 4 次，当过前台，搞过科研，终于靠一家创业公司成为了正经的运营，但不幸的是两年以后公司又倒闭了。',
       technologies: ['用户运营', '渠道推广', '转化优化', '数据分析'],
       icon: '🎯'
     },
@@ -108,7 +108,7 @@ function AppPortfolio() {
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
-      featured: true,
+      featured: false,
       stats: {
         stars: 0,
         forks: 0,
@@ -126,7 +126,7 @@ function AppPortfolio() {
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
-      featured: true,
+      featured: false,
       stats: {
         stars: 0,
         forks: 0,
@@ -144,7 +144,7 @@ function AppPortfolio() {
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
-      featured: true,
+      featured: false,
       stats: {
         stars: 200000, // 20w粉丝
         forks: 0,
@@ -162,7 +162,7 @@ function AppPortfolio() {
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
-      featured: true,
+      featured: false,
       stats: {
         stars: 600, // 600+天
         forks: 0,

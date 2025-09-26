@@ -11,7 +11,6 @@ export const PortfolioGallery = ({
   portfolioData = [],
   className = ""
 }) => {
-  const [activeFilter, setActiveFilter] = useState('all');
   const [hoveredCard, setHoveredCard] = useState(null);
   const isMobile = useIsMobile();
 
@@ -26,7 +25,7 @@ export const PortfolioGallery = ({
       imageUrl: null, // 使用占位符
       githubUrl: 'https://github.com/example/design-system',
       liveUrl: 'https://design-system.example.com',
-      featured: true,
+      featured: false,
       stats: {
         stars: 245,
         forks: 32,
@@ -42,7 +41,7 @@ export const PortfolioGallery = ({
       imageUrl: null,
       githubUrl: 'https://github.com/example/data-viz',
       liveUrl: 'https://dataviz.example.com',
-      featured: true,
+      featured: false,
       stats: {
         stars: 189,
         forks: 28,
@@ -85,18 +84,8 @@ export const PortfolioGallery = ({
 
   const dataToShow = portfolioData.length > 0 ? portfolioData : defaultPortfolioData;
 
-  // 筛选选项
-  const filterOptions = [
-    { key: 'all', label: '全部项目' },
-    { key: 'ai-product', label: 'AI 产品' },
-    { key: 'mobile-app', label: '移动应用' },
-    { key: 'media', label: '自媒体' }
-  ];
-
-  // 筛选数据
-  const filteredData = activeFilter === 'all' 
-    ? dataToShow 
-    : dataToShow.filter(item => item.category === activeFilter);
+  // 直接使用所有数据
+  const filteredData = dataToShow;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -183,23 +172,6 @@ export const PortfolioGallery = ({
           </p>
         </motion.div>
 
-        {/* 筛选按钮 */}
-        <motion.div 
-          className="flex flex-wrap justify-center gap-3 mb-12"
-          variants={itemVariants}
-        >
-          {filterOptions.map(option => (
-            <Button
-              key={option.key}
-              variant={activeFilter === option.key ? 'accent' : 'ghost'}
-              size="sm"
-              onClick={() => setActiveFilter(option.key)}
-              className="transition-all duration-200"
-            >
-              {option.label}
-            </Button>
-          ))}
-        </motion.div>
 
         {/* 作品网格 - 精简设计 */}
         <motion.div 
@@ -306,7 +278,7 @@ export const PortfolioGallery = ({
 
                   {/* 项目描述 */}
                   <p 
-                    className="text-[#CBCCC4] mb-4 line-clamp-2"
+                    className="text-[#CBCCC4] mb-4"
                     style={{
                       fontFamily: 'Inter, sans-serif',
                       fontWeight: 400,

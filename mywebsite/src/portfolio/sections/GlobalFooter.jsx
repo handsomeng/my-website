@@ -207,7 +207,7 @@ export const GlobalFooter = ({
                     color: '#8B867F'
                   }}
                 >
-                  银湖 · 杭州
+                  杭州 / 北京
                 </p>
               </div>
 
