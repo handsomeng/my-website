@@ -61,7 +61,7 @@ export const BioHeader = ({
 
   return (
     <motion.section 
-      className={`flex items-center justify-center px-6 pt-56 md:pt-64 pb-12 md:pb-16 ${className}`}
+      className={`flex items-center justify-center px-6 pt-32 md:pt-64 pb-12 md:pb-16 ${className}`}
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -190,7 +190,7 @@ export const BioHeader = ({
                 fontSize: isMobile ? '1.25rem' : '1.6rem',
                 lineHeight: 1.25,
                 letterSpacing: '-0.01em',
-                color: '#CBCCC4'
+                color: '#A8A99F'
               }}
             >
               想用语言和产品，帮助人类找到幸福感

@@ -165,7 +165,7 @@ export const FloatingSocial = ({
                   textTransform: 'uppercase'
                 }}
               >
-                与我连接
+                欢迎建联
               </motion.h3>
             </div>
           )}

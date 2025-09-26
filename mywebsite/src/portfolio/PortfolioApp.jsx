@@ -11,7 +11,7 @@ import {
   RecentlySection,
   GlobalFooter
 } from './sections';
-import { MeteorEffect } from '../components/MeteorEffect';
+import { StarsEffect } from '../components/StarsEffect';
 
 /**
  * PortfolioApp - 个人作品集应用主组件
@@ -63,11 +63,8 @@ export const PortfolioApp = ({
       initial="initial"
       animate="animate"
     >
-      {/* 全局流星效果 */}
-      <MeteorEffect 
-        interval={8000} 
-        meteorDuration={3}
-      />
+      {/* 背景星星效果 */}
+      <StarsEffect maxStars={30} />
 
       {/* 顶部导航栏 */}
       <Navigation />
