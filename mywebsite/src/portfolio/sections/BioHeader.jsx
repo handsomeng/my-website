@@ -166,7 +166,7 @@ export const BioHeader = ({
 
             {/* 副标题 - 使用设计系统的 heading3 样式 */}
             <motion.p 
-              className="tagline mb-4"
+              className="tagline mb-2"
               variants={itemVariants}
               style={{
                 fontFamily: 'Inter, sans-serif',
@@ -178,6 +178,22 @@ export const BioHeader = ({
               }}
             >
               {tagline}
+            </motion.p>
+
+            {/* 理念介绍 - 使用与标语相同的字体样式 */}
+            <motion.p 
+              className="vision mb-4"
+              variants={itemVariants}
+              style={{
+                fontFamily: 'Inter, sans-serif',
+                fontWeight: 300,
+                fontSize: isMobile ? '1.25rem' : '1.6rem',
+                lineHeight: 1.25,
+                letterSpacing: '-0.01em',
+                color: '#CBCCC4'
+              }}
+            >
+              想用语言和产品，帮助人类找到幸福感
             </motion.p>
 
             {/* 小字介绍 - 使用与标语相同的字体样式 */}

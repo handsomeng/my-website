@@ -25,7 +25,9 @@ export const Navigation = ({ className = "" }) => {
     { name: '首页', href: '#home', id: 'home' },
     { name: '经历', href: '#experience', id: 'experience' },
     { name: '项目', href: '#projects', id: 'projects' },
-    { name: '服务', href: '#services', id: 'services' }
+    { name: '服务', href: '#services', id: 'services' },
+    { name: '关于我', href: '#about', id: 'about' },
+    { name: '一些诗', href: '#recently', id: 'recently' }
   ];
 
   // 平滑滚动到指定区域

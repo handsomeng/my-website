@@ -7,6 +7,8 @@ import {
   ResumeTimeline,
   PortfolioGallery,
   ServicesSection,
+  AboutSection,
+  RecentlySection,
   GlobalFooter
 } from './sections';
 
@@ -70,9 +72,8 @@ export const PortfolioApp = ({
       <section id="home">
         <BioHeader 
           displayName={personalInfo.name}
-          englishName={personalInfo.englishName}
+          englishName="HandsoMeng"
           tagline={personalInfo.tagline}
-          subtitle={personalInfo.subtitle}
           avatarSrc={personalInfo.avatarSrc}
         />
       </section>
@@ -97,7 +98,17 @@ export const PortfolioApp = ({
         <ServicesSection />
       </section>
 
-      {/* 05 ▸ GlobalFooter - 页脚 – 版权 & 备案信息 */}
+      {/* 05 ▸ AboutSection - 关于我 */}
+      <section id="about">
+        <AboutSection />
+      </section>
+
+      {/* 06 ▸ RecentlySection - 一些诗 */}
+      <section id="recently">
+        <RecentlySection />
+      </section>
+
+      {/* 07 ▸ GlobalFooter - 页脚 – 版权 & 备案信息 */}
       <GlobalFooter 
         copyright={footerInfo.copyright}
         beianInfo={footerInfo.beianInfo}

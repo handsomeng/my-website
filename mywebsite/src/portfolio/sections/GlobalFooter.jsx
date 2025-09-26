@@ -61,7 +61,7 @@ export const GlobalFooter = ({
                   color: '#E9EBDF'
                 }}
               >
-                郭瀚森
+                郭瀚森 HandsoMeng
               </h3>
               <p 
                 className="mb-4"
@@ -73,9 +73,9 @@ export const GlobalFooter = ({
                   color: '#8B867F'
                 }}
               >
-                独立开发者 & 自媒体 & 互联网增长专家。
+                独立开发者 & 自媒体 & 互联网增长专家
                 <br />
-                专注于用语言和产品，帮助普通人找到幸福感。
+                想用语言和产品，帮助人类找到幸福感
               </p>
               
               {/* 在线状态 */}

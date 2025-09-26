@@ -9,9 +9,7 @@ function AppPortfolio() {
   // 个人信息配置
   const personalInfo = {
     name: "郭瀚森",
-    englishName: "HandsoMeng",
-    tagline: "互联网增长专家 · 独立开发 · 自媒体",
-    subtitle: "想用语言和产品，帮助人类找到幸福感",
+    tagline: "独立开发者 & 自媒体 & 互联网增长专家",
     avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
     email: "martinwm2011@hotmail.com",
     location: "杭州 / 北京"
@@ -90,7 +88,7 @@ function AppPortfolio() {
       title: '曲折前行',
       company: '锤子科技→中科院→科技创业公司',
       location: '北京',
-      period: '2016-2020',
+      period: '2016 - 2020',
       description: '刚毕业的履历太难讲，跳槽了 4 次，当过前台，搞过科研，终于靠一家创业公司成为了正经的运营，但不幸的是两年以后公司又倒闭了。',
       technologies: ['用户运营', '渠道推广', '转化优化', '数据分析'],
       icon: '🎯'
@@ -101,7 +99,7 @@ function AppPortfolio() {
   const portfolioData = [
     {
       id: 1,
-      title: '青松求职',
+      title: '青松职场 · 创始人',
       subtitle: '一款 web 端 AI 求职产品',
       description: '利用人工智能技术帮助求职者优化简历内容，提供个性化的面试训练，提升求职成功率。通过智能分析和建议，让求职变得更加高效。',
       category: 'ai-product',
@@ -119,7 +117,7 @@ function AppPortfolio() {
     },
     {
       id: 2,
-      title: '溪流',
+      title: '溪流 · 运营合伙人',
       subtitle: 'iOS APP',
       description: '结合脑波音频技术和白噪音，帮助用户提升专注力，改善睡眠质量，创造更好的工作学习环境。专为提升效率和放松休息而设计。',
       category: 'mobile-app',
@@ -137,7 +135,7 @@ function AppPortfolio() {
     },
     {
       id: 3,
-      title: '郭瀚森 IP账号',
+      title: '郭瀚森 · 自媒体博主',
       subtitle: '全网 20w+ 粉丝',
       description: '专注于互联网增长和个人品牌建设内容创作，持续输出高质量内容。通过深度思考和实战经验分享，已积累大量忠实粉丝。',
       category: 'media',
@@ -155,7 +153,7 @@ function AppPortfolio() {
     },
     {
       id: 4,
-      title: '《蒙在鼓里》',
+      title: '《蒙在鼓里》 · 作者',
       subtitle: '公众号日更中，已持续 600+天',
       description: '专注于分享个人成长、创业思考和互联网洞察，为读者提供有价值的思考和启发。通过坚持日更，记录和分享创业路上的点滴感悟。',
       category: 'media',

@@ -47,10 +47,10 @@ export const ServicesSection = ({
       ],
       pricing: {
         amount: '499',
-        unit: '',
+        unit: '元/次',
         duration: '50分钟',
         sessions: '1次电话沟通',
-        discount: '毕业2年内 399 ( 8折 )'
+        discount: '毕业2年内享8折优惠 (399元/次)'
       },
       highlight: false,
       popular: true
@@ -201,11 +201,9 @@ export const ServicesSection = ({
             style={{
               fontFamily: 'Inter, sans-serif',
               fontWeight: 400,
-              fontSize: '18px',
-              lineHeight: 1.4,
-              color: '#CBCCC4',
-              maxWidth: '600px',
-              margin: '0 auto'
+              fontSize: '13.34px',
+              lineHeight: 1.05,
+              color: '#8B867F'
             }}
           >
             基于多年互联网行业经验，为你提供专业的职业发展服务

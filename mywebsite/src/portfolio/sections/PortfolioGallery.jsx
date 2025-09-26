@@ -195,7 +195,7 @@ export const PortfolioGallery = ({
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
                   {/* 项目头部 */}
-                  <div className="flex items-start gap-4 mb-4">
+                  <div className="flex items-start gap-4 mb-4 pt-1">
                     {/* 项目图标/Logo */}
                     <motion.div 
                       className="relative w-16 h-16 rounded-2xl bg-white/8 border border-white/15 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-md hover:shadow-lg transition-all duration-300"
@@ -235,6 +235,7 @@ export const PortfolioGallery = ({
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex-1">
                           <h3 
+                            className="mt-1"
                             style={{
                               fontFamily: 'Inter, sans-serif',
                               fontWeight: 300,
