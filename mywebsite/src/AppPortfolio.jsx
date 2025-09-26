@@ -9,7 +9,9 @@ function AppPortfolio() {
   // 个人信息配置
   const personalInfo = {
     name: "郭瀚森",
-    tagline: "独立开发者 & 自媒体 & 互联网增长专家",
+    englishName: "HandsoMeng",
+    tagline: "互联网增长专家 · 独立开发 · 自媒体",
+    subtitle: "想用语言和产品，帮助人类找到幸福感",
     avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
     email: "martinwm2011@hotmail.com",
     location: "杭州 / 北京"
@@ -51,7 +53,7 @@ function AppPortfolio() {
       id: 1,
       type: 'work',
       title: '独立开发者 · 自媒体 · 企业顾问',
-      company: '富春江边 · 杭州',
+      company: '富春江畔',
       location: '杭州',
       period: '2025 - 至今',
       description: '专注于独立产品开发和自媒体内容创作，也承担多个公司的企业顾问，专攻增长和精细化运营方向。但更多的时候是在富春江边写诗看景色。',
@@ -86,7 +88,7 @@ function AppPortfolio() {
       id: 4,
       type: 'work',
       title: '曲折前行',
-      company: '锤子科技→中科院→科技创业公司 · 北京',
+      company: '锤子科技→中科院→科技创业公司',
       location: '北京',
       period: '2016-2020',
       description: '刚毕业的履历太难讲，跳槽了 4 次，当过前台，搞过科研，终于靠一家创业公司成为了正经的运营，但不幸的是两年以后公司又倒闭了。',

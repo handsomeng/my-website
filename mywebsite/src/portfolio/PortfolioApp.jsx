@@ -70,7 +70,9 @@ export const PortfolioApp = ({
       <section id="home">
         <BioHeader 
           displayName={personalInfo.name}
+          englishName={personalInfo.englishName}
           tagline={personalInfo.tagline}
+          subtitle={personalInfo.subtitle}
           avatarSrc={personalInfo.avatarSrc}
         />
       </section>

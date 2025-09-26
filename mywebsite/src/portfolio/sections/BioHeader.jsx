@@ -7,8 +7,10 @@ import { useIsMobile, useIsDesktop } from '../../design-system';
  * 展示姓名和一句话简介，使用设计系统的字体层次
  */
 export const BioHeader = ({ 
-  displayName = "张三", 
+  displayName = "张三",
+  englishName = "",
   tagline = "全栈开发者 & 设计爱好者",
+  subtitle = "",
   avatarSrc = null,
   className = ""
 }) => {
@@ -116,31 +118,55 @@ export const BioHeader = ({
             variants={itemVariants}
           >
             {/* 主标题 - 使用设计系统的 heading1 样式 */}
-            <motion.h1 
-              className="display-name mb-6 cursor-pointer select-none"
+            <motion.div 
+              className="display-name mb-6 cursor-pointer select-none flex flex-col lg:flex-row lg:items-baseline lg:gap-4"
               variants={itemVariants}
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 300,
-                fontSize: isMobile ? '3rem' : isDesktop ? '4.5rem' : '3.8rem',
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em',
-                color: '#E9EBDF'
-              }}
               onClick={handleNameClick}
               whileHover={{ 
                 scale: 1.02,
-                color: '#CBCCC4',
                 transition: { duration: 0.2 }
               }}
               whileTap={{ scale: 0.98 }}
             >
-              {displayName}
-            </motion.h1>
+              <motion.h1 
+                style={{
+                  fontFamily: 'Inter, sans-serif',
+                  fontWeight: 300,
+                  fontSize: isMobile ? '3rem' : isDesktop ? '4.5rem' : '3.8rem',
+                  lineHeight: 1.1,
+                  letterSpacing: '-0.02em',
+                  color: '#E9EBDF'
+                }}
+                whileHover={{ 
+                  color: '#CBCCC4',
+                  transition: { duration: 0.2 }
+                }}
+              >
+                {displayName}
+              </motion.h1>
+              {englishName && (
+                <motion.span
+                  style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontWeight: 400,
+                    fontSize: isMobile ? '1.2rem' : isDesktop ? '1.8rem' : '1.5rem',
+                    lineHeight: 1.2,
+                    letterSpacing: '0.01em',
+                    color: '#8B867F'
+                  }}
+                  whileHover={{ 
+                    color: '#CBCCC4',
+                    transition: { duration: 0.2 }
+                  }}
+                >
+                  {englishName}
+                </motion.span>
+              )}
+            </motion.div>
 
             {/* 副标题 - 使用设计系统的 heading3 样式 */}
             <motion.p 
-              className="tagline mb-8"
+              className="tagline mb-4"
               variants={itemVariants}
               style={{
                 fontFamily: 'Inter, sans-serif',
@@ -153,6 +179,24 @@ export const BioHeader = ({
             >
               {tagline}
             </motion.p>
+
+            {/* 小字介绍 - 使用与标语相同的字体样式 */}
+            {subtitle && (
+              <motion.p 
+                className="subtitle mb-8"
+                variants={itemVariants}
+                style={{
+                  fontFamily: 'Inter, sans-serif',
+                  fontWeight: 300,
+                  fontSize: isMobile ? '1.25rem' : '1.6rem',
+                  lineHeight: 1.25,
+                  letterSpacing: '-0.01em',
+                  color: '#8B867F'
+                }}
+              >
+                {subtitle}
+              </motion.p>
+            )}
 
             {/* 装饰性分割线 */}
             <motion.div

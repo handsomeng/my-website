@@ -47,10 +47,10 @@ export const ServicesSection = ({
       ],
       pricing: {
         amount: '499',
-        unit: '元/次',
+        unit: '',
         duration: '50分钟',
         sessions: '1次电话沟通',
-        discount: '毕业2年内享8折优惠 (399元/次)'
+        discount: '毕业2年内 399 ( 8折 )'
       },
       highlight: false,
       popular: true
