@@ -98,9 +98,11 @@ export const PortfolioApp = ({
       </section>
 
       {/* 04 ▸ ServicesSection - 我可以为你做什么 */}
+      {/* 临时隐藏服务模块
       <section id="services">
         <ServicesSection />
       </section>
+      */}
 
       {/* 05 ▸ AboutSection - 关于我 */}
       <section id="about">
