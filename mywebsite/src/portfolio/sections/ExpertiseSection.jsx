@@ -17,7 +17,7 @@ export const ExpertiseSection = ({
   const expertiseData = [
     {
       id: 'growth',
-      icon: <TrendingUp size={32} />,
+      icon: <TrendingUp size={24} />,
       title: '增长运营',
       description: '在 E 轮在线教育公司操盘单年 1 亿 GMV 业务，擅长操盘「裂变营销」「私域运营」「产品运营」「精细化用户运营」「销售转化」项目',
       color: '#0E352C', // 绿色主题
@@ -25,26 +25,26 @@ export const ExpertiseSection = ({
     },
     {
       id: 'ip',
-      icon: <Video size={32} />,
+      icon: <Video size={24} />,
       title: 'IP 操盘',
       description: '作为 20w 粉丝博主，做出过多个抖音 600w+ 爆款，单月播放量破 2000w ，视频号单月播放量破 500w',
-      color: '#8B867F', // 棕色主题
-      highlights: ['20w粉丝', '600w+爆款', '2000w播放']
+      color: '#0E352C', // 绿色主题
+      highlights: ['20w粉丝', '600w+爆款', '单月2000w播放']
     },
     {
       id: 'ai',
-      icon: <Sparkles size={32} />,
+      icon: <Sparkles size={24} />,
       title: 'AI 落地',
       description: '0 编程基础搭建出 2 个 app 上架，包括此个人主页也是 vibecoding 实现；曾获集团 AI-Hackathon 冠军，对于 AI 落地有深刻见解',
       color: '#0E352C', // 绿色主题
-      highlights: ['2个App上架', 'Hackathon冠军', '0编程基础']
+      highlights: ['2个App上架', 'Hackathon冠军', 'vibecoding']
     },
     {
       id: 'consulting',
-      icon: <Heart size={32} />,
+      icon: <Heart size={24} />,
       title: '个人职业/心理咨询',
       description: '持心理咨询证/职业生涯规划师证，累计完成 500+ 咨询case，擅长解决职业规划、个人迷茫类问题',
-      color: '#8B867F', // 棕色主题
+      color: '#0E352C', // 绿色主题
       highlights: ['500+咨询', '双证持有', '职业规划']
     }
   ];
@@ -81,7 +81,7 @@ export const ExpertiseSection = ({
 
   return (
     <motion.section 
-      className={`py-20 px-6 ${className}`}
+      className={`pt-20 pb-12 px-6 ${className}`}
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -115,7 +115,7 @@ export const ExpertiseSection = ({
               color: '#8B867F'
             }}
           >
-            四个核心能力领域，助力你的成长
+            我擅长做什么，能帮到你什么
           </p>
         </motion.div>
 
@@ -139,10 +139,7 @@ export const ExpertiseSection = ({
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
               <div 
-                className="bg-[#242424] border border-[#433E38] rounded-xl p-8 h-full hover:border-[#CBCCC4] transition-all duration-300 relative overflow-hidden"
-                style={{
-                  minHeight: isMobile ? '280px' : '320px'
-                }}
+                className="bg-[#242424] border border-[#433E38] rounded-xl p-6 h-full hover:border-[#CBCCC4] transition-all duration-300 relative overflow-hidden"
               >
                 {/* 背景渐变效果 */}
                 <div 
@@ -155,31 +152,29 @@ export const ExpertiseSection = ({
 
                 {/* 内容 */}
                 <div className="relative z-10">
-                  {/* 图标 */}
-                  <div 
-                    className="mb-4 inline-block p-3 rounded-lg"
-                    style={{
-                      background: `${item.color}20`,
-                      color: item.color
-                    }}
-                  >
-                    {item.icon}
-                  </div>
+                  {/* 图标和标题在一行 */}
+                  <div className="flex items-center gap-3 mb-3">
+                    {/* 图标 - 和关于我部分保持一致 */}
+                    <div className="w-10 h-10 rounded-lg bg-[#0E352C] flex items-center justify-center flex-shrink-0">
+                      <span className="text-[#E9EBDF]">
+                        {item.icon}
+                      </span>
+                    </div>
 
-                  {/* 标题 */}
-                  <h3 
-                    style={{
-                      fontFamily: 'Inter, sans-serif',
-                      fontWeight: 500,
-                      fontSize: '1.5rem',
-                      lineHeight: 1.29,
-                      letterSpacing: '-0.01em',
-                      color: '#E9EBDF',
-                      marginBottom: '1rem'
-                    }}
-                  >
-                    {item.title}
-                  </h3>
+                    {/* 标题 */}
+                    <h3 
+                      style={{
+                        fontFamily: 'Inter, sans-serif',
+                        fontWeight: 500,
+                        fontSize: '1.5rem',
+                        lineHeight: 1.29,
+                        letterSpacing: '-0.01em',
+                        color: '#E9EBDF'
+                      }}
+                    >
+                      {item.title}
+                    </h3>
+                  </div>
 
                   {/* 描述 */}
                   <p 
