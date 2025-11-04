@@ -12,6 +12,7 @@ export { PortfolioGallery, default as PortfolioGalleryDefault } from './Portfoli
 export { ServicesSection, default as ServicesSectionDefault } from './ServicesSection.jsx';
 export { AboutSection, default as AboutSectionDefault } from './AboutSection.jsx';
 export { RecentlySection, default as RecentlySectionDefault } from './RecentlySection.jsx';
+export { ExpertiseSection, default as ExpertiseSectionDefault } from './ExpertiseSection.jsx';
 export { GlobalFooter, default as GlobalFooterDefault } from './GlobalFooter.jsx';
 
 // 导入组件用于创建 sections 对象
@@ -24,6 +25,7 @@ import { PortfolioGallery } from './PortfolioGallery.jsx';
 import { ServicesSection } from './ServicesSection.jsx';
 import { AboutSection } from './AboutSection.jsx';
 import { RecentlySection } from './RecentlySection.jsx';
+import { ExpertiseSection } from './ExpertiseSection.jsx';
 import { GlobalFooter } from './GlobalFooter.jsx';
 
 // 方便批量导入的对象
@@ -37,6 +39,7 @@ export const sections = {
   ServicesSection,
   AboutSection,
   RecentlySection,
+  ExpertiseSection,
   GlobalFooter
 };
 

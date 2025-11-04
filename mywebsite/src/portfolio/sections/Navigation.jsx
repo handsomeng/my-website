@@ -23,6 +23,7 @@ export const Navigation = ({ className = "" }) => {
   // 导航菜单项
   const navItems = [
     { name: '首页', href: '#home', id: 'home' },
+    { name: '我的擅长', href: '#expertise', id: 'expertise' },
     { name: '经历', href: '#experience', id: 'experience' },
     { name: '项目', href: '#projects', id: 'projects' },
     { name: '服务', href: '#services', id: 'services' },

@@ -4,6 +4,7 @@ import {
   Navigation,
   FloatingSocial,
   BioHeader,
+  ExpertiseSection,
   ResumeTimeline,
   PortfolioGallery,
   ServicesSection,
@@ -82,39 +83,43 @@ export const PortfolioApp = ({
         />
       </section>
 
+      {/* 02 ▸ ExpertiseSection - 我的擅长 */}
+      <section id="expertise">
+        <ExpertiseSection />
+      </section>
 
-      {/* 02 ▸ ResumeTimeline - 工作经历时间线 */}
+      {/* 03 ▸ ResumeTimeline - 工作经历时间线 */}
       <section id="experience">
         <ResumeTimeline 
           timelineData={timelineData}
         />
       </section>
 
-      {/* 03 ▸ PortfolioGallery - 现在在做什么 */}
+      {/* 04 ▸ PortfolioGallery - 现在在做什么 */}
       <section id="projects">
         <PortfolioGallery 
           portfolioData={portfolioData}
         />
       </section>
 
-      {/* 04 ▸ ServicesSection - 我可以为你做什么 */}
+      {/* 05 ▸ ServicesSection - 我可以为你做什么 */}
       {/* 临时隐藏服务模块
       <section id="services">
         <ServicesSection />
       </section>
       */}
 
-      {/* 05 ▸ AboutSection - 关于我 */}
+      {/* 06 ▸ AboutSection - 关于我 */}
       <section id="about">
         <AboutSection />
       </section>
 
-      {/* 06 ▸ RecentlySection - 一些诗 */}
+      {/* 07 ▸ RecentlySection - 一些诗 */}
       <section id="recently">
         <RecentlySection />
       </section>
 
-      {/* 07 ▸ GlobalFooter - 页脚 – 版权 & 备案信息 */}
+      {/* 08 ▸ GlobalFooter - 页脚 – 版权 & 备案信息 */}
       <GlobalFooter 
         copyright={footerInfo.copyright}
         beianInfo={footerInfo.beianInfo}
