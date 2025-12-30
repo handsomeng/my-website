@@ -190,7 +190,7 @@ export const PortfolioGallery = ({
                 layout
               >
                 <motion.div 
-                  className="bg-[#242424] border border-[#433E38] rounded-lg p-5 hover:bg-[#2a2a2a] transition-all duration-200"
+                  className="bg-[#242424] border border-[#433E38] rounded-lg p-5 hover:bg-[#2a2a2a] transition-all duration-200 h-full min-h-[200px] flex flex-col"
                   whileHover={{ y: -3, scale: 1.01 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
@@ -279,7 +279,7 @@ export const PortfolioGallery = ({
 
                   {/* 项目描述 */}
                   <p 
-                    className="text-[#CBCCC4] mb-4"
+                    className="text-[#CBCCC4] mb-4 flex-1"
                     style={{
                       fontFamily: 'Inter, sans-serif',
                       fontWeight: 400,
@@ -291,7 +291,7 @@ export const PortfolioGallery = ({
                   </p>
 
                   {/* 技术标签 */}
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1 mt-auto">
                     {project.technologies.slice(0, 4).map((tech, techIndex) => (
                       <motion.span
                         key={tech}
