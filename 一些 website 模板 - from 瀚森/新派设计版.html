@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 | Guo Hansen - Neo-Brutalism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f0f0;
+            --main-yellow: #FFEB3B;
+            --main-blue: #40E0D0;
+            --main-pink: #FF69B4;
+            --main-purple: #9370DB;
+            --border-width: 3px;
+            --shadow-offset: 4px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Noto Serif SC', sans-serif;
+            background-color: #E0E7FF; /* Light Indigo background */
+            background-image: radial-gradient(#000 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #000;
+            overflow-x: hidden;
+        }
+
+        /* Brutalist Box Utility */
+        .brutal-box {
+            background-color: white;
+            border: var(--border-width) solid black;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px black;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .brutal-box:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0px 0px black;
+        }
+
+        .brutal-box:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px black;
+        }
+
+        /* Buttons */
+        .brutal-btn {
+            display: inline-block;
+            background-color: var(--main-yellow);
+            border: var(--border-width) solid black;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px black;
+            font-weight: bold;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+        .brutal-btn:hover {
+            background-color: #FFF;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px black;
+        }
+        .brutal-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px black;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: black;
+            color: white;
+            padding: 10px 0;
+            border-top: 3px solid black;
+            border-bottom: 3px solid black;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Glitch Text Static */
+        .title-stroke {
+            -webkit-text-stroke: 2px black;
+            color: transparent;
+            position: relative;
+        }
+        .title-stroke::before {
+            content: attr(data-text);
+            position: absolute;
+            left: -4px;
+            top: -4px;
+            -webkit-text-stroke: 0;
+            color: var(--main-pink);
+            z-index: -1;
+        }
+        
+        /* Floating Tags */
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 2px solid black;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            background: white;
+        }
+
+        /* Section Dividers */
+        .divider {
+            height: 4px;
+            background: black;
+            margin: 40px 0;
+            width: 100%;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-4 py-3 bg-white border-b-[3px] border-black">
+        <div class="font-bold text-xl tracking-tighter bg-black text-white px-2 py-1 transform -rotate-2">
+            GUO HANSEN
+        </div>
+        <div class="hidden md:flex space-x-6 font-bold text-sm">
+            <a href="#about" class="hover:bg-[var(--main-yellow)] px-2 transition-colors">ABOUT</a>
+            <a href="#work" class="hover:bg-[var(--main-blue)] px-2 transition-colors">WORK</a>
+            <a href="#contact" class="hover:bg-[var(--main-pink)] px-2 transition-colors">CONTACT</a>
+        </div>
+        <a href="mailto:contact@guohansen.com" class="brutal-btn text-xs py-2 bg-[var(--main-purple)] text-white hover:text-black">
+            LET'S TALK
+        </a>
+    </nav>
+
+    <!-- Marquee -->
+    <div class="marquee-container mt-16 transform rotate-1 border-black">
+        <div class="marquee-content">
+            INFJ // INDIE DEVELOPER // DIGITAL NOMAD // CREATOR // AI ENTHUSIAST // BEIJING -> HANGZHOU // INFJ // INDIE DEVELOPER // DIGITAL NOMAD // CREATOR // AI ENTHUSIAST // BEIJING -> HANGZHOU //
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="container mx-auto px-6 py-20 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+        <div class="relative z-10">
+            <div class="bg-[var(--main-yellow)] inline-block border-2 border-black px-3 py-1 font-bold mb-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                👋 HELLO WORLD
+            </div>
+            <h1 class="text-7xl md:text-9xl font-black leading-[0.9] mb-6 font-serif">
+                郭<br>
+                <span class="title-stroke" data-text="瀚森">瀚森</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-bold bg-white border-2 border-black p-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] inline-block max-w-lg">
+                从教育行业的<span class="bg-[var(--main-blue)] px-1">破局者</span>，<br>
+                到 AI 时代的<span class="bg-[var(--main-pink)] px-1">超级个体</span>。
+            </p>
+        </div>
+        
+        <!-- Abstract Illustration Area -->
+        <div class="relative h-64 md:h-auto flex items-center justify-center">
+            <!-- Decorative Shapes -->
+            <div class="absolute w-40 h-40 bg-[var(--main-blue)] border-[3px] border-black rounded-full top-0 right-10 animate-bounce" style="animation-duration: 3s;"></div>
+            <div class="absolute w-32 h-32 bg-[var(--main-purple)] border-[3px] border-black bottom-10 left-10 transform rotate-12 shadow-[8px_8px_0px_0px_black]"></div>
+            <div class="absolute w-full max-w-xs bg-white border-[3px] border-black p-6 z-10 shadow-[8px_8px_0px_0px_black] transform -rotate-3 hover:rotate-0 transition-transform cursor-crosshair">
+                <div class="text-4xl font-black mb-2">INFJ</div>
+                <div class="h-4 bg-gray-200 border-2 border-black rounded-full overflow-hidden">
+                    <div class="h-full bg-[var(--main-pink)] w-[80%]"></div>
+                </div>
+                <p class="mt-2 font-mono text-sm">>> The Advocate</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Container -->
+    <main class="container mx-auto px-4 max-w-5xl">
+        
+        <!-- Philosophy Section (Cards) -->
+        <section id="about" class="mb-24">
+            <h2 class="text-5xl font-black mb-12 uppercase italic bg-black text-white inline-block px-4 py-2 transform -rotate-1 shadow-[6px_6px_0px_0px_#9370DB]">
+                My Philosophy
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="brutal-box p-6 bg-[var(--main-yellow)]">
+                    <div class="text-4xl mb-4">✂️</div>
+                    <h3 class="text-2xl font-black mb-2">做减法</h3>
+                    <p class="font-bold border-t-2 border-black pt-2">
+                        拒绝无效社交。<br>专注创造复利价值。
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="brutal-box p-6 bg-[var(--main-blue)] transform md:translate-y-8">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="text-2xl font-black mb-2">利他思维</h3>
+                    <p class="font-bold border-t-2 border-black pt-2">
+                        商业本质是交换。<br>赋能他人即成就自己。
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="brutal-box p-6 bg-[var(--main-pink)]">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-black mb-2">技术落地</h3>
+                    <p class="font-bold border-t-2 border-black pt-2">
+                        拒绝空谈概念。<br>只做解决痛点的工具。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        <!-- Services & Work -->
+        <section id="work" class="mb-24">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <h2 class="text-5xl font-black uppercase bg-white border-[3px] border-black px-4 py-2 shadow-[6px_6px_0px_0px_var(--main-blue)]">
+                    Selected Works
+                </h2>
+                <span class="font-mono font-bold bg-black text-white px-2 mt-4 md:mt-0">>> SCROLL DOWN</span>
+            </div>
+
+            <!-- Project 1 -->
+            <div class="brutal-box bg-white mb-12 relative group scroll-reveal">
+                <div class="absolute top-4 right-4 bg-red-500 text-white font-bold border-2 border-black px-2 py-1 transform rotate-6 z-20">
+                    HOT!
+                </div>
+                <div class="grid md:grid-cols-2">
+                    <div class="bg-gray-100 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black p-10 flex items-center justify-center group-hover:bg-[var(--main-yellow)] transition-colors">
+                        <span class="text-8xl font-black text-black opacity-20 group-hover:opacity-100 transition-opacity">20W+</span>
+                    </div>
+                    <div class="p-8 flex flex-col justify-center">
+                        <h3 class="text-3xl font-black mb-4">酥饼小屋 🍪</h3>
+                        <p class="font-medium text-lg mb-6">
+                            全网粉丝 20W+ 的治愈系自媒体矩阵。<br>
+                            验证了“慢即是快”的内容法则。
+                        </p>
+                        <div class="flex flex-wrap">
+                            <span class="tag bg-[var(--main-blue)]">IP 孵化</span>
+                            <span class="tag bg-[var(--main-pink)]">内容变现</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="brutal-box bg-white relative group scroll-reveal">
+                <div class="grid md:grid-cols-2">
+                    <div class="p-8 flex flex-col justify-center order-2 md:order-1">
+                        <h3 class="text-3xl font-black mb-4">《蒙在鼓里》 🥁</h3>
+                        <p class="font-medium text-lg mb-6">
+                            独立内容专栏与 Newsletter。<br>
+                            解构商业现象，打破信息差。
+                        </p>
+                        <div class="flex flex-wrap">
+                            <span class="tag bg-[var(--main-purple)] text-white">深度写作</span>
+                            <span class="tag bg-[var(--main-yellow)]">商业洞察</span>
+                        </div>
+                    </div>
+                    <div class="bg-black border-t-[3px] md:border-t-0 md:border-l-[3px] border-black p-10 flex items-center justify-center order-1 md:order-2">
+                        <span class="text-5xl font-black text-white italic">INSIGHT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services List (Checklist style) -->
+        <section class="mb-24 scroll-reveal">
+             <div class="bg-[var(--main-blue)] border-[3px] border-black p-8 md:p-12 shadow-[12px_12px_0px_0px_black]">
+                <h2 class="text-4xl font-black mb-8 text-white text-stroke-black">WHAT CAN I DO?</h2>
+                <ul class="space-y-4 font-bold text-lg md:text-xl">
+                    <li class="flex items-center bg-white border-2 border-black p-3 shadow-[4px_4px_0px_0px_black] transform hover:-translate-y-1 transition-transform">
+                        <span class="w-6 h-6 bg-black mr-4 flex-shrink-0"></span>
+                        IP 孵化与陪跑：从定位到变现闭环
+                    </li>
+                    <li class="flex items-center bg-white border-2 border-black p-3 shadow-[4px_4px_0px_0px_black] transform hover:-translate-y-1 transition-transform">
+                        <span class="w-6 h-6 bg-black mr-4 flex-shrink-0"></span>
+                        AI 业务落地：Workflow 搭建与效率工具
+                    </li>
+                    <li class="flex items-center bg-white border-2 border-black p-3 shadow-[4px_4px_0px_0px_black] transform hover:-translate-y-1 transition-transform">
+                        <span class="w-6 h-6 bg-black mr-4 flex-shrink-0"></span>
+                        独立开发咨询：技术选型与 MVP 快速上线
+                    </li>
+                </ul>
+             </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="text-center py-20 bg-white border-t-[3px] border-black relative overflow-hidden">
+            <!-- Decorative Background Text -->
+            <div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-5 overflow-hidden flex flex-col justify-center">
+                <div class="text-[10rem] font-black leading-none whitespace-nowrap">CONTACT ME CONTACT ME</div>
+                <div class="text-[10rem] font-black leading-none whitespace-nowrap ml-20">CONTACT ME CONTACT ME</div>
+            </div>
+
+            <div class="relative z-10">
+                <h2 class="text-6xl font-black mb-8">Let's Connect!</h2>
+                <p class="text-xl font-bold mb-10 max-w-2xl mx-auto px-4">
+                    寻找同频的破局者。<br>
+                    如果你有好的想法，或者只是想聊聊 AI 与未来。
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-6 px-4">
+                    <a href="#" class="brutal-btn bg-[#07C160] text-white hover:text-black">
+                        微信 (WeChat)
+                    </a>
+                    <a href="#" class="brutal-btn bg-[#FF2442] text-white hover:text-black">
+                        小红书 (Red)
+                    </a>
+                    <a href="#" class="brutal-btn bg-black text-white hover:text-black hover:border-black">
+                        Github
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-black text-white py-6 text-center font-mono text-sm border-t-4 border-[var(--main-pink)]">
+        &copy; 2025 GUO HANSEN. DESIGNED RAW & BOLD.
+    </footer>
+
+    <script>
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

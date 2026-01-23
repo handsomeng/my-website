@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 | Guo Hansen - Dark Mode</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-glow: rgba(255, 255, 255, 0.15);
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+            background-color: var(--bg-color);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 隐藏默认滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        /* Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Bento Grid Card Styles */
+        .bento-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-glow);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        /* Spotlight Effect (Radial Gradient Follow) */
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Typography Utilities */
+        .font-serif { font-family: 'Noto Serif SC', serif; }
+        .text-glow { text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+
+        /* Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent);
+            position: absolute;
+            animation: scan 3s linear infinite;
+            opacity: 0.2;
+        }
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+    </style>
+</head>
+<body class="selection:bg-white selection:text-black">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header / Nav -->
+    <header class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center mix-blend-difference">
+        <div class="text-sm font-bold tracking-[0.2em] uppercase text-white">Guo Hansen</div>
+        <a href="mailto:contact@guohansen.com" class="text-xs border border-white/20 px-4 py-2 rounded-full hover:bg-white hover:text-black transition-all">
+            Get in Touch
+        </a>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="max-w-7xl mx-auto px-6 pb-24 pt-32">
+        
+        <!-- Hero Section -->
+        <section class="min-h-[60vh] flex flex-col justify-center mb-20">
+            <div class="reveal-up">
+                <p class="text-gray-500 tracking-widest text-sm mb-4">DIGITAL NOMAD & CREATOR</p>
+                <h1 class="text-6xl md:text-9xl font-bold tracking-tighter mb-8 text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-600 text-glow">
+                    郭瀚森
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 font-serif max-w-2xl leading-relaxed">
+                    以代码为笔，以内容为墨。<br>
+                    在 <span class="text-white">北京</span> 与 <span class="text-white">杭州</span> 之间，
+                    构建 <span class="italic text-white">技术</span> 与 <span class="italic text-white">人文</span> 的共鸣。
+                </p>
+            </div>
+        </section>
+
+        <!-- Bento Grid Section: About & Stats -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+            <!-- Card: Role -->
+            <div class="bento-card md:col-span-2 rounded-3xl p-8 flex flex-col justify-between min-h-[300px] reveal-up">
+                <div class="text-gray-500 text-xs font-mono uppercase">Current Focus</div>
+                <div>
+                    <h3 class="text-3xl font-bold mb-2">独立开发者</h3>
+                    <p class="text-gray-400">从教育行业的业务操盘手，转型为 AI 时代的超级个体。</p>
+                </div>
+                <div class="flex gap-2 mt-4">
+                    <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Ex-Business Head</span>
+                    <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Indie Hacker</span>
+                </div>
+            </div>
+
+            <!-- Card: Location -->
+            <div class="bento-card md:col-span-1 rounded-3xl p-8 flex flex-col justify-center items-center text-center reveal-up" style="transition-delay: 100ms;">
+                <div class="w-16 h-16 rounded-full border border-gray-700 flex items-center justify-center mb-4 text-2xl">📍</div>
+                <h4 class="text-xl font-bold">杭州</h4>
+                <p class="text-xs text-gray-500 mt-2">Current Base</p>
+                <p class="text-[10px] text-gray-600 mt-1">Previously Beijing</p>
+            </div>
+
+            <!-- Card: MBTI -->
+            <div class="bento-card md:col-span-1 rounded-3xl p-8 flex flex-col justify-center items-center text-center reveal-up" style="transition-delay: 200ms;">
+                <div class="text-5xl font-serif italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-2">INFJ</div>
+                <p class="text-xs text-gray-400">The Advocate</p>
+                <p class="text-[10px] text-gray-600 mt-4 leading-tight">内向 · 直觉 · 情感 · 判断</p>
+            </div>
+        </section>
+
+        <!-- Philosophy Section (Wide Card) -->
+        <section class="mb-4">
+            <div class="bento-card w-full rounded-3xl p-10 md:p-16 reveal-up">
+                <div class="scanline"></div>
+                <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+                    <div>
+                        <h2 class="text-sm text-gray-500 tracking-widest mb-6">PHILOSOPHY</h2>
+                        <blockquote class="text-3xl md:text-4xl font-serif leading-snug">
+                            "在算法时代，<span class="text-white border-b border-gray-600">真诚</span> 是最高级的策略，<span class="text-white border-b border-gray-600">长期主义</span> 是唯一的捷径。"
+                        </blockquote>
+                    </div>
+                    <div class="space-y-6 text-sm text-gray-400 border-l border-gray-800 pl-8">
+                        <div>
+                            <strong class="text-white block mb-1">做减法</strong>
+                            拒绝无效社交，专注于创造复利价值。
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-1">利他思维</strong>
+                            商业的本质是交换，通过赋能他人成就自我。
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-1">技术落地</strong>
+                            不空谈概念，只关注 AI 如何解决微小痛点。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="bento-card rounded-3xl p-10 reveal-up">
+                <div class="flex justify-between items-start mb-8">
+                    <h3 class="text-2xl font-bold">IP 孵化与陪跑</h3>
+                    <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    不仅仅是涨粉。我帮助你梳理个人商业定位，构建内容SOP，从0到1建立具有长尾效应的个人品牌。
+                </p>
+                <ul class="text-xs text-gray-500 space-y-2 font-mono">
+                    <li>[01] 定位诊断与策略</li>
+                    <li>[02] 内容资产构建</li>
+                    <li>[03] 商业化闭环设计</li>
+                </ul>
+            </div>
+
+            <div class="bento-card rounded-3xl p-10 reveal-up" style="transition-delay: 100ms;">
+                <div class="flex justify-between items-start mb-8">
+                    <h3 class="text-2xl font-bold">AI 业务落地</h3>
+                    <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    拒绝技术焦虑。致力于将 AI 工具流引入实际业务场景，开发自动化脚本，提升组织与个人的人效。
+                </p>
+                <ul class="text-xs text-gray-500 space-y-2 font-mono">
+                    <li>[01] 工作流(Workflow)搭建</li>
+                    <li>[02] 自动化脚本开发</li>
+                    <li>[03] 效率工具定制</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Works Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-20">
+            <!-- Work 1 -->
+            <div class="bento-card group rounded-3xl p-1 min-h-[400px] reveal-up relative">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-80"></div>
+                <!-- Visual Placeholder -->
+                <div class="w-full h-full bg-neutral-900 rounded-[20px] flex items-center justify-center overflow-hidden">
+                    <div class="text-center transform group-hover:scale-110 transition-transform duration-700">
+                        <span class="block text-7xl font-bold text-white/10">20W+</span>
+                        <span class="text-white/20 text-sm tracking-widest uppercase">Subscribers</span>
+                    </div>
+                </div>
+                <div class="absolute bottom-8 left-8 z-20">
+                    <h3 class="text-2xl font-bold text-white mb-2">酥饼小屋</h3>
+                    <p class="text-sm text-gray-400">温暖治愈系自媒体矩阵，验证“慢即是快”的内容法则。</p>
+                </div>
+            </div>
+
+            <!-- Work 2 -->
+            <div class="bento-card group rounded-3xl p-1 min-h-[400px] reveal-up relative" style="transition-delay: 100ms;">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-80"></div>
+                 <!-- Visual Placeholder -->
+                 <div class="w-full h-full bg-neutral-900 rounded-[20px] flex items-center justify-center overflow-hidden">
+                    <div class="text-center transform group-hover:scale-110 transition-transform duration-700">
+                         <span class="block text-4xl font-serif text-white/10 italic">《蒙在鼓里》</span>
+                    </div>
+                </div>
+                <div class="absolute bottom-8 left-8 z-20">
+                    <h3 class="text-2xl font-bold text-white mb-2">蒙在鼓里</h3>
+                    <p class="text-sm text-gray-400">独立内容专栏，解构商业现象，打破信息差。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer class="text-center py-20 border-t border-white/5 reveal-up">
+            <h2 class="text-4xl font-serif mb-8 text-gray-200">寻找同频的破局者</h2>
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="#" class="text-gray-500 hover:text-white transition-colors">WECHAT</a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors">XIAOHONGSHU</a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors">GITHUB</a>
+            </div>
+            <p class="text-[10px] text-gray-600 uppercase tracking-widest">© 2025 Guo Hansen. Design by Code.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. Canvas Background (White/Grey Nodes) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        
+        // Configuration for dark mode
+        const config = {
+            particleColor: 'rgba(255, 255, 255, 0.5)',
+            lineColor: 'rgba(255, 255, 255, 0.15)',
+            particleAmount: window.innerWidth < 768 ? 40 : 80,
+            defaultSpeed: 0.3,
+            variantSpeed: 0.5,
+            linkRadius: 160
+        };
+
+        const resize = () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        };
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * config.defaultSpeed;
+                this.vy = (Math.random() - 0.5) * config.defaultSpeed;
+                this.size = Math.random() * 1.5 + 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = config.particleColor;
+                ctx.fill();
+            }
+        }
+
+        const initParticles = () => {
+            particles = [];
+            for (let i = 0; i < config.particleAmount; i++) {
+                particles.push(new Particle());
+            }
+        };
+
+        const animate = () => {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                
+                // Draw Connections
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if (dist < config.linkRadius) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = config.lineColor;
+                        ctx.lineWidth = 0.5 - (dist/config.linkRadius) * 0.5;
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        };
+
+        window.addEventListener('resize', () => { resize(); initParticles(); });
+        resize();
+        initParticles();
+        animate();
+
+
+        // --- 2. Spotlight Effect on Cards ---
+        const cards = document.querySelectorAll('.bento-card');
+        document.body.addEventListener('mousemove', (e) => {
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+
+        // --- 3. Scroll Reveal Animation ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

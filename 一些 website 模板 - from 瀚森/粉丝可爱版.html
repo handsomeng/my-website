@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 | Guo Hansen - Cute Version</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient-start: #fff0f5; /* Lavender Blush */
+            --bg-gradient-end: #ffe4e1;   /* Misty Rose */
+            --text-main: #5d4037;         /* Warm Dark Brown */
+            --text-sub: #8d6e63;          /* Lighter Brown */
+            --card-bg: rgba(255, 255, 255, 0.45);
+            --card-border: rgba(255, 255, 255, 0.8);
+            --accent-pink: #ff80ab;
+        }
+        
+        body {
+            font-family: 'Quicksand', 'Noto Serif SC', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 隐藏默认滚动条但保留滚动功能 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 182, 193, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Cute Card Styles (Glassmorphism) */
+        .cute-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 2rem; /* 更圆的角 */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(233, 30, 99, 0.1); /* 柔和的粉色阴影 */
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* 弹性过渡 */
+        }
+
+        .cute-card:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 15px 40px 0 rgba(233, 30, 99, 0.2);
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        /* Typography Utilities */
+        .font-serif { font-family: 'Noto Serif SC', serif; }
+        .text-gradient {
+            background: linear-gradient(to right, #ec407a, #ab47bc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Reveal Animation - Softer fade in */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        /* Decoration Blobs */
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -2;
+            animation: float 10s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+
+    </style>
+</head>
+<body class="selection:bg-pink-200 selection:text-pink-900">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Background Decorative Blobs -->
+    <div class="blob bg-pink-200 w-64 h-64 rounded-full top-20 -left-20 opacity-60"></div>
+    <div class="blob bg-purple-200 w-80 h-80 rounded-full bottom-20 -right-20 opacity-60" style="animation-delay: -5s;"></div>
+
+    <!-- Header / Nav -->
+    <header class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center">
+        <div class="text-lg font-bold tracking-wider text-pink-500 hover:scale-110 transition-transform cursor-default">✨ Guo Hansen</div>
+        <a href="mailto:contact@guohansen.com" class="text-sm font-bold bg-white/50 backdrop-blur border-2 border-white text-pink-500 px-6 py-2 rounded-full hover:bg-pink-500 hover:text-white transition-all shadow-sm">
+            打个招呼 👋
+        </a>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="max-w-6xl mx-auto px-6 pb-24 pt-32">
+        
+        <!-- Hero Section -->
+        <section class="min-h-[50vh] flex flex-col justify-center items-center text-center mb-16 relative">
+            <div class="reveal-up">
+                <div class="inline-block px-4 py-1 rounded-full bg-white/60 border border-pink-100 text-pink-400 text-xs font-bold tracking-widest mb-6 shadow-sm">
+                    ✨ DIGITAL NOMAD & CREATOR ✨
+                </div>
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 text-gray-700">
+                    郭瀚森
+                </h1>
+                <p class="text-xl md:text-2xl text-[var(--text-sub)] font-medium max-w-2xl mx-auto leading-relaxed">
+                    用代码编织梦想，用文字记录温度。<br>
+                    在 <span class="text-pink-500 font-bold bg-pink-100 px-2 rounded-lg">北京</span> 与 <span class="text-pink-500 font-bold bg-pink-100 px-2 rounded-lg">杭州</span> 之间，<br>
+                    寻找技术与生活的甜点 🍰
+                </p>
+            </div>
+        </section>
+
+        <!-- Bento Grid Section: About & Stats -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <!-- Card: Role -->
+            <div class="cute-card md:col-span-2 p-8 flex flex-col justify-between min-h-[280px] reveal-up">
+                <div class="flex items-center gap-2 text-pink-400 font-bold text-sm uppercase tracking-wide">
+                    <span>🌟 Current Focus</span>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold mb-3 text-gray-800">独立开发者</h3>
+                    <p class="text-[var(--text-sub)] text-lg">从严肃的教育业务操盘手，<br>转身成为 AI 时代的自由创造者。</p>
+                </div>
+                <div class="flex flex-wrap gap-3 mt-4">
+                    <span class="px-4 py-1.5 bg-pink-100 text-pink-600 rounded-xl text-sm font-bold">💼 Ex-Business Head</span>
+                    <span class="px-4 py-1.5 bg-purple-100 text-purple-600 rounded-xl text-sm font-bold">💻 Indie Hacker</span>
+                </div>
+            </div>
+
+            <!-- Card: Location -->
+            <div class="cute-card md:col-span-1 p-6 flex flex-col justify-center items-center text-center reveal-up" style="transition-delay: 100ms;">
+                <div class="w-20 h-20 bg-gradient-to-tr from-orange-200 to-pink-200 rounded-full flex items-center justify-center mb-4 text-4xl shadow-inner">
+                    📍
+                </div>
+                <h4 class="text-2xl font-bold text-gray-700">杭州</h4>
+                <p class="text-sm text-[var(--text-sub)] mt-1 font-bold">Current Base</p>
+                <p class="text-xs text-gray-400 mt-1">Previously Beijing</p>
+            </div>
+
+            <!-- Card: MBTI -->
+            <div class="cute-card md:col-span-1 p-6 flex flex-col justify-center items-center text-center reveal-up" style="transition-delay: 200ms;">
+                <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-2 transform hover:rotate-12 transition-transform cursor-pointer">
+                    INFJ
+                </div>
+                <div class="h-1 w-12 bg-pink-200 rounded-full mb-3"></div>
+                <p class="text-sm font-bold text-gray-600">The Advocate</p>
+                <div class="mt-4 flex flex-wrap justify-center gap-1">
+                    <span class="text-[10px] bg-white px-2 py-1 rounded-lg shadow-sm text-gray-500">内向</span>
+                    <span class="text-[10px] bg-white px-2 py-1 rounded-lg shadow-sm text-gray-500">直觉</span>
+                    <span class="text-[10px] bg-white px-2 py-1 rounded-lg shadow-sm text-gray-500">情感</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="mb-6">
+            <div class="cute-card w-full p-10 md:p-14 reveal-up bg-gradient-to-r from-white/40 to-pink-50/40">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-sm text-pink-400 font-bold tracking-widest mb-4">💖 PHILOSOPHY</h2>
+                        <blockquote class="text-2xl md:text-3xl font-bold leading-relaxed text-gray-700">
+                            "在算法时代，<br>
+                            <span class="text-pink-500 bg-pink-100 px-1 mx-1 rounded transform -rotate-1 inline-block">真诚</span> 是必杀技，<br>
+                            <span class="text-purple-500 bg-purple-100 px-1 mx-1 rounded transform rotate-1 inline-block">长期主义</span> 是唯一的捷径。"
+                        </blockquote>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white p-2 rounded-xl shadow-sm text-xl">✂️</div>
+                            <div>
+                                <strong class="text-gray-800 block mb-1">做减法</strong>
+                                <p class="text-sm text-[var(--text-sub)]">拒绝无效社交，专注于那些闪闪发光的小事。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white p-2 rounded-xl shadow-sm text-xl">🎁</div>
+                            <div>
+                                <strong class="text-gray-800 block mb-1">利他思维</strong>
+                                <p class="text-sm text-[var(--text-sub)]">商业是交换礼物的过程，赋能他人就是成就自己。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white p-2 rounded-xl shadow-sm text-xl">🚀</div>
+                            <div>
+                                <strong class="text-gray-800 block mb-1">技术落地</strong>
+                                <p class="text-sm text-[var(--text-sub)]">不空谈概念，只做能解决实际问题的 AI 小工具。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="cute-card p-10 reveal-up">
+                <div class="w-12 h-12 bg-pink-100 rounded-2xl flex items-center justify-center text-2xl mb-6 text-pink-500">
+                    🦄
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-gray-800">IP 孵化与陪跑</h3>
+                <p class="text-[var(--text-sub)] mb-6 leading-relaxed">
+                    像种花一样经营你的品牌。我帮助你梳理种子（定位），浇水施肥（内容SOP），直到开出花朵（商业化）。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-bold bg-white px-3 py-1 rounded-lg text-pink-400">定位诊断</span>
+                    <span class="text-xs font-bold bg-white px-3 py-1 rounded-lg text-pink-400">内容策略</span>
+                </div>
+            </div>
+
+            <div class="cute-card p-10 reveal-up" style="transition-delay: 100ms;">
+                <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl mb-6 text-blue-500">
+                    🤖
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-gray-800">AI 业务落地</h3>
+                <p class="text-[var(--text-sub)] mb-6 leading-relaxed">
+                    拒绝焦虑，拥抱魔法。将 AI 引入你的工作流，让繁琐的重复劳动交给机器人，你只负责创造。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-bold bg-white px-3 py-1 rounded-lg text-blue-400">Workflow搭建</span>
+                    <span class="text-xs font-bold bg-white px-3 py-1 rounded-lg text-blue-400">效率工具</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Works Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
+            <!-- Work 1 -->
+            <div class="cute-card group p-2 min-h-[350px] reveal-up relative overflow-hidden flex flex-col items-center text-center justify-center bg-white/60">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-300 to-pink-300"></div>
+                <div class="z-10 relative">
+                    <div class="text-6xl font-black text-pink-400 mb-2 group-hover:scale-110 transition-transform duration-500">20W+</div>
+                    <div class="text-sm font-bold text-gray-400 tracking-widest uppercase mb-6">Subscribers</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">酥饼小屋 🍪</h3>
+                    <p class="text-gray-500 px-8">温暖治愈系自媒体矩阵<br>验证“慢即是快”的内容法则</p>
+                </div>
+                <!-- Background decoration -->
+                <div class="absolute -bottom-10 -right-10 text-9xl opacity-10 rotate-12 group-hover:rotate-45 transition-transform duration-700">🐱</div>
+            </div>
+
+            <!-- Work 2 -->
+            <div class="cute-card group p-2 min-h-[350px] reveal-up relative overflow-hidden flex flex-col items-center text-center justify-center bg-white/60" style="transition-delay: 100ms;">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-gray-300 to-gray-500"></div>
+                <div class="z-10 relative">
+                     <div class="text-4xl font-serif font-black text-gray-700 italic mb-4 group-hover:scale-110 transition-transform duration-500">《蒙在鼓里》</div>
+                    <div class="text-sm font-bold text-gray-400 tracking-widest uppercase mb-6">Newsletter</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">深度专栏 🥁</h3>
+                    <p class="text-gray-500 px-8">解构商业现象，打破信息差<br>做清醒的观察者</p>
+                </div>
+                 <!-- Background decoration -->
+                 <div class="absolute -bottom-10 -left-10 text-9xl opacity-10 -rotate-12 group-hover:-rotate-45 transition-transform duration-700">💡</div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer class="text-center py-16 border-t border-white/40 reveal-up">
+            <h2 class="text-3xl font-bold mb-8 text-gray-700">寻找同频的你 🌈</h2>
+            <div class="flex justify-center gap-4 mb-10">
+                <a href="#" class="px-5 py-2 rounded-xl bg-white text-green-600 font-bold hover:bg-green-50 transition-colors shadow-sm border border-green-100">微信</a>
+                <a href="#" class="px-5 py-2 rounded-xl bg-white text-red-500 font-bold hover:bg-red-50 transition-colors shadow-sm border border-red-100">小红书</a>
+                <a href="#" class="px-5 py-2 rounded-xl bg-white text-gray-700 font-bold hover:bg-gray-50 transition-colors shadow-sm border border-gray-200">Github</a>
+            </div>
+            <p class="text-xs text-pink-400 font-bold tracking-widest">© 2025 Guo Hansen. Designed with Love & Logic.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. Canvas Background (Floating Bubbles) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let bubbles = [];
+
+        // Pastel Colors for bubbles
+        const colors = [
+            'rgba(255, 182, 193, 0.4)', // Light Pink
+            'rgba(173, 216, 230, 0.4)', // Light Blue
+            'rgba(255, 255, 224, 0.5)', // Light Yellow
+            'rgba(221, 160, 221, 0.3)'  // Plum
+        ];
+
+        const resize = () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        };
+
+        class Bubble {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.radius = Math.random() * 15 + 5;
+                this.speed = Math.random() * 0.5 + 0.2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.05 + 0.02;
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.x += Math.sin(this.wobble) * 0.5; // Gentle wobble
+                this.wobble += this.wobbleSpeed;
+
+                // Reset if it goes off top
+                if (this.y < -50) {
+                    this.init();
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        const initBubbles = () => {
+            bubbles = [];
+            const count = window.innerWidth < 768 ? 20 : 50;
+            for (let i = 0; i < count; i++) {
+                bubbles.push(new Bubble());
+                // Pre-populate screen
+                bubbles[i].y = Math.random() * height;
+            }
+        };
+
+        const animate = () => {
+            ctx.clearRect(0, 0, width, height);
+            bubbles.forEach(b => {
+                b.update();
+                b.draw();
+            });
+            requestAnimationFrame(animate);
+        };
+
+        window.addEventListener('resize', () => { resize(); initBubbles(); });
+        resize();
+        initBubbles();
+        animate();
+
+
+        // --- 2. Scroll Reveal Animation ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

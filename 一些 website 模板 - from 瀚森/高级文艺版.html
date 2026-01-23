@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 | Guo Hansen - INFJ & Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cursor-size: 20px;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            overflow-x: hidden;
+            cursor: none; /* Custom cursor */
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            border: 1px solid #000;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor.hovered {
+            width: 50px;
+            height: 50px;
+            background-color: #fff;
+            mix-blend-mode: difference;
+        }
+
+        /* Typography Utilities */
+        .font-serif {
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tracking-widest-plus {
+            letter-spacing: 0.25em;
+        }
+
+        /* Animations */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* Glitch Effect on Hover for Names */
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #333;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .custom-cursor { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body class="selection:bg-black selection:text-white">
+
+    <!-- Custom Cursor Element -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Background Animation -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full p-6 flex justify-between items-center z-50 mix-blend-difference text-white">
+        <div class="text-sm font-bold tracking-widest uppercase hover-trigger">Guo Hansen</div>
+        <div class="text-xs tracking-widest space-x-6 hidden md:block">
+            <a href="#about" class="hover-trigger hover:line-through decoration-1 transition-all">关于</a>
+            <a href="#services" class="hover-trigger hover:line-through decoration-1 transition-all">服务</a>
+            <a href="#works" class="hover-trigger hover:line-through decoration-1 transition-all">作品</a>
+            <a href="#contact" class="hover-trigger hover:line-through decoration-1 transition-all">联系</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="h-screen w-full flex flex-col justify-center items-center relative px-6">
+        <div class="text-center z-10">
+            <p class="text-xs md:text-sm text-gray-500 mb-4 tracking-widest-plus reveal-text">INFJ / INDIE DEV / HANGZHOU</p>
+            <h1 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter hover-trigger glitch-hover cursor-default reveal-text" style="transition-delay: 100ms;">
+                郭 瀚 森
+            </h1>
+            <div class="h-px w-24 bg-black mx-auto my-8 reveal-text" style="transition-delay: 200ms;"></div>
+            <p class="text-lg md:text-xl font-serif text-gray-800 max-w-xl mx-auto leading-relaxed reveal-text" style="transition-delay: 300ms;">
+                从代码到内容，从北京到杭州。<br>
+                探索 <span class="italic">技术</span> 与 <span class="italic">人文</span> 的边界。
+            </p>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-black opacity-50">
+                <path d="M7 13L12 18L17 13M7 6L12 11L17 6" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="min-h-[80vh] flex flex-col justify-center py-20 px-6 md:px-24 max-w-7xl mx-auto border-t border-gray-100">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div class="reveal-text">
+                <h2 class="text-xs font-bold tracking-widest uppercase mb-8 text-gray-400">01 / WHO AM I</h2>
+                <h3 class="text-3xl md:text-4xl font-serif leading-tight mb-8">
+                    曾是教育行业的<br>破局者，<br>
+                    如今是数字世界的<br>游牧民。
+                </h3>
+            </div>
+            <div class="space-y-8 reveal-text" style="transition-delay: 200ms;">
+                <p class="text-gray-600 leading-relaxed">
+                    我的职业生涯始于北京，作为一家教育公司的业务负责人，我习惯于在复杂的商业逻辑中寻找最优解。
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    现在，我定居杭州，作为一名<b>INFJ</b>类型的独立开发者与自媒体人，我更倾向于向内探索，通过技术与内容的结合，构建属于自己的数字资产。
+                </p>
+                <div class="flex items-center space-x-4 pt-4">
+                    <span class="px-3 py-1 border border-black text-xs uppercase hover:bg-black hover:text-white transition-colors">Ex-Business Head</span>
+                    <span class="px-3 py-1 border border-black text-xs uppercase hover:bg-black hover:text-white transition-colors">Indie Hacker</span>
+                    <span class="px-3 py-1 border border-black text-xs uppercase hover:bg-black hover:text-white transition-colors">Content Creator</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values / Philosophy -->
+    <section class="bg-black text-white py-32 px-6 overflow-hidden relative">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#444 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="mb-12 reveal-text">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto mb-4">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16V12M12 8H12.01"></path>
+                </svg>
+                <h2 class="text-xs font-bold tracking-widest uppercase text-gray-500">02 / PHILOSOPHY</h2>
+            </div>
+            
+            <blockquote class="text-2xl md:text-5xl font-serif leading-snug mb-12 reveal-text">
+                "在这个算法统治的时代，<br>
+                我相信<span class="text-gray-400 italic">真诚</span>是最高级的策略，<br>
+                <span class="text-gray-400 italic">长期主义</span>是唯一的捷径。"
+            </blockquote>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left mt-20 border-t border-gray-800 pt-10 reveal-text">
+                <div>
+                    <h4 class="font-bold mb-2">做减法</h4>
+                    <p class="text-sm text-gray-400">拒绝无效社交与流量焦虑，专注于创造有复利价值的内容与产品。</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-2">利他思维</h4>
+                    <p class="text-sm text-gray-400">商业的本质是价值交换。我通过赋能他人来实现自我成就。</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-2">技术落地</h4>
+                    <p class="text-sm text-gray-400">不空谈 AI 概念，只关注技术如何解决具体的、微小的商业问题。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Works -->
+    <section id="services" class="py-24 px-6 md:px-24 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start mb-20 reveal-text">
+            <div>
+                <h2 class="text-xs font-bold tracking-widest uppercase mb-4 text-gray-400">03 / WHAT I DO</h2>
+                <h3 class="text-4xl font-serif">价值交付</h3>
+            </div>
+            <p class="md:w-1/3 text-gray-600 mt-4 md:mt-0">
+                无论是个人 IP 的打造，还是 AI 技术的业务化，我提供的是从“认知”到“落地”的闭环解决方案。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-32">
+            <!-- Service Card 1 -->
+            <div class="group border border-gray-200 p-10 hover:border-black transition-all duration-500 hover:shadow-2xl hover-trigger bg-white relative overflow-hidden reveal-text">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity duration-500">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">IP 孵化与陪跑</h4>
+                <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+                    不仅仅是涨粉。我帮助你梳理个人商业定位，构建内容SOP，从0到1建立具有长尾效应的个人品牌。
+                </p>
+                <ul class="text-xs text-gray-500 space-y-2">
+                    <li>• 定位诊断</li>
+                    <li>• 内容策略</li>
+                    <li>• 商业化路径设计</li>
+                </ul>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="group border border-gray-200 p-10 hover:border-black transition-all duration-500 hover:shadow-2xl hover-trigger bg-white relative overflow-hidden reveal-text" style="transition-delay: 100ms;">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity duration-500">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">AI 业务落地赋能</h4>
+                <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+                    拒绝技术焦虑。我致力于将 AI 工具流（Workflow）引入实际业务场景，降本增效，解决具体痛点。
+                </p>
+                <ul class="text-xs text-gray-500 space-y-2">
+                    <li>• AI 工作流搭建</li>
+                    <li>• 自动化脚本开发</li>
+                    <li>• 效率工具定制</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="works" class="border-t border-gray-100 pt-20">
+             <h2 class="text-xs font-bold tracking-widest uppercase mb-12 text-gray-400 reveal-text">04 / SELECTED WORKS</h2>
+             
+             <div class="space-y-16">
+                 <!-- Work Item 1 -->
+                 <div class="flex flex-col md:flex-row gap-8 items-center group hover-trigger reveal-text">
+                     <div class="w-full md:w-1/2 h-64 bg-gray-100 overflow-hidden relative">
+                         <!-- Placeholder for work visualization -->
+                         <div class="absolute inset-0 flex items-center justify-center bg-gray-50 group-hover:bg-gray-200 transition-colors">
+                            <span class="text-6xl font-serif text-gray-300 group-hover:text-gray-400 transition-colors">20W+</span>
+                         </div>
+                     </div>
+                     <div class="w-full md:w-1/2">
+                         <h3 class="text-2xl font-bold mb-2">酥饼小屋 & 自媒体矩阵</h3>
+                         <p class="text-sm text-gray-500 mb-4">全网粉丝 20W+ | 个人 IP 标杆</p>
+                         <p class="text-gray-600 leading-relaxed mb-4">
+                             通过温暖治愈的内容风格，在竞争激烈的赛道中建立起高粘性的粉丝社区。验证了“慢即是快”的内容法则。
+                         </p>
+                     </div>
+                 </div>
+
+                 <!-- Work Item 2 -->
+                 <div class="flex flex-col md:flex-row-reverse gap-8 items-center group hover-trigger reveal-text">
+                     <div class="w-full md:w-1/2 h-64 bg-gray-100 overflow-hidden relative">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black group-hover:bg-gray-900 transition-colors">
+                            <span class="text-4xl font-serif text-white italic">《蒙在鼓里》</span>
+                         </div>
+                     </div>
+                     <div class="w-full md:w-1/2 md:text-right">
+                         <h3 class="text-2xl font-bold mb-2">《蒙在鼓里》</h3>
+                         <p class="text-sm text-gray-500 mb-4">独立产品 / 内容专栏</p>
+                         <p class="text-gray-600 leading-relaxed mb-4">
+                             以独特的视角解构商业现象与生活本质，致力于打破信息差，启发深度思考。
+                         </p>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Contact & Networking -->
+    <section id="contact" class="min-h-[70vh] flex flex-col justify-center items-center py-20 px-6 relative bg-gray-50">
+        <div class="text-center max-w-2xl reveal-text">
+            <h2 class="text-xs font-bold tracking-widest uppercase mb-6 text-gray-400">05 / CONNECT</h2>
+            <h3 class="text-4xl md:text-6xl font-serif mb-8">寻找同频的你</h3>
+            <p class="text-gray-600 mb-12 leading-relaxed">
+                我想认识这样的人：<br>
+                不满足于现状的<b>破局者</b>，<br>
+                对技术有信仰、对世界有温度的<b>创造者</b>。<br>
+                如果你有好的想法，或者只是想喝杯咖啡聊聊 AI 与未来。
+            </p>
+            
+            <a href="mailto:contact@guohansen.com" class="inline-block border-b-2 border-black pb-1 text-xl md:text-2xl hover:text-gray-600 hover:border-gray-600 transition-all hover-trigger">
+                Get in Touch ->
+            </a>
+            
+            <div class="mt-16 flex justify-center space-x-8 text-sm font-bold tracking-widest uppercase">
+                <a href="#" class="hover:line-through hover-trigger">WeChat</a>
+                <a href="#" class="hover:line-through hover-trigger">Xiaohongshu</a>
+                <a href="#" class="hover:line-through hover-trigger">Github</a>
+            </div>
+        </div>
+        
+        <footer class="absolute bottom-6 w-full text-center">
+            <p class="text-[10px] text-gray-400 uppercase tracking-widest">
+                © 2025 Guo Hansen. Designed with logic & love.
+            </p>
+        </footer>
+    </section>
+
+    <script>
+        // --- Custom Cursor Logic ---
+        const cursor = document.getElementById('cursor');
+        const hoverTriggers = document.querySelectorAll('.hover-trigger');
+
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            }
+        });
+
+        hoverTriggers.forEach(trigger => {
+            trigger.addEventListener('mouseenter', () => {
+                cursor.classList.add('hovered');
+            });
+            trigger.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hovered');
+            });
+        });
+
+        // --- Intersection Observer for Reveals ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-text').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Canvas Background Animation (Tech/Neural Network feel) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const particleCount = window.innerWidth < 768 ? 30 : 60; // Less particles on mobile
+        const connectionDistance = 150;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = '#000000'; // Black dots
+                ctx.globalAlpha = 0.1;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initCanvas() {
+            resize();
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            animate();
+        }
+
+        // Mouse interaction for canvas
+        let mouseX = 0;
+        let mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+
+                // Draw lines between nearby particles
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < connectionDistance) {
+                        ctx.strokeStyle = '#000000';
+                        ctx.globalAlpha = 1 - (dist / connectionDistance);
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Interaction with mouse
+                const dx = p.x - mouseX;
+                const dy = p.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200) {
+                     // Gentle repulsion or attraction
+                     p.x += dx * 0.005; 
+                     p.y += dy * 0.005;
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            particles = [];
+            resize();
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        });
+
+        initCanvas();
+
+    </script>
+</body>
+</html>

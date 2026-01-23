@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 | 逆世界限定版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Noto+Serif+SC:wght@700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --stranger-red: #ff1111;
+            --stranger-glow: rgba(255, 0, 0, 0.6);
+            --bg-dark: #050505;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ccc;
+            font-family: 'Roboto Mono', 'Noto Serif SC', monospace; /* Tech/Retro feel */
+            overflow-x: hidden;
+        }
+
+        /* --- Stranger Things Title Typography --- */
+        .stranger-title {
+            font-family: 'Noto Serif SC', serif; /* Switch to Chinese Serif */
+            color: transparent;
+            -webkit-text-stroke: 2px var(--stranger-red);
+            text-transform: uppercase;
+            letter-spacing: 0.1em; /* Adjusted for Chinese */
+            position: relative;
+            text-shadow: 0 0 15px var(--stranger-glow);
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        /* Connecting bars for the title style */
+        .stranger-bar {
+            height: 2px;
+            background: var(--stranger-red);
+            box-shadow: 0 0 10px var(--stranger-red);
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        @keyframes breathe {
+            0%, 100% { text-shadow: 0 0 10px var(--stranger-glow), 0 0 20px var(--stranger-red); opacity: 1; }
+            50% { text-shadow: 0 0 5px var(--stranger-glow), 0 0 10px var(--stranger-red); opacity: 0.8; }
+        }
+
+        /* --- Upside Down Particles (Ash/Spores) --- */
+        #spore-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        /* --- VHS Scanlines & Vignette --- */
+        .vhs-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50;
+            pointer-events: none;
+            background: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            box-shadow: inset 0 0 150px rgba(0,0,0,0.9); /* Heavy Vignette */
+        }
+
+        /* --- Flickering Lights (Christmas Lights vibe) --- */
+        .flicker-text {
+            animation: flicker 3s infinite alternate;
+        }
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.3; }
+        }
+
+        /* --- Section Styling --- */
+        .chapter-header {
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .chapter-num {
+            color: var(--stranger-red);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px var(--stranger-red);
+        }
+
+        /* --- Red Line Hover Effect --- */
+        .hover-red-line {
+            position: relative;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        .hover-red-line::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--stranger-red);
+            box-shadow: 0 0 8px var(--stranger-red);
+            transition: width 0.3s ease;
+        }
+        .hover-red-line:hover::after {
+            width: 100%;
+        }
+        .hover-red-line:hover {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- Glitch Effect for Important Text --- */
+        .glitch-static:hover {
+            animation: glitch-skew 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+            color: var(--stranger-red);
+        }
+        @keyframes glitch-skew {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+    </style>
+</head>
+<body class="selection:bg-red-900 selection:text-white">
+
+    <!-- The Spore Particles -->
+    <canvas id="spore-canvas"></canvas>
+    
+    <!-- VHS Overlay (Scanlines + Vignette) -->
+    <div class="vhs-overlay"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-4xl mx-auto px-6 py-20 md:py-32">
+        
+        <!-- INTRO / TITLE CARD -->
+        <header class="text-center mb-32 relative">
+            <!-- Small top text -->
+            <p class="text-xs uppercase tracking-[0.3em] text-red-500 mb-4 animate-pulse">
+                欢迎来到 · 逆世界
+            </p>
+
+            <!-- The Main Title Block -->
+            <div class="inline-block relative">
+                <div class="stranger-bar w-[80%] mx-auto mb-2"></div>
+                <h1 class="text-6xl md:text-8xl font-black stranger-title leading-tight md:leading-none">
+                    郭<br>瀚森
+                </h1>
+                <div class="stranger-bar w-[100%] mx-auto mt-2"></div>
+            </div>
+
+            <h2 class="mt-8 text-xl md:text-2xl font-bold tracking-widest uppercase text-gray-500">
+                <span class="text-red-500">INFJ</span> 创造者
+            </h2>
+        </header>
+
+        <!-- CHAPTER ONE: PROFILE -->
+        <section class="mb-24">
+            <div class="chapter-header">
+                <span class="chapter-num">第一章</span>
+                <h3 class="text-3xl text-white font-serif mt-2">个人档案</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 text-sm leading-relaxed text-gray-400">
+                <div>
+                    <p class="mb-6">
+                        <strong class="text-white">当前坐标：</strong> 杭州 <span class="text-red-900 text-[10px]">(曾驻：北京)</span>
+                    </p>
+                    <p>
+                        曾经是教育行业的业务指挥官，突然从庞大的企业机器中“消失”，随后在独立开发的荒原上重新现身。
+                    </p>
+                </div>
+                <div>
+                    <p class="mb-6 flicker-text">
+                        <strong class="text-white">角色：</strong> 独立开发者 & IP 创造者
+                    </p>
+                    <p>
+                        他游走在人性与算法的边缘，致力于构建那些能在黑暗中发光、且具备生存能力的工具与故事。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER TWO: PHILOSOPHY -->
+        <section class="mb-24">
+            <div class="chapter-header">
+                <span class="chapter-num">第二章</span>
+                <h3 class="text-3xl text-white font-serif mt-2">生存法则</h3>
+            </div>
+
+            <div class="bg-red-900/10 border border-red-900/30 p-8 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-1 h-full bg-red-600 shadow-[0_0_15px_red]"></div>
+                
+                <blockquote class="text-xl md:text-3xl font-serif text-gray-300 italic mb-8 relative z-10">
+                    "在这个充满怪物（算法）的世界里，<span class="text-red-500 font-bold flicker-text">真诚</span> 是唯一有效的武器。"
+                </blockquote>
+
+                <div class="grid md:grid-cols-3 gap-6 text-xs uppercase tracking-widest text-red-400/70">
+                    <div class="hover-red-line cursor-crosshair">01. 减法 (Subtraction)</div>
+                    <div class="hover-red-line cursor-crosshair">02. 利他 (Altruism)</div>
+                    <div class="hover-red-line cursor-crosshair">03. 执行 (Execution)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER THREE: EVIDENCE (WORKS) -->
+        <section class="mb-24">
+            <div class="chapter-header">
+                <span class="chapter-num">第三章</span>
+                <h3 class="text-3xl text-white font-serif mt-2">关键物证</h3>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Evidence A -->
+                <div class="flex flex-col md:flex-row gap-6 items-center hover:bg-white/5 p-4 transition-colors rounded-lg border border-transparent hover:border-red-900/30">
+                    <div class="w-full md:w-48 h-32 bg-black border border-red-900 flex items-center justify-center shadow-[0_0_10px_rgba(255,0,0,0.2)]">
+                        <span class="text-4xl font-serif text-red-600 font-bold animate-pulse">20W</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xl text-white font-bold mb-1 glitch-static cursor-pointer">酥饼小屋</h4>
+                        <p class="text-xs text-red-400 uppercase tracking-widest mb-2">代号：治愈系媒体</p>
+                        <p class="text-sm text-gray-500">
+                            一个容纳了 20 万幸存者的避难所。证明了在互联网的寒冬中，温暖的内容依然是刚需。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Evidence B -->
+                <div class="flex flex-col md:flex-row gap-6 items-center hover:bg-white/5 p-4 transition-colors rounded-lg border border-transparent hover:border-red-900/30">
+                     <div class="w-full md:w-48 h-32 bg-black border border-red-900 flex items-center justify-center shadow-[0_0_10px_rgba(255,0,0,0.2)]">
+                        <span class="text-2xl font-serif text-red-600 font-bold italic">绝密</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xl text-white font-bold mb-1 glitch-static cursor-pointer">《蒙在鼓里》</h4>
+                        <p class="text-xs text-red-400 uppercase tracking-widest mb-2">代号：深度情报</p>
+                        <p class="text-sm text-gray-500">
+                            一份关于商业真相的档案。打破信息差的幻象，揭示表象之下运作的真实逻辑。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER FOUR: CONTACT -->
+        <section class="text-center pt-12 pb-24">
+            <h2 class="text-4xl font-serif text-red-600 mb-8 stranger-title" style="font-size: 2rem; -webkit-text-stroke: 1px var(--stranger-red);">
+                发射信号
+            </h2>
+            
+            <p class="text-gray-500 mb-10 max-w-lg mx-auto">
+                你是同路人吗？如果是，请用灯光回应。
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center gap-6 text-sm font-bold tracking-widest uppercase">
+                <a href="#" class="border border-red-800 text-red-500 px-6 py-3 hover:bg-red-900 hover:text-white transition-all shadow-[0_0_10px_rgba(255,0,0,0.2)]">
+                    微信 (WeChat)
+                </a>
+                <a href="#" class="border border-red-800 text-red-500 px-6 py-3 hover:bg-red-900 hover:text-white transition-all shadow-[0_0_10px_rgba(255,0,0,0.2)]">
+                    小红书 (Red)
+                </a>
+                <a href="#" class="border border-red-800 text-red-500 px-6 py-3 hover:bg-red-900 hover:text-white transition-all shadow-[0_0_10px_rgba(255,0,0,0.2)]">
+                    Github
+                </a>
+            </div>
+            
+            <footer class="mt-20 text-[10px] text-red-900 uppercase tracking-widest">
+                © 198X - 2025 郭瀚森 / 霍金斯实验室
+            </footer>
+        </section>
+
+    </main>
+
+    <script>
+        // --- The "Upside Down" Particles (Spores/Ash) ---
+        const canvas = document.getElementById('spore-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height; // Start anywhere
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100; // Start below screen
+                this.speed = Math.random() * 0.5 + 0.2;
+                this.size = Math.random() * 2 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.drift = Math.random() * 2 - 1; // Left or right drift
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.x += this.drift * 0.2;
+                
+                // Fade in/out randomly
+                if (Math.random() > 0.98) {
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+
+                if (this.y < -10) this.reset();
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(150, 150, 150, ${this.opacity})`; // Ash grey
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            resize();
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 50 : 150;
+            for(let i=0; i<particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => { resize(); init(); });
+        init();
+        animate();
+    </script>
+</body>
+</html>

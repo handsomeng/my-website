@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 | The Editorial - Vol.2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #1a1a1a;
+            --off-white: #f4f4f0;
+            --accent: #c0392b; /* Deep Red for emphasis */
+            --line-color: #d1d1d1;
+        }
+        
+        body {
+            background-color: var(--off-white);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Typography Utils */
+        .text-justify-last { text-align-last: justify; }
+        .drop-cap::first-letter {
+            font-size: 4rem;
+            float: left;
+            line-height: 0.8;
+            margin-right: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+        }
+
+        /* Editorial Lines */
+        .grid-line-x {
+            width: 100%;
+            height: 1px;
+            background-color: var(--line-color);
+        }
+        .grid-line-y {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: var(--line-color);
+        }
+
+        /* Image Mask Reveal */
+        .reveal-img {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .reveal-img.visible {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* Text Reveal */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee */
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: flex;
+        }
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        
+        /* Custom Selection */
+        ::selection {
+            background: var(--black);
+            color: var(--off-white);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Vertical Grid Lines (Background) -->
+    <div class="fixed inset-0 pointer-events-none z-0 flex justify-between px-6 md:px-12 max-w-[1600px] mx-auto">
+        <div class="grid-line-y left-6 md:left-12"></div>
+        <div class="hidden md:block grid-line-y left-1/3"></div>
+        <div class="hidden md:block grid-line-y right-1/3"></div>
+        <div class="grid-line-y right-6 md:right-12"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 md:px-12 py-6 mix-blend-difference text-[#f4f4f0]">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-end">
+            <div>
+                <div class="text-[10px] uppercase tracking-widest mb-1 opacity-70">Portfolio</div>
+                <div class="font-bold text-lg leading-none">GUO HANSEN.</div>
+            </div>
+            <div class="text-[10px] uppercase tracking-widest hidden md:block">
+                Vol. 2025 / Hangzhou Edition
+            </div>
+            <div class="flex gap-6 text-xs font-medium uppercase tracking-widest">
+                <a href="#editor" class="hover:underline">Profile</a>
+                <a href="#features" class="hover:underline">Features</a>
+                <a href="#contact" class="hover:underline">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative z-10 min-h-screen flex flex-col justify-center px-6 md:px-12 pt-20 max-w-[1600px] mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-full items-center">
+            
+            <!-- Big Typography -->
+            <div class="md:col-span-8 reveal-text">
+                <div class="text-xs uppercase tracking-[0.3em] mb-4 text-gray-500">The Narrative of a Digital Nomad</div>
+                <h1 class="text-6xl md:text-[8rem] leading-[0.85] font-serif font-semibold tracking-tight mb-8">
+                    Thinking <br>
+                    <span class="italic font-normal ml-12 md:ml-24">Inside</span> The <br>
+                    Algorithmic <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-black">Box.</span>
+                </h1>
+            </div>
+
+            <!-- Meta Data Sidebar -->
+            <div class="md:col-span-4 flex flex-col justify-end h-full pb-12 reveal-text" style="transition-delay: 200ms;">
+                <div class="border-t border-black pt-4 mb-8">
+                    <span class="block text-[10px] uppercase tracking-widest text-gray-500 mb-1">Current Location</span>
+                    <span class="text-2xl font-serif italic">Hangzhou, CN</span>
+                    <span class="block text-xs text-gray-400 mt-1">30.2741° N, 120.1551° E</span>
+                </div>
+                <div class="border-t border-black pt-4 mb-8">
+                     <span class="block text-[10px] uppercase tracking-widest text-gray-500 mb-1">Role</span>
+                     <span class="text-xl">Indie Developer & <br>Creator</span>
+                </div>
+                <div class="border-t border-black pt-4">
+                     <span class="block text-[10px] uppercase tracking-widest text-gray-500 mb-1">Personality Type</span>
+                     <span class="text-xl">INFJ <span class="text-sm text-gray-500 serif italic">- The Advocate</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 left-6 md:left-12 text-[10px] uppercase tracking-widest animate-pulse">
+            Scroll to Read ↓
+        </div>
+    </header>
+
+    <div class="grid-line-x"></div>
+
+    <!-- Editorial: About -->
+    <section id="editor" class="py-24 px-6 md:px-12 max-w-[1600px] mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-4">
+                <span class="text-6xl md:text-8xl font-serif text-gray-200 absolute -top-10 -left-4 z-[-1]">01</span>
+                <h2 class="text-3xl font-serif italic mb-6">Editor's Note</h2>
+                <div class="w-12 h-0.5 bg-black mb-6"></div>
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Abstract Office" class="w-full h-64 object-cover grayscale contrast-125 reveal-img">
+                <p class="text-[10px] uppercase text-gray-500 mt-2 text-right">Figure 1.1: The Workspace</p>
+            </div>
+            
+            <div class="md:col-span-8 md:pl-12 flex flex-col justify-center reveal-text">
+                <h3 class="text-2xl md:text-4xl mb-8 leading-tight font-light">
+                    From the bustling education sector in Beijing to the serene independent creation in Hangzhou.
+                </h3>
+                <div class="columns-1 md:columns-2 gap-12 text-sm md:text-base leading-relaxed text-gray-800 text-justify">
+                    <p class="mb-4 drop-cap">
+                        I used to be a business leader in an education company, navigating the complex currents of the corporate world. It was a time of rapid growth, but also of constant noise.
+                    </p>
+                    <p class="mb-4">
+                        Now, I identify as an Independent Developer and Content Creator. The transition wasn't just geographical—moving from Beijing to Hangzhou—but philosophical. It was a shift from <span class="italic font-serif font-bold">Scaling Up</span> to <span class="italic font-serif font-bold">Deepening Down</span>.
+                    </p>
+                    <p class="mb-4">
+                        As an INFJ, I find strength in solitude and strategy. My work now focuses on IP Incubation and AI Empowerment. I believe that in an era of artificial intelligence, the most valuable currency is authentic human connection and long-term thinking.
+                    </p>
+                    <p>
+                        "Sincerity is the ultimate strategy; Long-termism is the only shortcut." This isn't just a slogan; it's the editorial guideline for my life.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="grid-line-x"></div>
+
+    <!-- Features / Services -->
+    <section id="features" class="py-24 px-6 md:px-12 max-w-[1600px] mx-auto relative z-10 bg-white">
+        <div class="flex justify-between items-end mb-16">
+            <h2 class="text-5xl md:text-7xl font-serif">Services</h2>
+            <span class="text-xs uppercase tracking-widest border border-black px-2 py-1">Available for Hire</span>
+        </div>
+
+        <div class="space-y-0">
+            <!-- Item 1 -->
+            <div class="group border-t border-black py-12 grid grid-cols-1 md:grid-cols-12 gap-8 hover:bg-gray-50 transition-colors cursor-pointer reveal-text">
+                <div class="md:col-span-2 text-xl font-serif italic text-gray-400 group-hover:text-black transition-colors">No. 01</div>
+                <div class="md:col-span-4">
+                    <h3 class="text-3xl font-serif mb-2">IP Incubation</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-500">Brand Strategy / Content SOP</p>
+                </div>
+                <div class="md:col-span-4 text-sm text-gray-600 leading-relaxed flex items-center">
+                    Helping you build a personal brand from scratch. Diagnosing positioning, creating content strategies, and designing commercialization paths.
+                </div>
+                <div class="md:col-span-2 flex justify-end items-center">
+                    <span class="text-4xl font-light group-hover:translate-x-2 transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="group border-t border-b border-black py-12 grid grid-cols-1 md:grid-cols-12 gap-8 hover:bg-gray-50 transition-colors cursor-pointer reveal-text">
+                <div class="md:col-span-2 text-xl font-serif italic text-gray-400 group-hover:text-black transition-colors">No. 02</div>
+                <div class="md:col-span-4">
+                    <h3 class="text-3xl font-serif mb-2">AI Empowerment</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-500">Workflow / Automation</p>
+                </div>
+                <div class="md:col-span-4 text-sm text-gray-600 leading-relaxed flex items-center">
+                    Implementing AI workflows into real business scenarios. Developing automated scripts to boost efficiency and solve specific pain points.
+                </div>
+                <div class="md:col-span-2 flex justify-end items-center">
+                    <span class="text-4xl font-light group-hover:translate-x-2 transition-transform">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Works (Visual Heavy) -->
+    <section class="py-24 px-6 md:px-12 max-w-[1600px] mx-auto relative z-10">
+        <h2 class="text-xs uppercase tracking-[0.3em] mb-12 text-center">Featured Stories</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+            <!-- Work 1 -->
+            <div class="flex flex-col reveal-text">
+                <div class="relative overflow-hidden mb-6 aspect-[4/5] bg-gray-200">
+                    <div class="absolute inset-0 flex items-center justify-center bg-[#f0f0f0] text-gray-300">
+                        <!-- Placeholder Art -->
+                        <span class="text-[8rem] font-serif opacity-20">20W</span>
+                    </div>
+                     <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors duration-500"></div>
+                </div>
+                <div class="flex justify-between items-baseline border-b border-black pb-4 mb-4">
+                    <h3 class="text-2xl font-serif italic">Subing's Hut</h3>
+                    <span class="text-xs font-bold">200K+ Followers</span>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    A case study in "Slow Media". Building a healing community in a fast-paced digital environment.
+                </p>
+            </div>
+
+            <!-- Work 2 -->
+            <div class="flex flex-col md:mt-24 reveal-text">
+                <div class="relative overflow-hidden mb-6 aspect-[4/5] bg-black text-white p-12 flex flex-col justify-between">
+                    <div class="text-xs uppercase tracking-widest border-b border-white/30 pb-4">Newsletter</div>
+                    <h3 class="text-5xl font-serif leading-tight">In The <br> <span class="italic">Dark</span></h3>
+                    <p class="text-sm font-light opacity-80">Decrypting the signals.</p>
+                </div>
+                <div class="flex justify-between items-baseline border-b border-black pb-4 mb-4">
+                    <h3 class="text-2xl font-serif italic">In The Dark (蒙在鼓里)</h3>
+                    <span class="text-xs font-bold">Insight Column</span>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Deconstructing commercial phenomena and breaking information asymmetry. A column for the thoughtful.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto / Footer -->
+    <footer id="contact" class="bg-[#1a1a1a] text-[#f4f4f0] pt-24 pb-12 px-6 md:px-12 relative z-10">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-24">
+                <div>
+                    <h2 class="text-5xl md:text-7xl font-serif mb-8">Let's start a <br><span class="italic text-gray-500">dialogue.</span></h2>
+                    <p class="text-lg font-light text-gray-400 max-w-md">
+                        Seeking fellow disruptors and creators. If you have an idea, or just want to discuss the future of AI.
+                    </p>
+                </div>
+                <div class="flex flex-col justify-end items-start md:items-end">
+                    <a href="mailto:contact@guohansen.com" class="text-2xl md:text-3xl border-b border-white/30 pb-2 hover:text-gray-300 hover:border-white transition-all mb-8">
+                        contact@guohansen.com
+                    </a>
+                    <div class="flex gap-8 text-sm uppercase tracking-widest text-gray-500">
+                        <a href="#" class="hover:text-white transition-colors">WeChat</a>
+                        <a href="#" class="hover:text-white transition-colors">Red Book</a>
+                        <a href="#" class="hover:text-white transition-colors">Github</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-gray-600">
+                <div class="mb-4 md:mb-0">
+                    &copy; 2025 Guo Hansen. All rights reserved.
+                </div>
+                <div class="flex gap-4">
+                    <span>Designed with Logic</span>
+                    <span>&</span>
+                    <span>Love</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal Animation on Scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('reveal-img')) {
+                        entry.target.classList.add('visible');
+                    } else if (entry.target.classList.contains('reveal-text')) {
+                        entry.target.classList.add('visible');
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-img, .reveal-text').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

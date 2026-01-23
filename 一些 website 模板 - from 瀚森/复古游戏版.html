@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 | PLAYER 1 - READY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #212529;
+            --pixel-green: #43b581;
+            --pixel-yellow: #f1c40f;
+            --pixel-red: #e74c3c;
+            --pixel-blue: #3498db;
+            --pixel-white: #ecf0f1;
+            --pixel-border: 4px;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: var(--pixel-white);
+            font-family: 'Press Start 2P', 'Courier New', Courier, monospace; /* Pixel font for EN, Mono for CN */
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewport="0 0 24 24" fill="white"><rect x="10" y="0" width="4" height="4"/><rect x="6" y="4" width="4" height="4"/><rect x="14" y="4" width="4" height="4"/><rect x="2" y="8" width="4" height="4"/><rect x="18" y="8" width="4" height="4"/><rect x="2" y="12" width="4" height="4"/><rect x="18" y="12" width="4" height="4"/><rect x="6" y="16" width="4" height="4"/><rect x="14" y="16" width="4" height="4"/><rect x="10" y="20" width="4" height="4"/></svg>'), auto;
+        }
+
+        /* --- NES Style Box Container --- */
+        .nes-container {
+            position: relative;
+            background-color: #fff;
+            color: #000;
+            padding: 1.5rem;
+            border-style: solid;
+            border-width: 4px;
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8" ?><svg version="1.1" width="5" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="rgb(33,37,41)" /></svg>');
+            border-image-outset: 2px;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+            margin-bottom: 2rem;
+        }
+
+        .nes-container.is-dark {
+            background-color: #000;
+            color: #fff;
+            border-image-source: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8" ?><svg version="1.1" width="5" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="white" /></svg>');
+        }
+
+        .nes-container.with-title > .title {
+            display: table;
+            padding: 0 0.5rem;
+            margin: -2.5rem 0 1rem;
+            background-color: #000;
+            color: #fff;
+            border: 4px solid #fff;
+            font-size: 1rem;
+        }
+        
+        /* Specific borders for light containers */
+        .nes-container:not(.is-dark).with-title > .title {
+            background-color: #fff;
+            color: #000;
+            border: 4px solid #000;
+        }
+
+        /* --- 8-bit Button --- */
+        .nes-btn {
+            border-image-slice: 2;
+            border-image-width: 2;
+            border-image-repeat: stretch;
+            border-image-source: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8" ?><svg version="1.1" width="5" height="5" xmlns="http://www.w3.org/2000/svg"><path d="M2 1 h1 v1 h-1 z M1 2 h1 v1 h-1 z M3 2 h1 v1 h-1 z M2 3 h1 v1 h-1 z" fill="rgb(33,37,41)" /></svg>');
+            border-image-outset: 2px;
+            background-color: #fff;
+            color: #000;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: inline-block;
+            margin: 4px;
+        }
+
+        .nes-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: inset 4px 4px 0px rgba(0,0,0,0.2);
+            border-image-outset: 0px;
+        }
+
+        .nes-btn.is-primary {
+            background-color: var(--pixel-blue);
+            color: #fff;
+        }
+        .nes-btn.is-success {
+            background-color: var(--pixel-green);
+            color: #fff;
+        }
+        .nes-btn.is-warning {
+            background-color: var(--pixel-yellow);
+            color: #000;
+        }
+        .nes-btn.is-error {
+            background-color: var(--pixel-red);
+            color: #fff;
+        }
+
+        /* --- Animations --- */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Scanline Effect */
+        .scanlines {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            opacity: 0.6;
+        }
+
+        /* Glitch Text */
+        .glitch {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(20px, 9999px, 80px, 0); }
+            20% { clip: rect(90px, 9999px, 10px, 0); }
+            40% { clip: rect(50px, 9999px, 20px, 0); }
+            60% { clip: rect(10px, 9999px, 60px, 0); }
+            80% { clip: rect(80px, 9999px, 30px, 0); }
+            100% { clip: rect(40px, 9999px, 70px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(80px, 9999px, 20px, 0); }
+            20% { clip: rect(10px, 9999px, 90px, 0); }
+            40% { clip: rect(50px, 9999px, 50px, 0); }
+            60% { clip: rect(20px, 9999px, 10px, 0); }
+            80% { clip: rect(60px, 9999px, 80px, 0); }
+            100% { clip: rect(30px, 9999px, 40px, 0); }
+        }
+
+        /* Chinese Font Override to look monospace */
+        .font-pixel-cn {
+            font-family: 'VT323', 'Courier New', Courier, monospace;
+            font-size: 1.1em;
+            letter-spacing: -1px;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <div class="scanlines"></div>
+
+    <!-- Top Bar -->
+    <header class="w-full bg-black border-b-4 border-gray-700 p-4 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="text-xs md:text-sm text-yellow-400">
+                <span class="text-red-500">❤</span> HP: 100/100 | LVL: 99
+            </div>
+            <div class="hidden md:flex space-x-4 text-[10px] md:text-xs">
+                <a href="#stats" class="hover:text-green-400 blink-hover">[ STATS ]</a>
+                <a href="#skills" class="hover:text-blue-400 blink-hover">[ SKILLS ]</a>
+                <a href="#quests" class="hover:text-red-400 blink-hover">[ QUESTS ]</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="max-w-4xl mx-auto px-4 mt-12 mb-20">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-24">
+            <div class="inline-block mb-4 animate-bounce">
+                <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=GuoHansen&backgroundColor=b6e3f4" alt="Avatar" class="w-24 h-24 border-4 border-white shadow-lg mx-auto bg-gray-800">
+            </div>
+            <h1 class="text-3xl md:text-5xl mb-6 text-yellow-400 glitch" data-text="GUO HANSEN">GUO HANSEN</h1>
+            
+            <div class="nes-container is-dark with-title inline-block text-left max-w-2xl w-full">
+                <p class="title text-green-400">CHARACTER INFO</p>
+                <div class="font-pixel-cn space-y-2 text-sm md:text-base">
+                    <p>> CLASS: <span class="text-blue-400">Indie Developer</span></p>
+                    <p>> TYPE: <span class="text-purple-400">INFJ (The Sage)</span></p>
+                    <p>> LOC: <span class="text-gray-400">Beijing</span> -> <span class="text-green-400">Hangzhou [Base]</span></p>
+                    <p>> MISSION: <span class="cursor-blink">_</span></p>
+                </div>
+            </div>
+            
+            <div class="mt-8">
+                <a href="#quests" class="nes-btn is-primary">START GAME</a>
+                <a href="#contact" class="nes-btn">OPTIONS</a>
+            </div>
+        </section>
+
+        <!-- Stats / About -->
+        <section id="stats" class="mb-20">
+            <div class="nes-container with-title">
+                <p class="title">PLAYER PHILOSOPHY</p>
+                
+                <div class="grid md:grid-cols-3 gap-8 text-center font-pixel-cn">
+                    <div class="p-2">
+                        <div class="text-4xl mb-2">✂️</div>
+                        <h3 class="text-lg font-bold mb-2">MINIMALISM</h3>
+                        <p class="text-xs text-gray-600">Doing subtraction. Focus on high-value loot only.</p>
+                        <div class="w-full bg-gray-300 h-2 mt-2 border-2 border-black"><div class="bg-blue-500 h-full w-[90%]"></div></div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-4xl mb-2">🤝</div>
+                        <h3 class="text-lg font-bold mb-2">ALTRUISM</h3>
+                        <p class="text-xs text-gray-600">Co-op mode enabled. Helping others levels you up.</p>
+                        <div class="w-full bg-gray-300 h-2 mt-2 border-2 border-black"><div class="bg-green-500 h-full w-[85%]"></div></div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-4xl mb-2">🔨</div>
+                        <h3 class="text-lg font-bold mb-2">EXECUTION</h3>
+                        <p class="text-xs text-gray-600">No cheat codes. Building real tools for real problems.</p>
+                        <div class="w-full bg-gray-300 h-2 mt-2 border-2 border-black"><div class="bg-red-500 h-full w-[95%]"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Tree (Services) -->
+        <section id="skills" class="mb-20">
+             <div class="nes-container is-dark with-title">
+                <p class="title text-yellow-400">SKILL TREE</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- Left Branch -->
+                    <div class="border-2 border-dashed border-gray-600 p-4 relative">
+                        <div class="absolute -top-3 left-4 bg-black px-2 text-xs text-blue-400">PATH: CONTENT</div>
+                        <h3 class="text-xl mb-4 text-green-400">> IP INCUBATION</h3>
+                        <p class="font-pixel-cn text-xs text-gray-300 mb-4">
+                            Helping players build their reputation server-wide.
+                        </p>
+                        <ul class="list-none text-xs space-y-2 font-pixel-cn">
+                            <li>[x] Positioning Analysis</li>
+                            <li>[x] Content Strategy (SOP)</li>
+                            <li>[ ] Monetization (Locked)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Right Branch -->
+                    <div class="border-2 border-dashed border-gray-600 p-4 relative">
+                        <div class="absolute -top-3 left-4 bg-black px-2 text-xs text-red-400">PATH: TECH</div>
+                        <h3 class="text-xl mb-4 text-green-400">> AI DEPLOYMENT</h3>
+                        <p class="font-pixel-cn text-xs text-gray-300 mb-4">
+                            Automating grinding tasks with advanced scripts.
+                        </p>
+                        <ul class="list-none text-xs space-y-2 font-pixel-cn">
+                            <li>[x] Workflow Automation</li>
+                            <li>[x] Efficiency Tools</li>
+                            <li>[x] Custom Scripts</li>
+                        </ul>
+                    </div>
+
+                </div>
+             </div>
+        </section>
+
+        <!-- Quests (Works) -->
+        <section id="quests" class="mb-20">
+            <h2 class="text-2xl mb-8 text-center text-white"><span class="text-yellow-400">★</span> COMPLETED QUESTS <span class="text-yellow-400">★</span></h2>
+            
+            <!-- Quest 1 -->
+            <div class="nes-container mb-8 hover:bg-gray-100 transition-colors">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="w-full md:w-32 h-32 bg-gray-900 border-4 border-black flex items-center justify-center flex-shrink-0">
+                        <span class="text-2xl text-yellow-500 font-bold">20W+</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">QUEST: <span class="text-blue-600">Subing's Hut</span></h3>
+                        <div class="flex gap-2 mb-2 text-[10px]">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 border border-black">MEDIA</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 border border-black">HEALING</span>
+                        </div>
+                        <p class="font-pixel-cn text-xs text-gray-700">
+                            A healing sanctuary for 200,000+ weary travelers. Proved that "Slow is Fast" strategy works in this meta.
+                        </p>
+                        <div class="mt-4">
+                            <span class="text-[10px] text-green-600">REWARD: LOYAL COMMUNITY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quest 2 -->
+            <div class="nes-container hover:bg-gray-100 transition-colors">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="w-full md:w-32 h-32 bg-gray-900 border-4 border-black flex items-center justify-center flex-shrink-0">
+                        <span class="text-4xl text-purple-500">?</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">QUEST: <span class="text-purple-600">Hidden Truths</span></h3>
+                        <div class="flex gap-2 mb-2 text-[10px]">
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 border border-black">WRITING</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 border border-black">INSIGHT</span>
+                        </div>
+                        <p class="font-pixel-cn text-xs text-gray-700">
+                            Newsletter "蒙在鼓里" (In the Dark). Decrypting commercial signals and breaking information barriers.
+                        </p>
+                        <div class="mt-4">
+                            <span class="text-[10px] text-green-600">REWARD: DEEP THINKING</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact (Game Over) -->
+        <section id="contact" class="text-center py-12 bg-black border-4 border-gray-700">
+            <h2 class="text-2xl text-red-500 mb-4 blink-hover">INSERT COIN TO CONTINUE</h2>
+            <p class="font-pixel-cn text-gray-400 mb-8 max-w-lg mx-auto text-xs md:text-sm">
+                Looking for Player 2? Whether you want to form a party or just chat about the future meta.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#" class="nes-btn is-success">WECHAT</a>
+                <a href="#" class="nes-btn is-error">RED BOOK</a>
+                <a href="#" class="nes-btn">GITHUB</a>
+            </div>
+
+            <div class="mt-12 text-[10px] text-gray-600 font-pixel-cn">
+                CREDITS: © 2025 GUO HANSEN<br>
+                ALL RIGHTS RESERVED
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Typing Effect for Mission
+        const text = "Exploring the boundary between TECH and HUMANITY...";
+        const container = document.querySelector('.cursor-blink').previousSibling;
+        // Simple manual replacement to avoid complexity in this file
+        document.querySelector('.cursor-blink').previousSibling.textContent = text;
+    </script>
+</body>
+</html>

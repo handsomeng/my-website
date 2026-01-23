@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭瀚森 Pro | 强得离谱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-grey: #f5f5f7;
+            --apple-text: #1d1d1f;
+            --apple-blue: #0071e3;
+            --apple-blue-hover: #0077ed;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Noto Serif SC", sans-serif;
+            background-color: #fff;
+            color: var(--apple-text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav Blur */
+        .nav-blur {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Typography */
+        .hero-title {
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+        }
+
+        /* Apple Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.165, 0.84, 0.44, 1), transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #2c3e50 0%, #0071e3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Bento Grid Card */
+        .apple-card {
+            background-color: var(--apple-grey);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .apple-card:hover {
+            transform: scale(1.02);
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-6 h-12 flex justify-between items-center text-xs font-medium text-[#1d1d1f] tracking-wide">
+            <a href="#" class="opacity-80 hover:opacity-100 transition-opacity text-base font-semibold"> Guo Hansen</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#overview" class="hover:text-blue-600 transition-colors">概览</a>
+                <a href="#specs" class="hover:text-blue-600 transition-colors">技术规格</a>
+                <a href="#gallery" class="hover:text-blue-600 transition-colors">作品集</a>
+                <a href="#contact" class="hover:text-blue-600 transition-colors">联系</a>
+            </div>
+            <a href="#contact" class="bg-[#0071e3] text-white px-3 py-1 rounded-full hover:bg-[#0077ed] transition-colors">购买咨询</a>
+        </div>
+    </nav>
+
+    <!-- Sub-nav for "Product Name" -->
+    <div class="sticky top-12 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 hidden md:block">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex justify-between items-center">
+            <h2 class="text-xl font-semibold">Guo Hansen <span class="text-xs bg-black text-white px-1.5 py-0.5 rounded ml-1">Pro</span></h2>
+            <div class="text-xs text-orange-600">
+                新一代创作者。
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="overview" class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 pb-32">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <p class="text-lg md:text-xl font-semibold text-[#f56300] fade-up">全新登场</p>
+            <h1 class="text-5xl md:text-8xl font-bold hero-title text-[#1d1d1f] fade-up" style="transition-delay: 100ms;">
+                独立开发。<br>
+                大师级表现。
+            </h1>
+            <p class="text-xl md:text-3xl font-medium text-gray-500 mt-6 max-w-2xl mx-auto leading-relaxed fade-up" style="transition-delay: 200ms;">
+                从北京的商业战场，到杭州的灵感高地。<br>
+                <span class="text-black">INFJ 芯片</span>驱动，算力全开。
+            </p>
+            
+            <div class="pt-10 flex flex-col md:flex-row justify-center gap-6 text-xl font-medium fade-up" style="transition-delay: 300ms;">
+                <span class="text-blue-600 hover:underline cursor-pointer flex items-center justify-center gap-1">
+                    进一步了解 IP 孵化 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
+                <span class="text-blue-600 hover:underline cursor-pointer flex items-center justify-center gap-1">
+                    查看 AI 解决方案 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
+            </div>
+        </div>
+
+        <!-- Hero Image / Visual -->
+        <div class="mt-20 w-full max-w-5xl mx-auto fade-up scale-in relative" style="transition-delay: 500ms;">
+            <div class="aspect-[16/9] bg-black rounded-3xl flex items-center justify-center overflow-hidden shadow-2xl">
+                 <!-- Abstract Colorful Gradient (Apple Wallpaper Style) -->
+                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,#3d5afe,transparent_60%),radial-gradient(circle_at_20%_20%,#ff0055,transparent_50%),radial-gradient(circle_at_80%_20%,#00e5ff,transparent_50%)] opacity-80 blur-3xl"></div>
+                 <div class="relative z-10 text-center">
+                     <div class="text-white/90 font-semibold text-2xl mb-2 tracking-widest uppercase">The Creator Architecture</div>
+                     <div class="text-white text-6xl md:text-9xl font-bold tracking-tighter">M1ndset</div>
+                 </div>
+            </div>
+            <p class="text-xs text-gray-400 mt-4 font-medium">性能表现可能因咖啡摄入量而异。</p>
+        </div>
+    </section>
+
+    <!-- Philosophy Section (Big Text) -->
+    <section class="bg-[#f5f5f7] py-32 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold leading-tight mb-16 fade-up">
+                不仅仅是写代码。<br>
+                <span class="text-gray-400">更是重新定义<br>解决问题的方式。</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-4 fade-up">
+                    <h3 class="text-2xl font-semibold">真诚。最高级的策略。</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        在算法统治的时代，我们反而更渴望真实的连接。我不做流量的奴隶，只做价值的长期主义者。
+                    </p>
+                </div>
+                <div class="space-y-4 fade-up" style="transition-delay: 100ms;">
+                    <h3 class="text-2xl font-semibold">利他。商业的本质。</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        通过赋能他人来实现自我成就。无论是 IP 陪跑还是技术交付，核心都是为了解决你的痛点。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Grid (Bento Box) -->
+    <section id="specs" class="py-32 px-6 max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold mb-16 text-center fade-up">了解这一代的核心参数。</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-min">
+            
+            <!-- Card 1: Role (Large) -->
+            <div class="apple-card md:col-span-2 p-8 md:p-12 flex flex-col justify-between min-h-[400px] bg-black text-white fade-up">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-400 mb-2">职业生涯</h3>
+                    <p class="text-4xl md:text-5xl font-bold leading-tight">
+                        从教育高管<br>到独立开发者。
+                    </p>
+                </div>
+                <div class="mt-8">
+                    <p class="text-gray-400 text-lg">
+                        具备统筹全局的商业视野，<br>同时拥有落地执行的代码能力。
+                    </p>
+                    <div class="mt-6 flex gap-3">
+                         <span class="border border-white/20 px-3 py-1 rounded-full text-sm">Business</span>
+                         <span class="border border-white/20 px-3 py-1 rounded-full text-sm">Coding</span>
+                         <span class="border border-white/20 px-3 py-1 rounded-full text-sm">Content</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: MBTI (Tall) -->
+            <div class="apple-card md:row-span-2 p-8 flex flex-col items-center justify-center text-center bg-white border border-gray-100 shadow-sm fade-up" style="transition-delay: 100ms;">
+                <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-purple-500 to-blue-500 mb-8 blur-2xl opacity-50 absolute"></div>
+                <h3 class="text-6xl font-bold relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600">INFJ</h3>
+                <p class="text-xl font-semibold mt-4 relative z-10">The Advocate</p>
+                <p class="text-gray-500 mt-2 text-sm relative z-10">
+                    内向 · 直觉 · 情感 · 判断
+                </p>
+                <div class="mt-8 text-left text-xs text-gray-400 space-y-2 relative z-10">
+                    <p>✓ 深度思考</p>
+                    <p>✓ 共情能力 Pro</p>
+                    <p>✓ 完美主义 Max</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Location -->
+            <div class="apple-card p-8 flex flex-col justify-center items-center text-center bg-[#fafafa] fade-up" style="transition-delay: 200ms;">
+                <h3 class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Location</h3>
+                <p class="text-3xl font-bold text-black">Hangzhou</p>
+                <p class="text-sm text-gray-400 mt-1">Designed in Beijing, Assembled in Hangzhou.</p>
+            </div>
+
+            <!-- Card 4: Services -->
+            <div class="apple-card md:col-span-2 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between bg-white border border-gray-100 fade-up">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-2">IP 孵化 & AI 落地</h3>
+                    <p class="text-gray-500 max-w-md">
+                        提供全栈式的个人品牌打造方案，以及基于真实业务场景的 AI 工作流定制。
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button class="bg-[#0071e3] text-white rounded-full px-6 py-2 font-medium hover:bg-[#0077ed] transition">
+                        了解服务 >
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Selected Works (Product Showcase) -->
+    <section id="gallery" class="bg-black text-white py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-24 text-center fade-up">
+                代表作。<br>
+                <span class="text-gray-500">再一次，改变预期。</span>
+            </h2>
+
+            <!-- Work 1 -->
+            <div class="flex flex-col md:flex-row items-center gap-12 mb-32 fade-up">
+                <div class="w-full md:w-1/2">
+                    <div class="aspect-square bg-[#1c1c1e] rounded-[40px] flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <span class="text-8xl font-bold text-[#f5f5f7] relative z-10">20W</span>
+                        <span class="absolute bottom-8 text-sm text-gray-500 uppercase tracking-widest">Fans Across Network</span>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <h3 class="text-3xl md:text-4xl font-bold">酥饼小屋。</h3>
+                    <p class="text-2xl font-medium text-gray-400">治愈系内容的标杆。</p>
+                    <p class="text-gray-400 leading-relaxed max-w-md">
+                        在喧嚣的互联网中开辟的一方净土。证明了即使在快节奏时代，温暖、慢节奏的内容依然拥有强大的生命力与商业价值。
+                    </p>
+                    <a href="#" class="text-[#2997ff] hover:underline inline-block mt-4">查看案例 ></a>
+                </div>
+            </div>
+
+            <!-- Work 2 -->
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12 fade-up">
+                <div class="w-full md:w-1/2">
+                    <div class="aspect-square bg-[#1c1c1e] rounded-[40px] flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-bl from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="text-center relative z-10">
+                            <span class="block text-4xl font-serif italic mb-2">In The Dark</span>
+                            <span class="block text-xl font-bold">《蒙在鼓里》</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-6">
+                    <h3 class="text-3xl md:text-4xl font-bold">深度专栏。</h3>
+                    <p class="text-2xl font-medium text-gray-400">打破信息差。</p>
+                    <p class="text-gray-400 leading-relaxed max-w-md">
+                        不仅仅是 Newsletter。这是一份关于商业洞察与本质思考的深度报告。只为那些不满足于表面现象的 1% 读者准备。
+                    </p>
+                    <a href="#" class="text-[#2997ff] hover:underline inline-block mt-4">阅读专栏 ></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <section id="contact" class="bg-[#f5f5f7] py-24 px-6 text-center">
+        <div class="max-w-2xl mx-auto fade-up">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">寻找你的<br>超大杯伙伴。</h2>
+            <p class="text-gray-500 text-lg mb-10">
+                无论是 IP 孵化还是 AI 业务落地，<br>立即联系，开启你的 Pro 时代。
+            </p>
+            <a href="mailto:contact@guohansen.com" class="bg-[#0071e3] text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-[#0077ed] transition-transform hover:scale-105 inline-block shadow-lg shadow-blue-500/30">
+                联系郭瀚森
+            </a>
+            
+            <div class="mt-16 flex justify-center gap-8 text-sm text-[#0071e3]">
+                <a href="#" class="hover:underline">WeChat</a>
+                <a href="#" class="hover:underline">Red Book</a>
+                <a href="#" class="hover:underline">Github</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#f5f5f7] border-t border-gray-200 py-8 text-center text-xs text-gray-400">
+        <div class="max-w-5xl mx-auto px-6">
+            <p class="mb-2">Copyright © 2025 Guo Hansen. All rights reserved.</p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="hover:text-gray-600">隐私政策</a>
+                <span class="border-r border-gray-300 h-3 self-center"></span>
+                <a href="#" class="hover:text-gray-600">使用条款</a>
+                <span class="border-r border-gray-300 h-3 self-center"></span>
+                <a href="#" class="hover:text-gray-600">网站地图</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Fade-up Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
