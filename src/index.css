@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  background-color: #151515;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #151515;
+}
+
+body {
+  margin: 0;
+  background-color: #151515;
+  color: #e9ebdf;
+  font-family: "Inter", sans-serif;
+}
+
+/* 自定义工具类 */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

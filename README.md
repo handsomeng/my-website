@@ -1,4 +1,4 @@
-# 王蒙 - HandsoMeng 个人主页
+# 郭瀚森 - HandsoMeng 个人主页
 
 > 独立开发者 & 自媒体 & 互联网增长专家的个人作品集网站
 
@@ -85,21 +85,19 @@ npm run preview
 ## 📂 项目结构
 
 ```
+functions/                  # Cloudflare Pages Functions
+docs/                       # 辅助文档
+public/                     # 静态资源与独立页面
+├── images/                 # 头像、logo、二维码
+├── favicon.svg
+└── talent-finder.html      # 独立实验页，保持静态访问
 src/
-├── design-system/          # 设计系统组件
-│   ├── components/         # UI 组件 (Button, Card, Input)
-│   ├── hooks/             # 响应式 hooks
-│   └── tokens/            # 设计令牌 (颜色、字体、间距)
-├── portfolio/             # 个人主页模块
-│   └── sections/          # 页面区块组件
-│       ├── BioHeader.jsx      # 个人简介
-│       ├── ResumeTimeline.jsx # 工作经历
-│       ├── PortfolioGallery.jsx # 项目作品
-│       ├── ServicesSection.jsx # 服务项目
-│       ├── SocialStrip.jsx    # 联系方式
-│       ├── ContactSection.jsx # 联系表单
-│       └── GlobalFooter.jsx   # 页面页脚
-└── AppPortfolio.jsx       # 主应用入口
+├── design-system/          # 设计系统组件、hooks、tokens
+├── portfolio/              # 个人主页模块
+│   └── sections/           # 页面区块组件
+├── components/             # 复用展示组件
+├── AppPortfolio.jsx        # 个人主页数据入口
+└── main.jsx                # Vite 入口
 ```
 
 ## 🎨 设计系统
@@ -140,4 +138,4 @@ src/
 
 ## 📄 许可证
 
-© 2025 王蒙 (HandsoMeng) - 保留所有权利
+© 2025 郭瀚森 (HandsoMeng) - 保留所有权利

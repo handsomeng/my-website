@@ -4,7 +4,7 @@
 
 ```bash
 # 1. 在浏览器打开
-open /Users/handsomeng/Downloads/vibe-coding/my-website/mywebsite/talent-finder.html
+open /Users/handsomeng/Downloads/vibecoding/my-website/public/talent-finder.html
 
 # 2. 输入测试码
 1234
@@ -344,7 +344,6 @@ AI就能帮你找到：
 ---
 
 **现在就开始测试吧！🎉**
-
 
 
 
