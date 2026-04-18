@@ -217,7 +217,7 @@ function AppPortfolio() {
       description: '作为特邀主讲人，在杭州西湖 OpenClaw 城市活动现场，面向 150+ 名开发者、创业者与企业代表，系统分享 OpenClaw 与 VibeCoding 的使用技巧与落地案例。',
       category: 'speaking',
       technologies: ['OpenClaw', 'VibeCoding', '城市级活动', '150+ 观众'],
-      featured: true,
+      featured: false,
       stats: { stars: 150, forks: 0, views: 0 }
     },
     {
@@ -227,7 +227,7 @@ function AppPortfolio() {
       description: '受邀在北京高端汤泉品牌「水裹」完成两场 OpenClaw 主题闭门分享，面向高净值用户与创业者群体讲解 AI 工具在个人效率与商业场景中的应用。',
       category: 'speaking',
       technologies: ['OpenClaw', '闭门分享', '高端社群', '2 场系列'],
-      featured: true,
+      featured: false,
       stats: { stars: 2, forks: 0, views: 0 }
     },
     {
@@ -237,7 +237,7 @@ function AppPortfolio() {
       description: '为杭州一家百人规模电商公司提供内部 AI 使用培训，围绕电商业务场景拆解 AI 工具在选品、文案、客服、运营等环节的落地方法与 SOP。',
       category: 'training',
       technologies: ['B 端培训', '电商行业', 'AI 工具落地', '百人团队'],
-      featured: true,
+      featured: false,
       stats: { stars: 100, forks: 0, views: 0 }
     },
     {
@@ -258,7 +258,7 @@ function AppPortfolio() {
       category: 'speaking',
       technologies: ['AI 编程', '系列分享', '10+ 场次', '社群运营'],
       logoUrl: '/images/logos/changkailogo.jpg',
-      featured: true,
+      featured: false,
       stats: { stars: 10, forks: 0, views: 0 }
     },
     {
@@ -268,7 +268,7 @@ function AppPortfolio() {
       description: '担任杭州某创业公司产品与 AI 顾问，深入业务团队提供产品决策支持与 AI 工具落地方案，帮助公司在业务增长与内部提效两端持续取得阶段性成果。',
       category: 'consulting',
       technologies: ['产品顾问', 'AI 顾问', '业务增长', '组织提效'],
-      featured: true,
+      featured: false,
       stats: { stars: 0, forks: 0, views: 0 }
     }
   ];
