@@ -1,3 +1,10 @@
 2026-03-10 22:45 已扁平化目录到根级，并补全全局深色背景，修复底部滚动露白。
 2026-03-10 23:03 已创建并链接 Vercel 项目 `my-website`，连接 GitHub 仓库 `handsomeng/my-website`，将 `handsomeng.com` 与 `www.handsomeng.com` 绑定到当前个人主页分支 `codex/personal-homepage-abb91f4`。
 2026-03-10 23:24 已删除 Vercel 全量 SPA 重写规则，避免 `/assets/*.js` 被回写到 `index.html` 导致线上 MIME 报错；同时关闭项目 SSO 保护，允许个人主页公开访问。
+2026-04-18 新增政企培训版个人介绍：`src/AppPortfolioGov.jsx`；`main.jsx` 按 `window.location.pathname` 切换版本（`/gov` 路径走政企版）；`vercel.json` 为 `/gov` 精准添加 rewrite，避免再次污染 `/assets/*`。新版补充敞开酒馆 10+ 场 AI 编程分享、西湖 OpenClaw 150 人、水裹 2 场、杭州百人电商培训、上海又名科技等经历。
+2026-04-18 拆分政企版「分享」与「项目」：`PortfolioGallery` 新增 `title`/`subtitle` props；`PortfolioApp` 新增可选 `speakingData` 入口，传入后在「在做的项目」之前独立渲染「企业 / 活动 AI 分享」区；政企版新增第 6 条——杭州某创业公司产品 / AI 顾问。
+2026-04-18 BioHeader 新增 `taglineTags` 数组入口，主 tagline 保持 1.6rem 大字号，次要身份以 flex-wrap 小字号标签行呈现（B+D 组合），解决长 tagline 折行难看的问题。默认版 tagline 改为「互联网 / 电商增长专家」+ [独立开发 / 20w 粉博主 / 敞开酒馆合伙人]。
+2026-04-18 合并政企版到主页：`AppPortfolio.jsx` 集成 `speakingData`（6 条企业/活动 AI 分享）并透传；时间线当前职位改写为「独立开发者 · AI 应用培训讲师 · 企业顾问」，并入 20+ 场线下培训描述；次要标签「20w 粉博主」→「20w 粉自媒体博主」。删除 `AppPortfolioGov.jsx`、`main.jsx` 的路径切换逻辑、`vercel.json` 的 `/gov` rewrite。现在主页一套内容同时服务个人粉丝与政企/B 端受众。
+2026-04-18 speaking 模块下新增活动现场缩略图平铺区：`PortfolioApp` 新增 `eventPhotos` 可选 prop，桌面 1 排 9 张（`grid-cols-9`），移动端 3 排 3 张（`grid-cols-3`），`aspect-[4/3]` + `object-cover`；照片放在 `public/images/events/event-1..9.jpg`。
+2026-04-18 `PortfolioGallery` 移动端改为手风琴：默认折叠只显示 icon + 标题 + 副标题 + 精选角标 + 展开按钮（ChevronDown 旋转 180°）；点击后 AnimatePresence 展开描述和技术标签。桌面端保持常显不变。卡片内边距、图标、字号也做了移动端压缩。实测单卡高度由 ~600px 降到 ~130-160px。
+2026-04-18 `BioHeader` 移动端三处修复：1) 头像 `w-64 h-80` → `w-44 h-56` / `sm:w-52 h-64`，边框 4px → 2px，避免占满屏；2) `taglineTags` 移动端渲染为圆角 chip（有边框），桌面端保持内联 `·` 分隔，彻底消除"行尾孤立分隔符"问题；3) 理念文案 `想用语言和产品...` 字号 1.25rem → 1.05rem + `text-wrap: balance`，消除「感」单字落行。

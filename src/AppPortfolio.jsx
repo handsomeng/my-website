@@ -9,7 +9,8 @@ function AppPortfolio() {
   // 个人信息配置
   const personalInfo = {
     name: "郭瀚森",
-    tagline: "互联网增长专家 · 独立开发 · 自媒体 · 酒吧合伙人",
+    tagline: "互联网 / 电商增长专家",
+    taglineTags: ["独立开发", "20w粉自媒体博主", "敞开酒馆合伙人"],
     avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
     email: "martinwm2011@hotmail.com",
     location: "杭州 / 北京"
@@ -50,12 +51,12 @@ function AppPortfolio() {
     {
       id: 1,
       type: 'work',
-      title: '独立开发者 · 自媒体 · 企业顾问',
+      title: '独立开发者 · AI 应用培训讲师 · 企业顾问',
       company: '富春江畔',
       location: '杭州',
       period: '2025 - 至今',
-      description: '专注于独立产品开发和自媒体内容创作，也承担多个公司的企业顾问，专攻增长和精细化运营方向。但更多的时候是在富春江边写诗看景色。',
-      technologies: ['独立开发', '自媒体创作', '企业顾问', '增长运营', '精细化运营'],
+      description: '专注于独立产品开发与自媒体内容创作；为多家公司担任企业顾问，专攻增长与精细化运营；面向政府活动、企业团队、电商品牌提供 AI 应用培训，已完成 20+ 场线下培训与分享。更多时候是在富春江边写诗看景色。',
+      technologies: ['独立开发', 'AI 培训', '企业顾问', '增长运营', '自媒体'],
       icon: '🚀',
       highlight: true, // 标记为高亮
       current: true // 当前职位
@@ -207,9 +208,87 @@ function AppPortfolio() {
     }
   ];
 
+  // 企业 / 活动 AI 分享 —— 独立的分享与培训模块，置于「在做的项目」之前
+  const speakingData = [
+    {
+      id: 201,
+      title: '西湖 · OpenClaw 城市活动主讲',
+      subtitle: '面向 150+ 现场观众的城市级 AI 活动',
+      description: '作为特邀主讲人，在杭州西湖 OpenClaw 城市活动现场，面向 150+ 名开发者、创业者与企业代表，系统分享 OpenClaw 与 VibeCoding 的使用技巧与落地案例。',
+      category: 'speaking',
+      technologies: ['OpenClaw', 'VibeCoding', '城市级活动', '150+ 观众'],
+      featured: true,
+      stats: { stars: 150, forks: 0, views: 0 }
+    },
+    {
+      id: 202,
+      title: '北京 · 水裹汤泉 AI 闭门分享',
+      subtitle: '京城高端汤泉空间 · 两场 OpenClaw 主题闭门会',
+      description: '受邀在北京高端汤泉品牌「水裹」完成两场 OpenClaw 主题闭门分享，面向高净值用户与创业者群体讲解 AI 工具在个人效率与商业场景中的应用。',
+      category: 'speaking',
+      technologies: ['OpenClaw', '闭门分享', '高端社群', '2 场系列'],
+      featured: true,
+      stats: { stars: 2, forks: 0, views: 0 }
+    },
+    {
+      id: 203,
+      title: '杭州 · 百人电商公司 AI 赋能培训',
+      subtitle: '为一家百人规模电商品牌方提供 AI 使用培训',
+      description: '为杭州一家百人规模电商公司提供内部 AI 使用培训，围绕电商业务场景拆解 AI 工具在选品、文案、客服、运营等环节的落地方法与 SOP。',
+      category: 'training',
+      technologies: ['B 端培训', '电商行业', 'AI 工具落地', '百人团队'],
+      featured: true,
+      stats: { stars: 100, forks: 0, views: 0 }
+    },
+    {
+      id: 204,
+      title: '上海 · 又名科技 AI 使用心得分享',
+      subtitle: '企业内训 · AI 应用经验复盘',
+      description: '受邀赴上海又名科技进行 AI 使用心得分享，面向研发与业务团队复盘 AI 工具在真实企业场景中的使用模式、坑点与最佳实践。',
+      category: 'training',
+      technologies: ['企业内训', 'AI 应用', '经验复盘'],
+      featured: false,
+      stats: { stars: 0, forks: 0, views: 0 }
+    },
+    {
+      id: 205,
+      title: '敞开酒馆 · AI 编程分享系列',
+      subtitle: '10+ 场 AI 编程主题线下分享',
+      description: '在杭州乐堤港「敞开酒馆」持续输出 10+ 场 AI 编程主题分享，覆盖独立开发、VibeCoding 工作流、AI 工具组合使用等方向，形成稳定的本地 AI 创作者社群。',
+      category: 'speaking',
+      technologies: ['AI 编程', '系列分享', '10+ 场次', '社群运营'],
+      logoUrl: '/images/logos/changkailogo.jpg',
+      featured: true,
+      stats: { stars: 10, forks: 0, views: 0 }
+    },
+    {
+      id: 206,
+      title: '杭州某创业公司 · 产品 / AI 顾问',
+      subtitle: '长期驻场赋能 · 业务增长与提效',
+      description: '担任杭州某创业公司产品与 AI 顾问，深入业务团队提供产品决策支持与 AI 工具落地方案，帮助公司在业务增长与内部提效两端持续取得阶段性成果。',
+      category: 'consulting',
+      technologies: ['产品顾问', 'AI 顾问', '业务增长', '组织提效'],
+      featured: true,
+      stats: { stars: 0, forks: 0, views: 0 }
+    }
+  ];
+
+  // 活动现场照片（平铺在 speaking 卡片下方）
+  const eventPhotos = [
+    '/images/events/event-1.jpg',
+    '/images/events/event-2.jpg',
+    '/images/events/event-3.jpg',
+    '/images/events/event-4.jpg',
+    '/images/events/event-5.jpg',
+    '/images/events/event-6.jpg',
+    '/images/events/event-7.jpg',
+    '/images/events/event-8.jpg',
+    '/images/events/event-9.jpg'
+  ];
+
   // 版权信息
   const footerInfo = {
-    copyright: "© 2025 郭瀚森",
+    copyright: "© 2026 郭瀚森",
     beianInfo: "" // 暂无备案信息
   };
 
@@ -218,6 +297,10 @@ function AppPortfolio() {
       personalInfo={personalInfo}
       socialLinks={socialLinks}
       timelineData={timelineData}
+      speakingData={speakingData}
+      speakingTitle="企业 / 活动 AI 分享"
+      speakingSubtitle="面向政府、企业与行业活动的演讲、培训与顾问经历"
+      eventPhotos={eventPhotos}
       portfolioData={portfolioData}
       footerInfo={footerInfo}
     />

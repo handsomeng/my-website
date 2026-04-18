@@ -1,18 +1,25 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Eye, Star, GitFork } from 'lucide-react';
+import { ChevronDown, ExternalLink, Eye, Star, GitFork } from 'lucide-react';
 import { Card, Button, useIsMobile } from '../../design-system';
 
 /**
  * PortfolioGallery - 作品集网格组件
  * 展示项目作品，支持筛选和悬停预览
  */
-export const PortfolioGallery = ({ 
+export const PortfolioGallery = ({
   portfolioData = [],
+  title = "现在在做什么",
+  subtitle = "正在专注的项目",
   className = ""
 }) => {
   const [hoveredCard, setHoveredCard] = useState(null);
+  const [expandedId, setExpandedId] = useState(null);
   const isMobile = useIsMobile();
+
+  const toggleExpanded = (id) => {
+    setExpandedId(prev => (prev === id ? null : id));
+  };
 
   // 默认作品数据
   const defaultPortfolioData = [
@@ -157,9 +164,9 @@ export const PortfolioGallery = ({
               marginBottom: '0.5rem'
             }}
           >
-            现在在做什么
+            {title}
           </h2>
-          <p 
+          <p
             style={{
               fontFamily: 'Inter, sans-serif',
               fontWeight: 400,
@@ -168,18 +175,20 @@ export const PortfolioGallery = ({
               color: '#8B867F'
             }}
           >
-            正在专注的项目
+            {subtitle}
           </p>
         </motion.div>
 
 
         {/* 作品网格 - 精简设计 */}
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6"
           layout
         >
           <AnimatePresence mode="wait">
-            {filteredData.map((project, index) => (
+            {filteredData.map((project, index) => {
+              const isExpanded = expandedId === project.id;
+              return (
               <motion.div
                 key={project.id}
                 className="portfolio-card"
@@ -189,26 +198,26 @@ export const PortfolioGallery = ({
                 exit="exit"
                 layout
               >
-                <motion.div 
-                  className="bg-[#242424] border border-[#433E38] rounded-lg p-5 hover:bg-[#2a2a2a] transition-all duration-200 h-full min-h-[200px] flex flex-col"
+                <motion.div
+                  className="bg-[#242424] border border-[#433E38] rounded-lg p-3 md:p-5 hover:bg-[#2a2a2a] transition-all duration-200 h-full md:min-h-[200px] flex flex-col"
                   whileHover={{ y: -3, scale: 1.01 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
                   {/* 项目头部 */}
-                  <div className="flex items-start gap-4 mb-4 pt-1">
+                  <div className="flex items-start gap-3 md:gap-4 mb-2 md:mb-4 pt-0 md:pt-1">
                     {/* 项目图标/Logo */}
-                    <motion.div 
-                      className="relative w-16 h-16 rounded-2xl bg-white/8 border border-white/15 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-md hover:shadow-lg transition-all duration-300"
-                      whileHover={{ 
+                    <motion.div
+                      className="relative w-10 h-10 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/8 border border-white/15 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-md hover:shadow-lg transition-all duration-300"
+                      whileHover={{
                         scale: 1.02,
                         transition: { duration: 0.2 }
                       }}
                     >
                       {project.logoUrl ? (
-                        <img 
+                        <img
                           src={project.logoUrl}
                           alt={`${project.title} logo`}
-                          className="w-12 h-12 object-cover rounded-xl"
+                          className="w-8 h-8 md:w-12 md:h-12 object-cover rounded-lg md:rounded-xl"
                           style={{
                             imageRendering: 'crisp-edges'
                           }}
@@ -219,9 +228,9 @@ export const PortfolioGallery = ({
                           }}
                         />
                       ) : null}
-                      <span 
-                        className="text-2xl"
-                        style={{ 
+                      <span
+                        className="text-lg md:text-2xl"
+                        style={{
                           display: project.logoUrl ? 'none' : 'block'
                         }}
                       >
@@ -231,15 +240,14 @@ export const PortfolioGallery = ({
                       </span>
                     </motion.div>
                     
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-2">
-                        <div className="flex-1">
-                          <h3 
-                            className="mt-1"
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-2 mb-1 md:mb-2">
+                        <div className="flex-1 min-w-0">
+                          <h3
+                            className="mt-0 md:mt-1 text-base md:text-[1.125rem]"
                             style={{
                               fontFamily: 'Inter, sans-serif',
                               fontWeight: 300,
-                              fontSize: '1.125rem',
                               lineHeight: 1.29,
                               letterSpacing: '-0.01em',
                               color: '#E9EBDF'
@@ -247,11 +255,11 @@ export const PortfolioGallery = ({
                           >
                             {project.title}
                           </h3>
-                          
+
                           {/* 小标题 */}
                           {project.subtitle && (
-                            <p 
-                              className="mt-2"
+                            <p
+                              className="mt-1 md:mt-2"
                               style={{
                                 fontFamily: 'Inter, sans-serif',
                                 fontWeight: 400,
@@ -266,64 +274,137 @@ export const PortfolioGallery = ({
                           )}
                         </div>
                         
-                        {/* 特色标签 */}
-                        {project.featured && (
-                          <span className="bg-[#0E352C] text-[#E9EBDF] px-2 py-0.5 rounded text-xs border border-[#433E38] flex items-center gap-1 flex-shrink-0">
-                            <Star size={10} fill="currentColor" />
-                            <span>精选</span>
-                          </span>
-                        )}
+                        {/* 特色标签 + 移动端展开箭头 */}
+                        <div className="flex items-center gap-2 flex-shrink-0">
+                          {project.featured && (
+                            <span className="bg-[#0E352C] text-[#E9EBDF] px-2 py-0.5 rounded text-xs border border-[#433E38] flex items-center gap-1">
+                              <Star size={10} fill="currentColor" />
+                              <span>精选</span>
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => toggleExpanded(project.id)}
+                            aria-label={isExpanded ? '收起详情' : '展开详情'}
+                            aria-expanded={isExpanded}
+                            className="md:hidden w-7 h-7 flex items-center justify-center rounded-full border border-[#433E38] text-[#CBCCC4] hover:text-[#E9EBDF] hover:border-[#5a544c] transition-colors"
+                          >
+                            <motion.span
+                              animate={{ rotate: isExpanded ? 180 : 0 }}
+                              transition={{ duration: 0.25, ease: 'easeOut' }}
+                              className="flex"
+                            >
+                              <ChevronDown size={16} />
+                            </motion.span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* 项目描述 */}
-                  <p 
-                    className="text-[#CBCCC4] mb-4 flex-1"
-                    style={{
-                      fontFamily: 'Inter, sans-serif',
-                      fontWeight: 400,
-                      fontSize: '13.34px',
-                      lineHeight: 1.4
-                    }}
-                  >
-                    {project.description}
-                  </p>
-
-                  {/* 技术标签 */}
-                  <div className="flex flex-wrap gap-1 mt-auto">
-                    {project.technologies.slice(0, 4).map((tech, techIndex) => (
-                      <motion.span
-                        key={tech}
-                        className="px-2 py-0.5 text-xs bg-[#0E352C] text-[#E9EBDF] rounded border border-[#433E38]"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: (index * 0.05) + (techIndex * 0.02) }}
-                        style={{
-                          fontFamily: 'Inter, sans-serif',
-                          fontWeight: 400,
-                          fontSize: '11px'
-                        }}
-                      >
-                        {tech}
-                      </motion.span>
-                    ))}
-                    {project.technologies.length > 4 && (
-                      <span 
-                        className="px-2 py-0.5 text-xs text-[#8B867F] rounded"
-                        style={{
-                          fontFamily: 'Inter, sans-serif',
-                          fontWeight: 400,
-                          fontSize: '11px'
-                        }}
-                      >
-                        +{project.technologies.length - 4}
-                      </span>
-                    )}
+                  {/* 项目描述 + 技术标签 - 桌面常显，移动端手风琴 */}
+                  <div className="hidden md:flex flex-col flex-1">
+                    <p
+                      className="text-[#CBCCC4] mb-4 flex-1"
+                      style={{
+                        fontFamily: 'Inter, sans-serif',
+                        fontWeight: 400,
+                        fontSize: '13.34px',
+                        lineHeight: 1.4
+                      }}
+                    >
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1 mt-auto">
+                      {project.technologies.slice(0, 4).map((tech, techIndex) => (
+                        <motion.span
+                          key={tech}
+                          className="px-2 py-0.5 text-xs bg-[#0E352C] text-[#E9EBDF] rounded border border-[#433E38]"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: (index * 0.05) + (techIndex * 0.02) }}
+                          style={{
+                            fontFamily: 'Inter, sans-serif',
+                            fontWeight: 400,
+                            fontSize: '11px'
+                          }}
+                        >
+                          {tech}
+                        </motion.span>
+                      ))}
+                      {project.technologies.length > 4 && (
+                        <span
+                          className="px-2 py-0.5 text-xs text-[#8B867F] rounded"
+                          style={{
+                            fontFamily: 'Inter, sans-serif',
+                            fontWeight: 400,
+                            fontSize: '11px'
+                          }}
+                        >
+                          +{project.technologies.length - 4}
+                        </span>
+                      )}
+                    </div>
                   </div>
+
+                  {/* 移动端手风琴内容 */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        key="accordion-body"
+                        className="md:hidden overflow-hidden"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
+                      >
+                        <div className="pt-2">
+                          <p
+                            className="text-[#CBCCC4] mb-3"
+                            style={{
+                              fontFamily: 'Inter, sans-serif',
+                              fontWeight: 400,
+                              fontSize: '13.34px',
+                              lineHeight: 1.5
+                            }}
+                          >
+                            {project.description}
+                          </p>
+                          <div className="flex flex-wrap gap-1">
+                            {project.technologies.slice(0, 4).map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-2 py-0.5 text-xs bg-[#0E352C] text-[#E9EBDF] rounded border border-[#433E38]"
+                                style={{
+                                  fontFamily: 'Inter, sans-serif',
+                                  fontWeight: 400,
+                                  fontSize: '11px'
+                                }}
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                            {project.technologies.length > 4 && (
+                              <span
+                                className="px-2 py-0.5 text-xs text-[#8B867F]"
+                                style={{
+                                  fontFamily: 'Inter, sans-serif',
+                                  fontWeight: 400,
+                                  fontSize: '11px'
+                                }}
+                              >
+                                +{project.technologies.length - 4}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
               </motion.div>
-            ))}
+              );
+            })}
           </AnimatePresence>
         </motion.div>
 

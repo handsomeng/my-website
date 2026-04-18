@@ -6,10 +6,11 @@ import { useIsMobile, useIsDesktop } from '../../design-system';
  * BioHeader - 个人信息标题组件
  * 展示姓名和一句话简介，使用设计系统的字体层次
  */
-export const BioHeader = ({ 
+export const BioHeader = ({
   displayName = "张三",
   englishName = "",
   tagline = "全栈开发者 & 设计爱好者",
+  taglineTags = null,
   subtitle = "",
   avatarSrc = null,
   className = ""
@@ -80,9 +81,9 @@ export const BioHeader = ({
                   src={avatarSrc}
                   alt={`${displayName}的头像`}
                   className={`
-                    w-64 h-80 md:w-72 md:h-96 lg:w-80 lg:h-[480px]
+                    w-44 h-56 sm:w-52 sm:h-64 md:w-72 md:h-96 lg:w-80 lg:h-[480px]
                     rounded-2xl object-cover
-                    border-4 border-[#433E38]
+                    border-2 md:border-4 border-[#433E38]
                     shadow-2xl shadow-black/40
                     transition-transform duration-300
                     hover:scale-[1.02]
@@ -164,8 +165,8 @@ export const BioHeader = ({
               )}
             </motion.div>
 
-            {/* 副标题 - 使用设计系统的 heading3 样式 */}
-            <motion.p 
+            {/* 副标题 - 主身份一行，次要身份 flex-wrap 成标签行 */}
+            <motion.p
               className="tagline mb-2"
               variants={itemVariants}
               style={{
@@ -180,17 +181,57 @@ export const BioHeader = ({
               {tagline}
             </motion.p>
 
+            {taglineTags && taglineTags.length > 0 && (
+              <motion.div
+                className="tagline-tags mb-2 flex flex-wrap justify-center lg:justify-start items-center gap-x-2 gap-y-1.5 md:gap-x-0 md:gap-y-0"
+                variants={itemVariants}
+              >
+                {taglineTags.map((tag, idx) => (
+                  <React.Fragment key={tag}>
+                    <span
+                      className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#433E38] md:px-0 md:py-0 md:rounded-none md:border-0"
+                      style={{
+                        fontFamily: 'Inter, sans-serif',
+                        fontWeight: 300,
+                        fontSize: isMobile ? '0.85rem' : '1.1rem',
+                        lineHeight: 1.4,
+                        letterSpacing: '-0.005em',
+                        color: '#8B867F',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      {tag}
+                    </span>
+                    {idx < taglineTags.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden md:inline mx-3"
+                        style={{
+                          color: '#433E38',
+                          userSelect: 'none',
+                          fontSize: '1rem'
+                        }}
+                      >
+                        ·
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </motion.div>
+            )}
+
             {/* 理念介绍 - 使用与标语相同的字体样式 */}
-            <motion.p 
+            <motion.p
               className="vision mb-4"
               variants={itemVariants}
               style={{
                 fontFamily: 'Inter, sans-serif',
                 fontWeight: 300,
-                fontSize: isMobile ? '1.25rem' : '1.6rem',
-                lineHeight: 1.25,
+                fontSize: isMobile ? '1.05rem' : '1.6rem',
+                lineHeight: 1.4,
                 letterSpacing: '-0.01em',
-                color: '#A8A99F'
+                color: '#A8A99F',
+                textWrap: 'balance'
               }}
             >
               想用语言和产品，帮助人类找到幸福感

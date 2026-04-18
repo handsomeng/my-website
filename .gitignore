@@ -59,3 +59,6 @@ jspm_packages/
 # Yarn Integrity file
 .yarn-integrity
 .vercel
+
+# Claude Code local config
+.claude/

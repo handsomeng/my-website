@@ -36,7 +36,15 @@ export const PortfolioApp = ({
   
   // 作品集数据
   portfolioData = [],
-  
+
+  // 额外的演讲/培训分享数据（可选，传入后会在「在做的项目」上方单独渲染一个分享模块）
+  speakingData = null,
+  speakingTitle = "企业 / 活动 AI 分享",
+  speakingSubtitle = "面向政府、企业与行业活动的演讲与培训经历",
+
+  // 活动现场图（可选，传入后在 speaking 区卡片下方平铺一排缩略图）
+  eventPhotos = null,
+
   // 版权信息
   footerInfo = {
     copyright: "© 2024 张三",
@@ -75,10 +83,11 @@ export const PortfolioApp = ({
 
       {/* 01 ▸ BioHeader - 名称 + 一句话简介 + 头像 */}
       <section id="home">
-        <BioHeader 
+        <BioHeader
           displayName={personalInfo.name}
           englishName="HandsoMeng"
           tagline={personalInfo.tagline}
+          taglineTags={personalInfo.taglineTags}
           avatarSrc={personalInfo.avatarSrc}
         />
       </section>
@@ -95,9 +104,53 @@ export const PortfolioApp = ({
         />
       </section>
 
-      {/* 04 ▸ PortfolioGallery - 现在在做什么 */}
+      {/* 04a ▸ SpeakingGallery - 企业/活动 AI 分享（仅在传入 speakingData 时渲染） */}
+      {speakingData && speakingData.length > 0 && (
+        <section id="speaking">
+          <PortfolioGallery
+            portfolioData={speakingData}
+            title={speakingTitle}
+            subtitle={speakingSubtitle}
+          />
+          {eventPhotos && eventPhotos.length > 0 && (
+            <div className="max-w-7xl mx-auto px-6 -mt-6 md:-mt-8 mb-10 md:mb-12">
+              <p
+                className="mb-3 text-center md:text-left"
+                style={{
+                  fontFamily: 'Inter, sans-serif',
+                  fontWeight: 400,
+                  fontSize: '12px',
+                  lineHeight: 1.3,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  color: '#8B867F'
+                }}
+              >
+                活动现场
+              </p>
+              <div className="grid grid-cols-3 md:grid-cols-9 gap-2 md:gap-2.5">
+                {eventPhotos.map((src, idx) => (
+                  <div
+                    key={src}
+                    className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#433E38] bg-[#242424] group"
+                  >
+                    <img
+                      src={src}
+                      alt={`活动现场 ${idx + 1}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 04b ▸ PortfolioGallery - 现在在做什么 */}
       <section id="projects">
-        <PortfolioGallery 
+        <PortfolioGallery
           portfolioData={portfolioData}
         />
       </section>
