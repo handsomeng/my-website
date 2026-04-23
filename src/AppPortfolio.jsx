@@ -9,7 +9,7 @@ function AppPortfolio() {
   // 个人信息配置
   const personalInfo = {
     name: "郭瀚森",
-    tagline: "互联网 / 电商增长专家",
+    tagline: "专注互联网 / 电商 / AI 增长",
     taglineTags: ["独立开发", "20w粉自媒体博主", "敞开酒馆合伙人"],
     avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
     email: "martinwm2011@hotmail.com",
