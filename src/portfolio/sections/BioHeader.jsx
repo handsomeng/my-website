@@ -234,7 +234,7 @@ export const BioHeader = ({
                 textWrap: 'balance'
               }}
             >
-              想用语言和产品，帮助人类找到幸福感
+              想用文字和产品，帮助人类找到幸福感
             </motion.p>
 
             {/* 小字介绍 - 使用与标语相同的字体样式 */}

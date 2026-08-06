@@ -9,8 +9,8 @@ function AppPortfolio() {
   // 个人信息配置
   const personalInfo = {
     name: "郭瀚森",
-    tagline: "专注互联网 / 电商 / AI 增长",
-    taglineTags: ["独立开发", "20w粉自媒体博主", "敞开酒馆合伙人"],
+    tagline: "专注互联网 / 电商 / AI / 增长",
+    taglineTags: ["电商 AI 增长顾问", "20w 粉博主", "敞开酒馆合伙人"],
     avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
     email: "martinwm2011@hotmail.com",
     location: "杭州 / 北京"
@@ -118,12 +118,12 @@ function AppPortfolio() {
     },
     {
       id: 2,
-      title: '酥饼小屋 · 独立开发',
-      subtitle: 'iOS APP',
-      description: '一款主打疗愈的 iOS APP，功能包括但不限于记录美好时刻、宇宙叩问、SUB 音乐。',
-      category: 'mobile-app',
-      technologies: ['iOS', '疗愈', 'vibecoding'],
-      logoUrl: '/images/logos/subbinghouse.png',
+      title: '幸福计划 · 创始人',
+      subtitle: '一款致力于帮助全球人类提升幸福感的训练产品。',
+      description: '围绕阅读、练习、记录与复盘，帮助用户建立持续提升幸福感的日常训练系统。',
+      category: 'ai-product',
+      technologies: ['幸福训练', 'iOS', '产品设计', '全球用户'],
+      logoUrl: '/images/logos/xingfu-jihua.png',
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
@@ -136,12 +136,12 @@ function AppPortfolio() {
     },
     {
       id: 3,
-      title: '青松职场 · 创始人',
-      subtitle: '一款 web 端 AI 求职产品',
-      description: '利用人工智能技术帮助求职者优化简历内容，提供个性化的面试训练，提升求职成功率。通过智能分析和建议，让求职变得更加高效。',
+      title: '内容电商开源 LJHskill · 开发者',
+      subtitle: '一款帮助企业进行全链路 AI 提效的 skill。',
+      description: '面向内容电商团队，覆盖选品、内容、达人、投放与经营分析等环节，帮助企业建立全链路 AI 提效工作流。',
       category: 'ai-product',
-      technologies: ['AI', '简历优化', '面试训练', '求职服务'],
-      logoUrl: '/images/logos/qingsong-resume.png',
+      technologies: ['内容电商', 'AI 提效', '开源 Skill', '企业工作流'],
+      logoUrl: null,
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
@@ -154,12 +154,12 @@ function AppPortfolio() {
     },
     {
       id: 4,
-      title: '溪流 · 运营合伙人',
-      subtitle: 'iOS APP',
-      description: '结合脑波音频技术和白噪音，帮助用户提升专注力，改善睡眠质量，创造更好的工作学习环境。专为提升效率和放松休息而设计。',
-      category: 'mobile-app',
-      technologies: ['iOS', '脑波音频', '白噪音', '专注力'],
-      logoUrl: '/images/logos/xiliu.png',
+      title: 'AI 普及布道者 · 培训讲师',
+      subtitle: 'VibeCoding · WorkBuddy 讲师。',
+      description: '作为 VibeCoding 与 WorkBuddy 讲师，持续分享 AI 工具和工作流，希望用 AI 赋能个体和企业，降低使用门槛并提升真实工作效率。',
+      category: 'speaking',
+      technologies: ['VibeCoding', 'WorkBuddy', 'AI 培训', '企业提效'],
+      logoUrl: null,
       imageUrl: null,
       githubUrl: null,
       liveUrl: null,
@@ -191,7 +191,7 @@ function AppPortfolio() {
     {
       id: 6,
       title: '《蒙在鼓里》 · 作者',
-      subtitle: '公众号日更中，已持续 600+天',
+      subtitle: '公众号日更中，已持续 900+天',
       description: '专注于分享个人成长、创业思考和互联网洞察，为读者提供有价值的思考和启发。通过坚持日更，记录和分享创业路上的点滴感悟。',
       category: 'media',
       technologies: ['日更写作', '个人成长', '创业思考', '内容运营'],
@@ -201,7 +201,7 @@ function AppPortfolio() {
       liveUrl: null,
       featured: false,
       stats: {
-        stars: 600,
+        stars: 900,
         forks: 0,
         views: 0
       }
@@ -242,13 +242,13 @@ function AppPortfolio() {
     },
     {
       id: 204,
-      title: '上海 · 又名科技 AI 使用心得分享',
-      subtitle: '企业内训 · AI 应用经验复盘',
-      description: '受邀赴上海又名科技进行 AI 使用心得分享，面向研发与业务团队复盘 AI 工具在真实企业场景中的使用模式、坑点与最佳实践。',
+      title: '浙江省工会 AI 落地分享',
+      subtitle: '面向 100+ 浙江省 AI 爱好者的主题分享',
+      description: '面向 100+ 名浙江省内 AI 爱好者，系统分享 AI 工具在个人效率、内容创作与业务场景中的实际应用，并结合真实案例讲解从工具选择到落地执行的方法。',
       category: 'training',
-      technologies: ['企业内训', 'AI 应用', '经验复盘'],
+      technologies: ['浙江省工会', 'AI 落地', '主题分享', '100+ 参与者'],
       featured: false,
-      stats: { stars: 0, forks: 0, views: 0 }
+      stats: { stars: 100, forks: 0, views: 0 }
     },
     {
       id: 205,
