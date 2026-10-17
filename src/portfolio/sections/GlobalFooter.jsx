@@ -268,7 +268,14 @@ export const GlobalFooter = ({
                   color: '#8B867F'
                 }}
               >
-                {beianInfo}
+                <a
+                  href="https://beian.miit.gov.cn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'inherit' }}
+                >
+                  {beianInfo}
+                </a>
               </p>
             )}
           </div>

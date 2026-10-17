@@ -8,3 +8,4 @@
 2026-04-18 speaking 模块下新增活动现场缩略图平铺区：`PortfolioApp` 新增 `eventPhotos` 可选 prop，桌面 1 排 9 张（`grid-cols-9`），移动端 3 排 3 张（`grid-cols-3`），`aspect-[4/3]` + `object-cover`；照片放在 `public/images/events/event-1..9.jpg`。
 2026-04-18 `PortfolioGallery` 移动端改为手风琴：默认折叠只显示 icon + 标题 + 副标题 + 精选角标 + 展开按钮（ChevronDown 旋转 180°）；点击后 AnimatePresence 展开描述和技术标签。桌面端保持常显不变。卡片内边距、图标、字号也做了移动端压缩。实测单卡高度由 ~600px 降到 ~130-160px。
 2026-04-18 `BioHeader` 移动端三处修复：1) 头像 `w-64 h-80` → `w-44 h-56` / `sm:w-52 h-64`，边框 4px → 2px，避免占满屏；2) `taglineTags` 移动端渲染为圆角 chip（有边框），桌面端保持内联 `·` 分隔，彻底消除"行尾孤立分隔符"问题；3) 理念文案 `想用语言和产品...` 字号 1.25rem → 1.05rem + `text-wrap: balance`，消除「感」单字落行。
+2026-10-18 阿里云备案核查整改：页脚显示「京ICP备2025130132号-1」并链接 https://beian.miit.gov.cn/（AppPortfolio.jsx 填 beianInfo，GlobalFooter.jsx 包 a 标签）。

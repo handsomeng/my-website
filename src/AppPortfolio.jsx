@@ -289,7 +289,7 @@ function AppPortfolio() {
   // 版权信息
   const footerInfo = {
     copyright: "© 2026 郭瀚森",
-    beianInfo: "" // 暂无备案信息
+    beianInfo: "京ICP备2025130132号-1"
   };
 
   return (
