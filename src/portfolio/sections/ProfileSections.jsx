@@ -10,7 +10,7 @@ import { Section, SectionHeader, CARD, STRIP, CELL, Chip, Chips, ArrowLink } fro
 export const ExperienceSection = ({ items = [] }) => (
   <Section id="experience">
     <SectionHeader index="02" title="个人经历" subtitle="从互联网增长到内容电商，一路做的都是增长。" />
-    <ol className="grid lg:grid-cols-4">
+    <ol className="fx-timeline grid lg:grid-cols-4">
       {items.map((item, i) => (
         <li
           key={item.title + item.period}
@@ -18,7 +18,7 @@ export const ExperienceSection = ({ items = [] }) => (
         >
           <span
             aria-hidden="true"
-            className={`absolute -left-[5px] top-1 h-[9px] w-[9px] rounded-full lg:-top-[5px] lg:left-0 ${
+            className={`fx-tl-dot absolute -left-[5px] top-1 h-[9px] w-[9px] rounded-full lg:-top-[5px] lg:left-0 ${
               i === 0 ? 'bg-[#7FA893] shadow-[0_0_0_4px_rgba(127,168,147,0.18)]' : 'border border-[#5A5650] bg-[#151515]'
             }`}
           />
@@ -47,9 +47,9 @@ export const SpeakingSection = ({ title, subtitle, items = [], photos = [] }) =>
     <SectionHeader index="03" title={title} subtitle={subtitle} />
 
     {photos.length > 0 && (
-      <div className="no-scrollbar -mx-6 mb-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0">
+      <div className="fx-rise fx-photos no-scrollbar -mx-6 mb-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0">
         {photos.map((p) => (
-          <picture key={p.src} className="block aspect-[3/2] w-[84%] flex-none snap-center overflow-hidden rounded-2xl bg-[#242424] md:w-auto">
+          <picture key={p.src} className="fx-photo block aspect-[3/2] w-[84%] flex-none snap-center overflow-hidden rounded-2xl bg-[#242424] md:w-auto">
             <source srcSet={`${p.small} 800w, ${p.src} 1400w`} sizes="(min-width: 768px) 373px, 84vw" type="image/webp" />
             <img
               src={p.src}
@@ -78,7 +78,7 @@ export const SpeakingSection = ({ title, subtitle, items = [], photos = [] }) =>
           </div>
           {item.figure && (
             <p className="flex-none text-right">
-              <span className="block font-numeral text-[1.625rem] leading-none text-[#F2F1EA]">{item.figure}</span>
+              <span data-fx-count="" className="block font-numeral text-[1.625rem] leading-none text-[#F2F1EA]">{item.figure}</span>
               <span className="mt-1.5 block text-[12px] text-[#8B867F]">{item.figureLabel}</span>
             </p>
           )}

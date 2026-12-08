@@ -14,6 +14,7 @@ import {
   ThoughtsSection,
   PraiseSection
 } from './sections/ProfileSections.jsx';
+import { FxLayer } from './FxLayer.jsx';
 
 /**
  * PortfolioApp - 个人作品集应用主组件
@@ -65,6 +66,9 @@ export const PortfolioApp = ({
   return (
     <div className={`portfolio-app min-h-screen pb-24 md:pb-0 bg-[#151515] text-[#E9EBDF] font-inter ${className}`}>
       {/* 顶部导航栏 */}
+      {/* 动效层：只在浏览器接管后出现 */}
+      <FxLayer />
+
       <Navigation />
 
       {/* 右侧悬浮联系方式 */}

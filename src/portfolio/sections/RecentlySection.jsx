@@ -93,7 +93,7 @@ export const RecentlySection = () => {
       <div
         ref={scrollRef}
         onScroll={checkScrollPosition}
-        className="no-scrollbar -mx-6 flex snap-x gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0"
+        className="fx-poems no-scrollbar -mx-6 flex snap-x gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0"
       >
         {poems.map((poem) => (
           <article key={poem.id} className={`${CARD} flex h-[400px] w-[272px] flex-none snap-start flex-col p-6 md:w-[288px]`}>

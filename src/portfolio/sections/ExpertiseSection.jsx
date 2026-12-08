@@ -62,7 +62,7 @@ export const ExpertiseSection = () => (
         <div key={s.label} className={`${CELL} px-5 py-4 md:px-7 md:py-6`}>
           <dt className="sr-only">{s.label}</dt>
           <dd>
-            <span className="font-numeral text-[2.25rem] leading-none text-[#F2F1EA] md:text-[2.75rem]">{s.value}</span>
+            <span data-fx-count="" className="font-numeral text-[2.25rem] leading-none text-[#F2F1EA] md:text-[2.75rem]">{s.value}</span>
             {s.unit && <span className="ml-1.5 text-[13px] text-[#8B867F]">{s.unit}</span>}
             <p className="mt-2.5 text-[13px] leading-snug text-[#A9A9A0]">{s.label}</p>
           </dd>

@@ -4,9 +4,9 @@
  */
 
 /** 卡片底：比页面背景亮一档，细边框 */
-export const CARD = 'rounded-2xl border border-[#272624] bg-[#1A1A19]';
+export const CARD = 'fx-card fx-rise rounded-2xl border border-[#272624] bg-[#1A1A19]';
 /** 细线拼格：外层用它，里面每格用 CELL */
-export const STRIP = 'grid gap-px overflow-hidden rounded-2xl border border-[#272624] bg-[#272624]';
+export const STRIP = 'fx-rise grid gap-px overflow-hidden rounded-2xl border border-[#272624] bg-[#272624]';
 export const CELL = 'bg-[#181817]';
 
 export const Section = ({ id, children, className = '' }) => (
@@ -17,7 +17,7 @@ export const Section = ({ id, children, className = '' }) => (
 
 /** 板块标题：序号、标题、一句说明排成一行，右侧可放操作 */
 export const SectionHeader = ({ index, title, subtitle, action }) => (
-  <header className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 gap-y-2 border-b border-[#272624] pb-5 md:mb-8 md:flex">
+  <header className="fx-head mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 gap-y-2 border-b border-[#272624] pb-5 md:mb-8 md:flex">
     <div className="flex items-baseline gap-3">
       {index && <span className="font-numeral text-[15px] text-[#7FA893]">{index}</span>}
       <h2 className="text-[1.625rem] font-semibold leading-tight tracking-[-0.01em] text-[#F2F1EA] md:text-[1.875rem]">
