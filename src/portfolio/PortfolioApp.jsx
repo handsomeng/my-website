@@ -14,7 +14,6 @@ import {
   ThoughtsSection,
   PraiseSection
 } from './sections/ProfileSections.jsx';
-import { StarsEffect } from '../components/StarsEffect';
 
 /**
  * PortfolioApp - 个人作品集应用主组件
@@ -65,9 +64,6 @@ export const PortfolioApp = ({
 }) => {
   return (
     <div className={`portfolio-app min-h-screen pb-24 md:pb-0 bg-[#151515] text-[#E9EBDF] font-inter ${className}`}>
-      {/* 背景星星效果 */}
-      <StarsEffect maxStars={30} />
-
       {/* 顶部导航栏 */}
       <Navigation />
 

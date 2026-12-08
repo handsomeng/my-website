@@ -33,7 +33,6 @@ content/thoughts/     思考与拆解文章（Markdown，带 front matter）
 public/               静态资源，原样发布
   images/             头像、活动照片、logo、二维码
   thoughts-img/       文章配图
-  talent-finder.html  独立页面：天赋变现挖掘器
 scripts/              构建脚本
 src/
   AppPortfolio.jsx    首页所有板块的数据
@@ -41,9 +40,7 @@ src/
     PortfolioApp.jsx  板块顺序
     ui.jsx            共用版式组件
     sections/         各板块组件
-  components/         星空背景
   hooks/              屏幕宽度判断
-docs/                 独立页面说明
 ```
 
 ## 加一篇文章
