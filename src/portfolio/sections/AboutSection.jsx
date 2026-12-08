@@ -1,4 +1,3 @@
-import React from 'react';
 import { Rocket, Music, Star, Heart, Car, PenTool } from 'lucide-react';
 import { Section, SectionHeader, STRIP, CELL } from '../ui.jsx';
 

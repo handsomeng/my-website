@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useIsMobile, useIsDesktop } from '../../design-system';
+import { useIsMobile, useIsDesktop } from '../../hooks/useMediaQuery.js';
 
 /**
  * BioHeader - 个人信息标题组件

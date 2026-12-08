@@ -1,4 +1,3 @@
-import React from 'react';
 import { Section, SectionHeader, CARD, STRIP, CELL, Chips, Points, Em } from '../ui.jsx';
 
 /**

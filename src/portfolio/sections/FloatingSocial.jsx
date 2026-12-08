@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   MessageCircle, 
@@ -6,7 +6,7 @@ import {
   Zap,
   Phone
 } from 'lucide-react';
-import { useIsMobile } from '../../design-system';
+import { useIsMobile } from '../../hooks/useMediaQuery.js';
 
 /**
  * FloatingSocial - 右侧悬浮联系方式

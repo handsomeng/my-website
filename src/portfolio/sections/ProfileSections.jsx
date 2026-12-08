@@ -1,4 +1,3 @@
-import React from 'react';
 import { Award, Trophy, Mic, Users } from 'lucide-react';
 import { Section, SectionHeader, CARD, STRIP, CELL, Chip, Chips, ArrowLink } from '../ui.jsx';
 

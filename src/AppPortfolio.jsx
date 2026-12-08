@@ -1,4 +1,3 @@
-import React from 'react';
 import { PortfolioApp } from './portfolio';
 import thoughtsIndex from './generated/thoughts.json';
 
