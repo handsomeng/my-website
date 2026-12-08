@@ -1,5 +1,6 @@
 import React from 'react';
 import { PortfolioApp } from './portfolio';
+import thoughtsIndex from './generated/thoughts.json';
 
 /**
  * AppPortfolio - 个人网页应用
@@ -11,7 +12,7 @@ function AppPortfolio() {
     name: "郭瀚森",
     tagline: "专注互联网 / 电商 / AI / 增长",
     taglineTags: ["电商 AI 增长顾问", "20w 粉博主", "敞开酒馆合伙人"],
-    avatarSrc: "/images/avatar-final.jpg", // 使用优化后的头像
+    avatarSrc: "/images/avatar-2026.jpg",
     email: "martinwm2011@hotmail.com",
     location: "杭州 / 北京"
   };
@@ -46,244 +47,148 @@ function AppPortfolio() {
     }
   ];
 
-  // 工作经历时间线数据
+  // 工作经历
   const timelineData = [
     {
-      id: 1,
-      type: 'work',
-      title: '独立开发者 · AI 应用培训讲师 · 企业顾问',
-      company: '富春江畔',
+      title: '内容电商 AI 增长顾问',
+      company: '独立顾问',
       location: '杭州',
       period: '2025 - 至今',
-      description: '专注于独立产品开发与自媒体内容创作；为多家公司担任企业顾问，专攻增长与精细化运营；面向政府活动、企业团队、电商品牌提供 AI 应用培训，已完成 20+ 场线下培训与分享。更多时候是在富春江边写诗看景色。',
-      technologies: ['独立开发', 'AI 培训', '企业顾问', '增长运营', '自媒体'],
-      icon: '🚀',
-      highlight: true, // 标记为高亮
-      current: true // 当前职位
+      description: '为消费品品牌和电商公司做内容电商增长与 AI 提效咨询；开发老家伙电商增长引擎和开源工具箱 LJHskill；面向企业、政府与行业活动完成 20+ 场 AI 分享与培训。',
+      highlights: ['老家伙增长引擎', 'LJHskill 工具箱', '20+ 场分享与培训']
     },
     {
-      id: 2,
-      type: 'work',
       title: '业务负责人',
       company: 'E 轮在线教育公司',
       location: '北京',
       period: '2022 - 2025',
-      description: '主导增长策略制定和 GMV 达成，管理 15 人团队，负责裂变、用户运营、私域及 MOT 业务，建立完善的增长体系和运营流程。',
-      technologies: ['增长策略', '数据分析', '用户运营', '团队管理'],
-      icon: '📈'
+      description: '主导增长策略和 GMV 达成，单年操盘 1 亿 GMV 业务，管理 15 人团队，负责裂变、用户运营、私域及 MOT 业务，搭起完整的增长体系和运营流程。',
+      highlights: ['单年 1 亿 GMV', '15 人团队']
     },
     {
-      id: 3,
-      type: 'work',
       title: '增长负责人',
       company: '独角兽在线教育公司',
       location: '北京',
       period: '2020 - 2021',
-      description: '在独角兽公司负责用户增长业务，通过创新的增长策略和精细化运营，实现了用户规模的快速增长和商业化目标的达成。',
-      technologies: ['用户增长', '商业化', '运营策略', 'A/B测试'],
-      icon: '🦄'
+      description: '负责用户增长业务，通过增长策略和精细化运营，实现用户规模的快速增长和商业化目标。'
     },
     {
-      id: 4,
-      type: 'work',
       title: '曲折前行',
-      company: '锤子科技→中科院→科技创业公司',
+      company: '锤子科技 → 中科院 → 科技创业公司',
       location: '北京',
       period: '2016 - 2020',
-      description: '刚毕业的履历太难讲，跳槽了 4 次，当过前台，搞过科研，终于靠一家创业公司成为了正经的运营，但不幸的是两年以后公司又倒闭了。',
-      technologies: ['用户运营', '渠道推广', '转化优化', '数据分析'],
-      icon: '🎯'
+      description: '刚毕业的履历太难讲，跳槽了 4 次，当过前台，搞过科研，终于靠一家创业公司成为了正经的运营，但不幸的是两年以后公司又倒闭了。'
     },
   ];
 
-  // 现在在做什么 - 作品集数据
+  // 现在在做什么
   const portfolioData = [
     {
-      id: 1,
+      title: '老家伙电商增长引擎',
+      subtitle: '创始人 · 内容电商 AI 工作台',
+      description: '贴一条抖音爆款，一分钟看懂它为什么卖得好，再照着它的打法给你的产品出拍摄表。拆爆款、竞品调研、卖点体检、写脚本、千川和直播间复盘，在一个工作台里做完。',
+      mark: '老',
+      features: ['拆爆款', '竞品调研', '卖点体检', '写脚本', '千川复盘', '直播间复盘'],
+      url: 'https://chaijie.handsomeng.com',
+      urlLabel: '去试试，新用户送 10 积分'
+    },
+    {
+      title: 'LJHskill 电商增长工具箱',
+      subtitle: '开发者 · 免费开源',
+      description: '30 个内容电商增长工具，覆盖选品、定位、卖点、达人、千川和直播复盘。装进 Claude Code 等 AI 工具，说一句你卡在哪，它自动挑合适的工具。',
+      mark: 'LJH',
+      features: ['选品', '定位', '卖点', '达人', '千川', '直播复盘'],
+      url: 'https://github.com/handsomeng/LJHskill',
+      urlLabel: '在 GitHub 查看'
+    },
+    {
+      title: '郭瀚森 · 自媒体博主',
+      subtitle: '全网 20w+ 粉丝',
+      description: '在抖音、视频号、小红书和公众号分享内容电商与 AI 提效的方法，用 AI 拆爆款、做口播、剪辑和发布，自己的账号就是方法的试验田。',
+      logo: '/images/logos/guohanson.png'
+    },
+    {
       title: '敞开酒馆 · 运营合伙人',
       subtitle: '一个办了几百场活动的精酿酒馆',
       description: '酒馆位于杭州市拱墅区乐堤港一层，主打精酿啤酒，每周都会举办 3-4 场活动，围绕泛娱乐、自媒体、电商、AI 创业相关。',
-      category: 'venue',
-      technologies: ['精酿啤酒', '自由文化', '线下活动', '期待你来'],
-      logoUrl: '/images/logos/changkailogo.jpg',
-      imageUrl: null,
-      githubUrl: null,
-      liveUrl: null,
-      featured: false,
-      stats: {
-        stars: 0,
-        forks: 0,
-        views: 0
-      }
+      logo: '/images/logos/changkailogo.jpg'
     },
     {
-      id: 2,
-      title: '幸福计划 · 创始人',
-      subtitle: '一款致力于帮助全球人类提升幸福感的训练产品。',
-      description: '围绕阅读、练习、记录与复盘，帮助用户建立持续提升幸福感的日常训练系统。',
-      category: 'ai-product',
-      technologies: ['幸福训练', 'iOS', '产品设计', '全球用户'],
-      logoUrl: '/images/logos/xingfu-jihua.png',
-      imageUrl: null,
-      githubUrl: null,
-      liveUrl: null,
-      featured: false,
-      stats: {
-        stars: 0,
-        forks: 0,
-        views: 0
-      }
-    },
-    {
-      id: 3,
-      title: '内容电商开源 LJHskill · 开发者',
-      subtitle: '一款帮助企业进行全链路 AI 提效的 skill。',
-      description: '面向内容电商团队，覆盖选品、内容、达人、投放与经营分析等环节，帮助企业建立全链路 AI 提效工作流。',
-      category: 'ai-product',
-      technologies: ['内容电商', 'AI 提效', '开源 Skill', '企业工作流'],
-      logoUrl: null,
-      imageUrl: null,
-      githubUrl: null,
-      liveUrl: null,
-      featured: false,
-      stats: {
-        stars: 0,
-        forks: 0,
-        views: 0
-      }
-    },
-    {
-      id: 4,
-      title: 'AI 普及布道者 · 培训讲师',
-      subtitle: 'VibeCoding · WorkBuddy 讲师。',
-      description: '作为 VibeCoding 与 WorkBuddy 讲师，持续分享 AI 工具和工作流，希望用 AI 赋能个体和企业，降低使用门槛并提升真实工作效率。',
-      category: 'speaking',
-      technologies: ['VibeCoding', 'WorkBuddy', 'AI 培训', '企业提效'],
-      logoUrl: null,
-      imageUrl: null,
-      githubUrl: null,
-      liveUrl: null,
-      featured: false,
-      stats: {
-        stars: 0,
-        forks: 0,
-        views: 0
-      }
-    },
-    {
-      id: 5,
-      title: '郭瀚森 · 自媒体博主',
-      subtitle: '全网 20w+ 粉丝',
-      description: '专注于互联网增长和个人品牌建设内容创作，持续输出高质量内容。通过深度思考和实战经验分享，已积累大量忠实粉丝。',
-      category: 'media',
-      technologies: ['内容创作', '社媒运营', '个人品牌', '增长策略'],
-      logoUrl: '/images/logos/guohanson.png',
-      imageUrl: null,
-      githubUrl: null,
-      liveUrl: null,
-      featured: false,
-      stats: {
-        stars: 200000,
-        forks: 0,
-        views: 0
-      }
-    },
-    {
-      id: 6,
       title: '《蒙在鼓里》 · 作者',
-      subtitle: '公众号日更中，已持续 900+天',
-      description: '专注于分享个人成长、创业思考和互联网洞察，为读者提供有价值的思考和启发。通过坚持日更，记录和分享创业路上的点滴感悟。',
-      category: 'media',
-      technologies: ['日更写作', '个人成长', '创业思考', '内容运营'],
-      logoUrl: '/images/logos/mengzaiguli.png',
-      imageUrl: null,
-      githubUrl: null,
-      liveUrl: null,
-      featured: false,
-      stats: {
-        stars: 900,
-        forks: 0,
-        views: 0
-      }
+      subtitle: '公众号日更中，已持续 900+ 天',
+      description: '分享个人成长、创业思考和互联网洞察。坚持日更，记录创业路上的点滴感悟。',
+      logo: '/images/logos/mengzaiguli.png'
     }
   ];
 
-  // 企业 / 活动 AI 分享 —— 独立的分享与培训模块，置于「在做的项目」之前
+  // 企业 / 活动 AI 分享
   const speakingData = [
     {
-      id: 201,
-      title: '西湖 · OpenClaw 城市活动主讲',
-      subtitle: '面向 150+ 现场观众的城市级 AI 活动',
-      description: '作为特邀主讲人，在杭州西湖 OpenClaw 城市活动现场，面向 150+ 名开发者、创业者与企业代表，系统分享 OpenClaw 与 VibeCoding 的使用技巧与落地案例。',
-      category: 'speaking',
-      technologies: ['OpenClaw', 'VibeCoding', '城市级活动', '150+ 观众'],
-      featured: false,
-      stats: { stars: 150, forks: 0, views: 0 }
+      title: 'AI 内容电商线下课 · 主讲',
+      subtitle: '两天线下课 · 消费品老板与电商团队',
+      description: '主讲内容电商方法论、用 AI 拆爆款，以及 AI 视频生成的选型与成本。学员是消费品公司的一把手和电商部门负责人，带着自家的品去，回去就能用。'
     },
     {
-      id: 202,
-      title: '北京 · 水裹汤泉 AI 闭门分享',
-      subtitle: '京城高端汤泉空间 · 两场 OpenClaw 主题闭门会',
-      description: '受邀在北京高端汤泉品牌「水裹」完成两场 OpenClaw 主题闭门分享，面向高净值用户与创业者群体讲解 AI 工具在个人效率与商业场景中的应用。',
-      category: 'speaking',
-      technologies: ['OpenClaw', '闭门分享', '高端社群', '2 场系列'],
-      featured: false,
-      stats: { stars: 2, forks: 0, views: 0 }
+      title: '高端母婴护理集团 · AI 提效分享',
+      subtitle: '面向集团老板与管理层',
+      description: '讲 AI 在企业里能做的六件事，以及门店运营、获客、履约这几条链路怎么落地 AI，帮管理层找到先做哪一件。'
     },
     {
-      id: 203,
       title: '杭州 · 百人电商公司 AI 赋能培训',
-      subtitle: '为一家百人规模电商品牌方提供 AI 使用培训',
-      description: '为杭州一家百人规模电商公司提供内部 AI 使用培训，围绕电商业务场景拆解 AI 工具在选品、文案、客服、运营等环节的落地方法与 SOP。',
-      category: 'training',
-      technologies: ['B 端培训', '电商行业', 'AI 工具落地', '百人团队'],
-      featured: false,
-      stats: { stars: 100, forks: 0, views: 0 }
+      subtitle: '电商品牌方内部培训',
+      description: '为杭州一家百人规模的电商公司做内部 AI 培训，围绕选品、文案、客服、运营这些真实场景，拆出 AI 落地的方法和 SOP。',
+      figure: '100+',
+      figureLabel: '人团队'
     },
     {
-      id: 204,
-      title: '浙江省工会 AI 落地分享',
-      subtitle: '面向 100+ 浙江省 AI 爱好者的主题分享',
-      description: '面向 100+ 名浙江省内 AI 爱好者，系统分享 AI 工具在个人效率、内容创作与业务场景中的实际应用，并结合真实案例讲解从工具选择到落地执行的方法。',
-      category: 'training',
-      technologies: ['浙江省工会', 'AI 落地', '主题分享', '100+ 参与者'],
-      featured: false,
-      stats: { stars: 100, forks: 0, views: 0 }
+      title: '西湖 · OpenClaw 城市活动主讲',
+      subtitle: '城市级 AI 活动特邀主讲',
+      description: '在杭州西湖 OpenClaw 城市活动现场，面向开发者、创业者与企业代表，分享 OpenClaw 与 VibeCoding 的用法和落地案例。',
+      figure: '150+',
+      figureLabel: '现场观众'
     },
     {
-      id: 205,
+      title: '浙江省工会 · AI 落地分享',
+      subtitle: '面向浙江省 AI 爱好者',
+      description: '分享 AI 在个人效率、内容创作和业务场景里的实际用法，结合真实案例讲从选工具到落地执行。',
+      figure: '100+',
+      figureLabel: '参与者'
+    },
+    {
+      title: '北京 · 水裹汤泉 AI 闭门分享',
+      subtitle: '两场 OpenClaw 主题闭门会',
+      description: '受邀在北京高端汤泉品牌「水裹」做两场闭门分享，面向高净值用户与创业者，讲 AI 工具在个人效率和商业场景里的应用。',
+      figure: '2',
+      figureLabel: '场'
+    },
+    {
       title: '敞开酒馆 · AI 编程分享系列',
-      subtitle: '10+ 场 AI 编程主题线下分享',
-      description: '在杭州乐堤港「敞开酒馆」持续输出 10+ 场 AI 编程主题分享，覆盖独立开发、VibeCoding 工作流、AI 工具组合使用等方向，形成稳定的本地 AI 创作者社群。',
-      category: 'speaking',
-      technologies: ['AI 编程', '系列分享', '10+ 场次', '社群运营'],
-      logoUrl: '/images/logos/changkailogo.jpg',
-      featured: false,
-      stats: { stars: 10, forks: 0, views: 0 }
+      subtitle: '杭州乐堤港 · 系列线下分享',
+      description: '持续做 AI 编程主题分享，覆盖独立开发、VibeCoding 工作流、AI 工具组合使用，攒下了一个稳定的本地 AI 创作者社群。',
+      figure: '10+',
+      figureLabel: '场'
     },
     {
-      id: 206,
       title: '杭州某创业公司 · 产品 / AI 顾问',
-      subtitle: '长期驻场赋能 · 业务增长与提效',
-      description: '担任杭州某创业公司产品与 AI 顾问，深入业务团队提供产品决策支持与 AI 工具落地方案，帮助公司在业务增长与内部提效两端持续取得阶段性成果。',
-      category: 'consulting',
-      technologies: ['产品顾问', 'AI 顾问', '业务增长', '组织提效'],
-      featured: false,
-      stats: { stars: 0, forks: 0, views: 0 }
+      subtitle: '长期驻场 · 业务增长与提效',
+      description: '深入业务团队，提供产品决策支持和 AI 工具落地方案，帮助公司在业务增长和内部提效两头持续拿到结果。'
     }
   ];
 
-  // 活动现场照片（平铺在 speaking 卡片下方）
+  // 活动现场大图（第一张放大）
   const eventPhotos = [
-    '/images/events/event-1.jpg',
-    '/images/events/event-2.jpg',
-    '/images/events/event-3.jpg',
-    '/images/events/event-4.jpg',
-    '/images/events/event-5.jpg',
-    '/images/events/event-6.jpg',
-    '/images/events/event-7.jpg',
-    '/images/events/event-8.jpg',
-    '/images/events/event-9.jpg'
+    { src: '/images/events/web/event-2-1400.webp', small: '/images/events/web/event-2-800.webp', width: 1276, height: 958, alt: '郭瀚森在 AI 分享活动现场演讲' },
+    { src: '/images/events/web/event-3-1400.webp', small: '/images/events/web/event-3-800.webp', width: 1400, height: 1050, alt: '郭瀚森在企业 AI 培训现场讲解' },
+    { src: '/images/events/web/event-6-1400.webp', small: '/images/events/web/event-6-800.webp', width: 1400, height: 1050, alt: '郭瀚森在线下 AI 分享会现场' }
+  ];
+
+  // 认可：评价原话（拿到本人同意后再加）和公开头衔
+  const quotes = [];
+  const credentials = [
+    { title: '腾讯云官方合作 AI 讲师', detail: '' },
+    { title: '集团 AI-Hackathon 冠军', detail: '0 编程基础用 AI 做出 2 个上架 App，这个网站也是 AI 写的。' },
+    { title: 'OpenClaw 城市活动特邀主讲', detail: '杭州西湖站，现场 150+ 开发者、创业者和企业代表。' },
+    { title: '全网 20w+ 粉丝', detail: '抖音单条 600w+ 播放，单月播放量破 2000w。' }
   ];
 
   // 版权信息
@@ -299,9 +204,13 @@ function AppPortfolio() {
       timelineData={timelineData}
       speakingData={speakingData}
       speakingTitle="企业 / 活动 AI 分享"
-      speakingSubtitle="面向政府、企业与行业活动的演讲、培训与顾问经历"
+      speakingSubtitle="给电商公司、品牌集团、政府和行业活动讲 AI 怎么落地。"
       eventPhotos={eventPhotos}
       portfolioData={portfolioData}
+      thoughts={thoughtsIndex.slice(0, 6)}
+      thoughtsTotal={thoughtsIndex.length}
+      quotes={quotes}
+      credentials={credentials}
       footerInfo={footerInfo}
     />
   );

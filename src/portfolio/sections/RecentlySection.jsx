@@ -1,16 +1,12 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, PenTool } from 'lucide-react';
-import { useIsMobile } from '../../design-system';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Section, SectionHeader, CARD } from '../ui.jsx';
 
 /**
- * RecentlySection - 最近在做的事情
- * 展示当前专注的活动，包含诗歌横滑展示
+ * RecentlySection - 一些诗
+ * 横向滑动的诗卡。手机直接用手滑，桌面用标题右侧的左右按钮。
  */
-export const RecentlySection = ({ 
-  className = ""
-}) => {
-  const isMobile = useIsMobile();
+export const RecentlySection = () => {
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -60,242 +56,56 @@ export const RecentlySection = ({
       date: "2025年5月31日"
     }
   ];
-
-  // 检查滚动状态
   const checkScrollPosition = () => {
-    if (scrollRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-      setCanScrollLeft(scrollLeft > 0);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 1);
-    }
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 0);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
   };
 
-  // 滚动函数
   const scroll = (direction) => {
-    if (scrollRef.current) {
-      const scrollAmount = isMobile ? 280 : 320;
-      const newScrollLeft = scrollRef.current.scrollLeft + (direction === 'left' ? -scrollAmount : scrollAmount);
-      
-      scrollRef.current.scrollTo({
-        left: newScrollLeft,
-        behavior: 'smooth'
-      });
-      
-      setTimeout(checkScrollPosition, 300);
-    }
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction === 'left' ? -608 : 608, behavior: 'smooth' });
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        staggerChildren: 0.1,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" }
-    }
-  };
-
-  const poemVariants = {
-    hidden: { opacity: 0, x: 20 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.5, ease: "easeOut" }
-    }
-  };
+  const btn =
+    'flex h-9 w-9 items-center justify-center rounded-full border border-[#302E2B] bg-[#1A1A19] text-[#E9EBDF] transition-colors hover:border-[#5A5650] disabled:cursor-default disabled:opacity-35 disabled:hover:border-[#302E2B]';
 
   return (
-    <motion.section 
-      className={`py-16 px-6 ${className}`}
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-100px" }}
-    >
-      <div className="max-w-6xl mx-auto">
-        {/* 主标题区域 */}
-        <motion.div 
-          className="text-center mb-16"
-          variants={itemVariants}
-        >
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <PenTool size={24} className="text-[#0E352C]" />
-            <h2 
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 300,
-                fontSize: '2.5rem',
-                lineHeight: 1.12,
-                letterSpacing: '-0.01em',
-                color: '#E9EBDF'
-              }}
-            >
-              一些诗
-            </h2>
+    <Section id="recently">
+      <SectionHeader
+        index="08"
+        title="一些诗"
+        subtitle="最近在练习写诗，如果你也喜欢，欢迎跟我交流。"
+        action={
+          <div className="hidden gap-2 md:flex">
+            <button type="button" aria-label="往前" className={btn} disabled={!canScrollLeft} onClick={() => scroll('left')}>
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="往后" className={btn} disabled={!canScrollRight} onClick={() => scroll('right')}>
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
           </div>
-          <p 
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 400,
-              fontSize: '13.34px',
-              lineHeight: 1.05,
-              color: '#8B867F'
-            }}
-          >
-            最近在练习写诗，如果你也喜欢，欢迎跟我交流
-          </p>
-        </motion.div>
+        }
+      />
 
-        {/* 诗歌横滑展示 */}
-        <motion.div 
-          className="relative"
-          variants={itemVariants}
-        >
-          {/* 滚动容器 */}
-          <div 
-            ref={scrollRef}
-            className="flex gap-6 overflow-x-auto scrollbar-hide pb-4"
-            style={{ 
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none',
-              WebkitScrollbar: { display: 'none' }
-            }}
-            onScroll={checkScrollPosition}
-          >
-            {poems.map((poem, index) => (
-              <motion.div
-                key={poem.id}
-                className="flex-shrink-0"
-                variants={poemVariants}
-                custom={index}
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              >
-                <div className="bg-[#242424] border border-[#433E38] rounded-xl p-6 w-72 h-96 hover:border-[#CBCCC4] transition-all duration-300 flex flex-col">
-                  {/* 诗歌标题 */}
-                  <div className="mb-4">
-                    <h3 
-                      style={{
-                        fontFamily: 'Inter, sans-serif',
-                        fontWeight: 300,
-                        fontSize: '1.25rem',
-                        lineHeight: 1.29,
-                        letterSpacing: '-0.01em',
-                        color: '#E9EBDF',
-                        marginBottom: '0.5rem'
-                      }}
-                    >
-                      {poem.title}
-                    </h3>
-                    <p 
-                      style={{
-                        fontFamily: 'Inter, sans-serif',
-                        fontWeight: 400,
-                        fontSize: '12px',
-                        color: '#8B867F'
-                      }}
-                    >
-                      {poem.date}
-                    </p>
-                  </div>
-
-                  {/* 诗歌内容 */}
-                  <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[#433E38] hover:scrollbar-thumb-[#CBCCC4] py-2">
-                    <p 
-                      style={{
-                        fontFamily: 'Inter, sans-serif',
-                        fontWeight: 400,
-                        fontSize: '15px',
-                        lineHeight: 1.7,
-                        color: '#CBCCC4',
-                        textAlign: 'center',
-                        whiteSpace: 'pre-line',
-                        padding: '8px 4px'
-                      }}
-                    >
-                      {poem.content}
-                    </p>
-                  </div>
-
-                  {/* 装饰元素 */}
-                  <div className="flex justify-center mt-4">
-                    <div className="w-8 h-px bg-gradient-to-r from-transparent via-[#433E38] to-transparent"></div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* 左滚动按钮 */}
-          {canScrollLeft && (
-            <motion.button
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-[#242424] border border-[#433E38] rounded-full p-3 shadow-lg hover:border-[#CBCCC4] transition-all duration-300"
-              onClick={() => scroll('left')}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ChevronLeft size={20} className="text-[#E9EBDF]" />
-            </motion.button>
-          )}
-
-          {/* 右滚动按钮 */}
-          {canScrollRight && (
-            <motion.button
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-[#242424] border border-[#433E38] rounded-full p-3 shadow-lg hover:border-[#CBCCC4] transition-all duration-300"
-              onClick={() => scroll('right')}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ChevronRight size={20} className="text-[#E9EBDF]" />
-            </motion.button>
-          )}
-        </motion.div>
-
+      <div
+        ref={scrollRef}
+        onScroll={checkScrollPosition}
+        className="no-scrollbar -mx-6 flex snap-x gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0"
+      >
+        {poems.map((poem) => (
+          <article key={poem.id} className={`${CARD} flex h-[400px] w-[272px] flex-none snap-start flex-col p-6 md:w-[288px]`}>
+            <h3 className="font-poem text-[1.25rem] leading-snug text-[#F2F1EA]">{poem.title}</h3>
+            <p className="mt-1.5 text-[12px] text-[#8B867F]">{poem.date}</p>
+            <div className="poem-body thin-scrollbar mt-4 flex-1 overflow-y-auto border-t border-[#272624] pt-4">
+              <p className="whitespace-pre-line font-poem text-[15px] leading-[1.9] text-[#C4C5BB]">{poem.content}</p>
+            </div>
+          </article>
+        ))}
       </div>
-
-      <style jsx>{`
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        .scrollbar-thin {
-          scrollbar-width: thin;
-        }
-        .scrollbar-thin::-webkit-scrollbar {
-          width: 4px;
-        }
-        .scrollbar-track-transparent::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .scrollbar-thumb-\\[\\#433E38\\]::-webkit-scrollbar-thumb {
-          background-color: #433E38;
-          border-radius: 2px;
-        }
-        .scrollbar-thumb-\\[\\#433E38\\]::-webkit-scrollbar-thumb:hover {
-          background-color: #CBCCC4;
-        }
-      `}</style>
-    </motion.section>
+    </Section>
   );
 };
 

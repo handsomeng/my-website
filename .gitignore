@@ -62,3 +62,4 @@ jspm_packages/
 
 # Claude Code local config
 .claude/
+dist-ssr

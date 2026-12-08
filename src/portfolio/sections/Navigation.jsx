@@ -23,10 +23,11 @@ export const Navigation = ({ className = "" }) => {
   // 导航菜单项
   const navItems = [
     { name: '首页', href: '#home', id: 'home' },
-    { name: '我的擅长', href: '#expertise', id: 'expertise' },
+    { name: '擅长', href: '#expertise', id: 'expertise' },
     { name: '经历', href: '#experience', id: 'experience' },
+    { name: '分享', href: '#speaking', id: 'speaking' },
     { name: '项目', href: '#projects', id: 'projects' },
-    { name: '服务', href: '#services', id: 'services' },
+    { name: '思考', href: '#thoughts', id: 'thoughts' },
     { name: '关于我', href: '#about', id: 'about' },
     { name: '一些诗', href: '#recently', id: 'recently' }
   ];
@@ -73,7 +74,7 @@ export const Navigation = ({ className = "" }) => {
           : 'bg-transparent'
       } ${className}`}
       variants={navVariants}
-      initial="hidden"
+      initial={false}
       animate="visible"
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between">
@@ -84,7 +85,7 @@ export const Navigation = ({ className = "" }) => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <h1
+          <span
             style={{
               fontFamily: 'Inter, sans-serif',
               fontWeight: 300,
@@ -95,7 +96,7 @@ export const Navigation = ({ className = "" }) => {
             }}
           >
             郭瀚森
-          </h1>
+          </span>
         </motion.div>
 
         {/* 桌面端导航菜单 */}
@@ -121,7 +122,7 @@ export const Navigation = ({ className = "" }) => {
                 color: '#E9EBDF',
                 transition: { duration: 0.2 }
               }}
-              initial={{ opacity: 0, y: -10 }}
+              initial={false}
               animate={{ 
                 opacity: 1, 
                 y: 0,

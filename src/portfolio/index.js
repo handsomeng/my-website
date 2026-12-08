@@ -8,8 +8,6 @@ export {
   FloatingSocial,
   AvatarHero,
   BioHeader,
-  ResumeTimeline,
-  PortfolioGallery,
   ServicesSection,
   GlobalFooter
 } from './sections/index.js';

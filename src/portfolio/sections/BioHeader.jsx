@@ -64,9 +64,8 @@ export const BioHeader = ({
     <motion.section 
       className={`flex items-center justify-center px-6 pt-32 md:pt-64 pb-12 md:pb-16 ${className}`}
       variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
+      initial={false}
+      animate="visible"
     >
       <div className="max-w-6xl mx-auto w-full">
         <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
@@ -105,7 +104,7 @@ export const BioHeader = ({
                 {/* 背景装饰 */}
                 <motion.div
                   className="absolute -inset-4 bg-gradient-to-br from-[#0E352C]/10 to-transparent rounded-3xl -z-10"
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={false}
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 1, delay: 0.3 }}
                 />
@@ -263,13 +262,13 @@ export const BioHeader = ({
               <div className="flex items-center gap-4">
                 <motion.div 
                   className="w-16 h-px bg-gradient-to-r from-transparent via-[#433E38] to-[#0E352C]"
-                  initial={{ scaleX: 0 }}
+                  initial={false}
                   whileInView={{ scaleX: 1 }}
                   transition={{ duration: 1.2, delay: 0.6 }}
                 />
                 <motion.div
                   className="w-3 h-3 rounded-full bg-[#0E352C]"
-                  initial={{ scale: 0 }}
+                  initial={false}
                   whileInView={{ scale: 1 }}
                   transition={{ 
                     type: "spring",
@@ -280,7 +279,7 @@ export const BioHeader = ({
                 />
                 <motion.div 
                   className="w-24 h-px bg-gradient-to-r from-[#0E352C] via-[#433E38] to-transparent"
-                  initial={{ scaleX: 0 }}
+                  initial={false}
                   whileInView={{ scaleX: 1 }}
                   transition={{ duration: 1.5, delay: 0.8 }}
                 />

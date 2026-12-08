@@ -1,230 +1,94 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { TrendingUp, Video, Sparkles, Heart } from 'lucide-react';
-import { useIsMobile } from '../../design-system';
+import React from 'react';
+import { Section, SectionHeader, CARD, STRIP, CELL, Chips, Points, Em } from '../ui.jsx';
 
 /**
  * ExpertiseSection - 我的擅长
- * 展示4个核心擅长领域，使用卡片网格布局
+ * 上面一条关键数字，下面四张卡：每张一个领域，拆成几条短句加关键词。
  */
-export const ExpertiseSection = ({ 
-  className = ""
-}) => {
-  const isMobile = useIsMobile();
-  const [hoveredCard, setHoveredCard] = useState(null);
 
-  // 4个核心擅长领域
-  const expertiseData = [
-    {
-      id: 'growth',
-      icon: <TrendingUp size={24} />,
-      title: '增长运营',
-      description: '在 E 轮在线教育公司操盘单年 1 亿 GMV 业务，擅长操盘「裂变营销」「私域运营」「产品运营」「精细化用户运营」「销售转化」项目',
-      color: '#0E352C', // 绿色主题
-      highlights: ['1亿GMV', '裂变营销', '私域运营', '销售转化']
-    },
-    {
-      id: 'ip',
-      icon: <Video size={24} />,
-      title: 'IP 操盘',
-      description: '作为 20w 粉丝博主，做出过多个抖音 600w+ 爆款，单月播放量破 2000w ，视频号单月播放量破 500w',
-      color: '#0E352C', // 绿色主题
-      highlights: ['20w粉丝', '600w+爆款', '单月2000w播放']
-    },
-    {
-      id: 'ai',
-      icon: <Sparkles size={24} />,
-      title: 'AI 落地',
-      description: '0 编程基础搭建出 2 个 app 上架，包括此个人主页也是 vibecoding 实现；曾获集团 AI-Hackathon 冠军，对于 AI 落地有深刻见解',
-      color: '#0E352C', // 绿色主题
-      highlights: ['2个App上架', 'Hackathon冠军', 'vibecoding']
-    },
-    {
-      id: 'consulting',
-      icon: <Heart size={24} />,
-      title: '个人职业/心理咨询',
-      description: '持心理咨询证/职业生涯规划师证，累计完成 500+ 咨询case，擅长解决职业规划、个人迷茫类问题',
-      color: '#0E352C', // 绿色主题
-      highlights: ['500+咨询', '双证持有', '职业规划']
-    }
-  ];
+const stats = [
+  { value: '20w+', label: '全网粉丝' },
+  { value: '10', unit: '年', label: '增长负责人经验' },
+  { value: '30', unit: '个', label: '开源电商增长 AI 工具' },
+  { value: '20+', unit: '场', label: '企业与行业 AI 分享' },
+];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        staggerChildren: 0.15,
-        ease: "easeOut"
-      }
-    }
-  };
+const expertise = [
+  {
+    title: '内容电商增长',
+    lead: '把打品流程拆成团队照着就能做的步骤',
+    points: [
+      '从选品、定位、卖点到达人和投放，全流程都管',
+      <>先用 <Em>KOC</Em> 测出跑得通的场景和说法</>,
+      '再交给投流和直播间放大',
+    ],
+    keywords: ['打品全流程', '场景机会地图', '卖点与买点', 'KOC 测品'],
+  },
+  {
+    title: '爆款拆解与投放复盘',
+    lead: '找出能复刻的前三秒、画面和话术',
+    points: [
+      '逐条拆竞品的带货视频和直播间',
+      '比如把一个品牌一年的带货视频逐秒拆完',
+      '千川素材和直播间按天复盘',
+    ],
+    keywords: ['竞品全量拆解', '千川素材复盘', '直播间诊断'],
+  },
+  {
+    title: '电商公司 AI 提效',
+    lead: '先挑最痛的一个点跑通，再复制到整个团队',
+    points: [
+      '把内容生产、投放复盘、开品和客服做成 AI 工作流',
+      <>曾获集团 <Em>AI-Hackathon 冠军</Em></>,
+    ],
+    keywords: ['AI 工作流', '企业 AI 分级', '团队培训'],
+  },
+  {
+    title: '内容与 IP 操盘',
+    lead: '自己的账号，就是这些方法的试验田',
+    points: [
+      <><Em>20w 粉</Em>自媒体博主，做出过抖音 <Em>600w+</Em> 播放的爆款</>,
+      <>单月播放量破 <Em>2000w</Em>，视频号单月破 <Em>500w</Em></>,
+    ],
+    keywords: ['短视频爆款', '口播与剪辑', '多平台分发'],
+  },
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" }
-    }
-  };
+export const ExpertiseSection = () => (
+  <Section id="expertise">
+    <SectionHeader index="01" title="我的擅长" subtitle="围绕内容电商，用 AI 把增长做成一套能复制的系统。" />
 
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.5, ease: "easeOut" }
-    }
-  };
+    <dl className={`${STRIP} grid-cols-2 lg:grid-cols-4`}>
+      {stats.map((s) => (
+        <div key={s.label} className={`${CELL} px-5 py-4 md:px-7 md:py-6`}>
+          <dt className="sr-only">{s.label}</dt>
+          <dd>
+            <span className="font-numeral text-[2.25rem] leading-none text-[#F2F1EA] md:text-[2.75rem]">{s.value}</span>
+            {s.unit && <span className="ml-1.5 text-[13px] text-[#8B867F]">{s.unit}</span>}
+            <p className="mt-2.5 text-[13px] leading-snug text-[#A9A9A0]">{s.label}</p>
+          </dd>
+        </div>
+      ))}
+    </dl>
 
-  return (
-    <motion.section 
-      className={`pt-20 pb-12 px-6 ${className}`}
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-100px" }}
-    >
-      <div className="max-w-6xl mx-auto">
-        {/* 标题区域 */}
-        <motion.div 
-          className="text-center mb-16"
-          variants={itemVariants}
-        >
-          <h2 
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 300,
-              fontSize: isMobile ? '2rem' : '2.5rem',
-              lineHeight: 1.12,
-              letterSpacing: '-0.01em',
-              color: '#E9EBDF',
-              marginBottom: '1rem'
-            }}
-          >
-            我的擅长
-          </h2>
-          <p 
-            style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 400,
-              fontSize: '13.34px',
-              lineHeight: 1.05,
-              color: '#8B867F'
-            }}
-          >
-            我擅长做什么，能帮到你什么
-          </p>
-        </motion.div>
-
-        {/* 卡片网格 */}
-        <motion.div 
-          className={`grid gap-6 ${
-            isMobile 
-              ? 'grid-cols-1' 
-              : 'grid-cols-2'
-          }`}
-          variants={itemVariants}
-        >
-          {expertiseData.map((item, index) => (
-            <motion.div
-              key={item.id}
-              variants={cardVariants}
-              custom={index}
-              onHoverStart={() => setHoveredCard(item.id)}
-              onHoverEnd={() => setHoveredCard(null)}
-              whileHover={{ y: -8, scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            >
-              <div 
-                className="bg-[#242424] border border-[#433E38] rounded-xl p-6 h-full hover:border-[#CBCCC4] transition-all duration-300 relative overflow-hidden"
-              >
-                {/* 背景渐变效果 */}
-                <div 
-                  className="absolute top-0 right-0 w-32 h-32 opacity-5 blur-3xl transition-opacity duration-300"
-                  style={{
-                    background: item.color,
-                    opacity: hoveredCard === item.id ? 0.1 : 0.05
-                  }}
-                />
-
-                {/* 内容 */}
-                <div className="relative z-10">
-                  {/* 图标和标题在一行 */}
-                  <div className="flex items-center gap-3 mb-3">
-                    {/* 图标 - 和关于我部分保持一致 */}
-                    <div className="w-10 h-10 rounded-lg bg-[#0E352C] flex items-center justify-center flex-shrink-0">
-                      <span className="text-[#E9EBDF]">
-                        {item.icon}
-                      </span>
-                    </div>
-
-                    {/* 标题 */}
-                    <h3 
-                      style={{
-                        fontFamily: 'Inter, sans-serif',
-                        fontWeight: 500,
-                        fontSize: '1.5rem',
-                        lineHeight: 1.29,
-                        letterSpacing: '-0.01em',
-                        color: '#E9EBDF'
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-                  </div>
-
-                  {/* 描述 */}
-                  <p 
-                    style={{
-                      fontFamily: 'Inter, sans-serif',
-                      fontWeight: 400,
-                      fontSize: '15px',
-                      lineHeight: 1.7,
-                      color: '#CBCCC4',
-                      marginBottom: '1.5rem'
-                    }}
-                  >
-                    {item.description}
-                  </p>
-
-                  {/* 关键标签 */}
-                  <div className="flex flex-wrap gap-2">
-                    {item.highlights.map((highlight, idx) => (
-                      <span
-                        key={idx}
-                        className="px-3 py-1 rounded-full text-xs transition-all duration-300"
-                        style={{
-                          background: hoveredCard === item.id ? `${item.color}30` : `${item.color}20`,
-                          color: hoveredCard === item.id ? '#E9EBDF' : '#CBCCC4',
-                          fontFamily: 'Inter, sans-serif',
-                          fontWeight: 500,
-                          border: `1px solid ${item.color}40`
-                        }}
-                      >
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* 底部装饰线 */}
-        <motion.div 
-          className="mt-12 flex justify-center"
-          variants={itemVariants}
-        >
-          <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#433E38] to-transparent"></div>
-        </motion.div>
-      </div>
-    </motion.section>
-  );
-};
+    <div className="mt-4 grid gap-4 md:grid-cols-2">
+      {expertise.map((item, i) => (
+        <article key={item.title} className={`${CARD} flex flex-col p-5 md:p-7`}>
+          <div className="flex items-baseline gap-3">
+            <span className="font-numeral text-[15px] text-[#7FA893]">{String(i + 1).padStart(2, '0')}</span>
+            <h3 className="text-[1.25rem] font-semibold leading-snug text-[#F2F1EA]">{item.title}</h3>
+          </div>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#E9EBDF]">{item.lead}</p>
+          <div className="mt-3.5 flex-1 border-t border-[#272624] pt-3.5 md:mt-4 md:pt-4">
+            <Points items={item.points} />
+          </div>
+          <div className="mt-4 md:mt-5">
+            <Chips items={item.keywords} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+);
 
 export default ExpertiseSection;
-
