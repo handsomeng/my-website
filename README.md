@@ -4,7 +4,7 @@
 
 ## 技术栈
 
-Vite + React 18 + Tailwind CSS 4，动画用 framer-motion，图标用 lucide-react。部署在 Vercel，生产分支是 `codex/personal-homepage-abb91f4`，推送即上线。
+Vite + React 18 + Tailwind CSS 4，动画用 framer-motion，图标用 lucide-react。线上站点在阿里云服务器，更新要跑 `bash deploy/deploy.sh`。Vercel 上留一份备用，推送生产分支 `codex/personal-homepage-abb91f4` 只会更新备用那份。
 
 ## 常用命令
 
