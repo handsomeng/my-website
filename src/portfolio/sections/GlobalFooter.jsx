@@ -26,7 +26,7 @@ export const GlobalFooter = ({
             郭瀚森 <span className="ml-1 font-normal text-[#8B867F]">HandsoMeng</span>
           </p>
           <p className="mt-2 text-[13.5px] leading-[1.7] text-[#8B867F]">
-            内容电商 AI 增长顾问 · 20w 粉博主
+            内容电商 AI 增长顾问 · 腾讯云官方合作讲师 · 20w 粉博主
             <br />
             用 AI 把内容电商的增长做成一套能复制的系统
           </p>

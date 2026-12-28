@@ -47,10 +47,10 @@ export const SpeakingSection = ({ title, subtitle, items = [], photos = [] }) =>
     <SectionHeader index="03" title={title} subtitle={subtitle} />
 
     {photos.length > 0 && (
-      <div className="fx-rise fx-photos no-scrollbar -mx-6 mb-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0">
+      <div className="fx-rise fx-photos no-scrollbar -mx-6 mb-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4 md:overflow-visible md:px-0">
         {photos.map((p) => (
           <picture key={p.src} className="fx-photo block aspect-[3/2] w-[84%] flex-none snap-center overflow-hidden rounded-2xl bg-[#242424] md:w-auto">
-            <source srcSet={`${p.small} 800w, ${p.src} 1400w`} sizes="(min-width: 768px) 373px, 84vw" type="image/webp" />
+            <source srcSet={`${p.small} 800w, ${p.src} 1400w`} sizes="(min-width: 1024px) 276px, (min-width: 768px) 50vw, 84vw" type="image/webp" />
             <img
               src={p.src}
               alt={p.alt}
@@ -67,7 +67,7 @@ export const SpeakingSection = ({ title, subtitle, items = [], photos = [] }) =>
 
     <ol className={`${STRIP} md:grid-cols-2`}>
       {items.map((item, i) => (
-        <li key={item.title} className={`${CELL} flex items-start gap-4 p-5 md:px-6`}>
+        <li key={item.title} className={`${CELL} flex items-start gap-4 p-5 md:px-6 md:last:odd:col-span-2`}>
           <span className="hidden w-5 flex-none pt-[3px] font-numeral text-[13px] text-[#6F6B65] sm:block">
             {String(i + 1).padStart(2, '0')}
           </span>
