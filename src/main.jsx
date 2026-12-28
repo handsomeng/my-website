@@ -2,11 +2,13 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import AppPortfolio from './AppPortfolio.jsx'
 import FdePage from './portfolio/FdePage.jsx'
+import CasesPage from './portfolio/CasesPage.jsx'
 import './index.css'
 
 const root = document.getElementById('root')
 // 判断方式和 entry-server.jsx 一致
-const Page = window.location.pathname.startsWith('/fde') ? FdePage : AppPortfolio
+const path = window.location.pathname
+const Page = path.startsWith('/fde/cases') ? CasesPage : path.startsWith('/fde') ? FdePage : AppPortfolio
 const app = (
   <StrictMode>
     <Page />

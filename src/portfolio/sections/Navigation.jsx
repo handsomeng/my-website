@@ -7,7 +7,8 @@ import { Menu, X } from 'lucide-react';
  * 固定在页面顶部，提供快速导航到各个模块的功能
  */
 // 子页面传 base="/"（锚点和首页跳回主页）和 current（当前页的导航 id）
-export const Navigation = ({ className = "", base = "", current = "" }) => {
+// currentIsParent：当前页是该导航项的下级页，点它跳到上级页
+export const Navigation = ({ className = "", base = "", current = "", currentIsParent = false }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -46,7 +47,7 @@ export const Navigation = ({ className = "", base = "", current = "" }) => {
   // 站内二级页直接跳转，其余平滑滚动
   const handleNavClick = (item) => {
     // 点当前页回到本页顶部
-    if (item.id === current) {
+    if (item.id === current && !currentIsParent) {
       scrollToSection('home');
       return;
     }
@@ -126,7 +127,7 @@ export const Navigation = ({ className = "", base = "", current = "" }) => {
               key={item.id}
               onClick={() => handleNavClick(item)}
               className="nav-item relative group"
-              aria-current={item.id === current ? 'page' : undefined}
+              aria-current={item.id === current ? (currentIsParent ? 'true' : 'page') : undefined}
               style={{
                 fontFamily: 'Inter, sans-serif',
                 fontWeight: 400,
@@ -195,7 +196,7 @@ export const Navigation = ({ className = "", base = "", current = "" }) => {
                   key={item.id}
                   onClick={() => handleNavClick(item)}
                   className="text-left px-4 py-2 rounded-lg hover:bg-[#433E38]/20 transition-colors"
-                  aria-current={item.id === current ? 'page' : undefined}
+                  aria-current={item.id === current ? (currentIsParent ? 'true' : 'page') : undefined}
                   style={{
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 400,

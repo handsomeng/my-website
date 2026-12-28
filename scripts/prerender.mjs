@@ -25,28 +25,31 @@ const template = fs.readFileSync(indexPath, 'utf8')
 if (!template.includes('<!--app-html-->')) throw new Error('dist/index.html 里找不到 <!--app-html--> 占位')
 fs.writeFileSync(indexPath, template.replace('<!--app-html-->', () => render()))
 
-// 二级页 /fde/：同一份模板，换掉 head 里首页的信息
-const swap = (html, re, value) => {
-  if (!re.test(html)) throw new Error(`/fde/ 页面没替换到：${re}`)
+// /fde/ 和 /fde/cases/：同一份模板，换掉 head 里首页的信息
+const swap = (html, re, value, route) => {
+  if (!re.test(html)) throw new Error(`${route} 页面没替换到：${re}`)
   return html.replace(re, () => value)
 }
-const fdeTitle = '企业 AI 工作流建设 · 郭瀚森'
-const fdeDesc = '以业务结果为目标，把 AI 嵌入工作流中。提高单点人效，加速业务迭代，沉淀高价值资产。'
-const fdeUrl = `${SITE}/fde/`
-const fdeHtml = [
-  [/<title>[^<]*<\/title>/, `<title>${fdeTitle}</title>`],
-  [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${fdeDesc}">`],
-  [/\s*<meta name="keywords" content="[^"]*">/, ''],
-  [/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${fdeUrl}">`],
-  [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${fdeTitle}">`],
-  [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${fdeDesc}">`],
-  [/<meta property="og:type" content="[^"]*">/, '<meta property="og:type" content="website">'],
-  [/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${fdeUrl}">`],
-  [/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''],
-  [/<!--app-html-->/, render('/fde/')],
-].reduce((html, [re, value]) => swap(html, re, value), template)
-fs.mkdirSync(path.join(DIST, 'fde'), { recursive: true })
-fs.writeFileSync(path.join(DIST, 'fde', 'index.html'), fdeHtml)
+const subPage = (route, title, desc, extraHead = '') => {
+  const url = `${SITE}${route}`
+  const html = [
+    [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+    [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${desc}">${extraHead}`],
+    [/\s*<meta name="keywords" content="[^"]*">/, ''],
+    [/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`],
+    [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`],
+    [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${desc}">`],
+    [/<meta property="og:type" content="[^"]*">/, '<meta property="og:type" content="website">'],
+    [/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`],
+    [/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''],
+    [/<!--app-html-->/, render(route)],
+  ].reduce((html, [re, value]) => swap(html, re, value, route), template)
+  fs.mkdirSync(path.join(DIST, route), { recursive: true })
+  fs.writeFileSync(path.join(DIST, route, 'index.html'), html)
+}
+subPage('/fde/', '企业 AI 工作流建设 · 郭瀚森', '以业务结果为目标，把 AI 嵌入工作流中。提高单点人效，加速业务迭代，沉淀高价值资产。')
+// 只凭链接访问：不进 sitemap、llms.txt、RSS，也不让搜索引擎收录
+subPage('/fde/cases/', '做过的系统 · 郭瀚森', '抖音投放的数据循环、新品开发 ERP、海外达人与独立站、跨国数据打通。', '\n    <meta name="robots" content="noindex">')
 
 // public 里给 AI 看的改动记录和说明文件不对外发布
 for (const f of fs.readdirSync(DIST, { recursive: true })) {
