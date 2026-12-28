@@ -26,6 +26,7 @@ export const Navigation = ({ className = "" }) => {
     { name: '擅长', href: '#expertise', id: 'expertise' },
     { name: '经历', href: '#experience', id: 'experience' },
     { name: '分享', href: '#speaking', id: 'speaking' },
+    { name: '企业 AI', href: '/fde/', id: 'fde' },
     { name: '项目', href: '#projects', id: 'projects' },
     { name: '思考', href: '#thoughts', id: 'thoughts' },
     { name: '关于我', href: '#about', id: 'about' },
@@ -39,6 +40,15 @@ export const Navigation = ({ className = "" }) => {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     setIsMobileMenuOpen(false);
+  };
+
+  // 站内二级页直接跳转，其余平滑滚动
+  const handleNavClick = (item) => {
+    if (item.href.startsWith('/')) {
+      window.location.assign(item.href);
+      return;
+    }
+    scrollToSection(item.id);
   };
 
   const navVariants = {
@@ -104,7 +114,7 @@ export const Navigation = ({ className = "" }) => {
           {navItems.map((item, index) => (
             <motion.button
               key={item.id}
-              onClick={() => scrollToSection(item.id)}
+              onClick={() => handleNavClick(item)}
               className="nav-item relative group"
               style={{
                 fontFamily: 'Inter, sans-serif',
@@ -172,7 +182,7 @@ export const Navigation = ({ className = "" }) => {
               {navItems.map((item, index) => (
                 <motion.button
                   key={item.id}
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => handleNavClick(item)}
                   className="text-left px-4 py-2 rounded-lg hover:bg-[#433E38]/20 transition-colors"
                   style={{
                     fontFamily: 'Inter, sans-serif',

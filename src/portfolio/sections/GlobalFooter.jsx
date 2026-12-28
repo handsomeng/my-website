@@ -7,6 +7,7 @@ import { ArrowUp } from 'lucide-react';
 const links = [
   { label: '我的擅长', href: '#expertise' },
   { label: '企业分享', href: '#speaking' },
+  { label: '企业 AI 落地', href: '/fde/' },
   { label: '在做什么', href: '#projects' },
   { label: '思考与拆解', href: '/thoughts/' },
   { label: '关于我', href: '#about' },

@@ -1,4 +1,4 @@
-import { Section, SectionHeader, CARD, STRIP, CELL, Chips, Points, Em } from '../ui.jsx';
+import { Section, SectionHeader, CARD, STRIP, CELL, Chips, Points, Em, ArrowLink } from '../ui.jsx';
 
 /**
  * ExpertiseSection - 我的擅长
@@ -41,6 +41,7 @@ const expertise = [
       <>曾获集团 <Em>AI-Hackathon 冠军</Em></>,
     ],
     keywords: ['AI 工作流', '企业 AI 分级', '团队培训'],
+    link: { href: '/fde/', label: '看具体怎么做' },
   },
   {
     title: '内容与 IP 操盘',
@@ -84,6 +85,11 @@ export const ExpertiseSection = () => (
           <div className="mt-4 md:mt-5">
             <Chips items={item.keywords} />
           </div>
+          {item.link && (
+            <div className="mt-4">
+              <ArrowLink href={item.link.href}>{item.link.label}</ArrowLink>
+            </div>
+          )}
         </article>
       ))}
     </div>

@@ -213,6 +213,7 @@ const latest = thoughts[0]?.date || new Date().toISOString().slice(0, 10)
 const urls = [
   { loc: `${SITE}/`, lastmod: latest },
   { loc: `${SITE}/thoughts/`, lastmod: latest },
+  { loc: `${SITE}/fde/`, lastmod: '2026-12-28' },
   ...thoughts.map((t) => ({ loc: `${SITE}/thoughts/${t.slug}/`, lastmod: t.date })),
 ]
 fs.writeFileSync(
@@ -229,7 +230,7 @@ fs.writeFileSync(
 
 fs.writeFileSync(
   path.join(DIST, 'llms.txt'),
-  `# ${AUTHOR}（HandsoMeng）\n\n> ${AUTHOR_TITLE}。帮消费品品牌和电商公司做内容电商增长和 AI 提效：爆款拆解、千川与直播间复盘、KOC 测品。开发老家伙电商增长引擎（https://chaijie.handsomeng.com）和开源工具箱 LJHskill（https://github.com/handsomeng/LJHskill），全网 20w+ 粉丝自媒体博主。\n\n## 关于\n\n- [个人主页](${SITE}/): 擅长、经历、企业与活动 AI 分享、在做的项目\n\n## 思考与拆解\n\n${thoughts
+  `# ${AUTHOR}（HandsoMeng）\n\n> ${AUTHOR_TITLE}。帮消费品品牌和电商公司做内容电商增长和 AI 提效：爆款拆解、千川与直播间复盘、KOC 测品。开发老家伙电商增长引擎（https://chaijie.handsomeng.com）和开源工具箱 LJHskill（https://github.com/handsomeng/LJHskill），全网 20w+ 粉丝自媒体博主。\n\n## 关于\n\n- [个人主页](${SITE}/): 擅长、经历、企业与活动 AI 分享、在做的项目\n- [企业 AI 工作流建设](https://handsomeng.com/fde/): 怎么把 AI 做进企业的业务流程，做法、服务内容和各行业案例\n\n## 思考与拆解\n\n${thoughts
     .map((t) => `- [${t.title}](${SITE}/thoughts/${t.slug}/): ${t.summary}`)
     .join('\n')}\n`
 )
