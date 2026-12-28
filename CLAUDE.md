@@ -29,3 +29,4 @@
 2026-12-28 15:05 /fde/cases/ 截图和文字换成食品行业演示数据；/fde/ 首个案例只写「消费品集团」。已发阿里云，GitHub 等瀚森哥看过线上再推。
 2026-12-28 15:07 新增 /fde/training/ 企业内训页（TrainingPage.jsx），/fde/ 全天内训卡加入口，路由、预渲染、sitemap、llms.txt 同步。已发阿里云。
 2026-12-28 15:20 主页与 /fde/ 三页打通：ui.jsx 加 Crumbs 路径条和 NextPages 底部导航；/fde/cases/ 从此站内有入口，仍 noindex。已发阿里云，GitHub 未推。
+2026-12-28 15:56 /fde/cases/ 改为讲意义：四格索引替换数字、每节加意义大字和原来/现在两卡、全页文案更新，两页底部说明同步。已发阿里云，GitHub 未推。

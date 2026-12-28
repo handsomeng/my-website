@@ -131,7 +131,7 @@ const faqs = [
 
 const nextPages = [
   { label: '返回', title: '企业 AI 工作流建设', text: '怎么做、怎么合作、服务过的企业', href: '/fde/', back: true },
-  { label: '接着看', title: '做过的系统', text: '四条业务线的系统，每张界面截图都能点开看', href: '/fde/cases/' },
+  { label: '接着看', title: '做过的系统', text: '四套系统，各解决了生意上的什么问题', href: '/fde/cases/' },
 ];
 
 /** 高亮卡片左上角的绿色渐变 */

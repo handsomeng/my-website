@@ -124,7 +124,7 @@ const photos = [
 ];
 
 const nextPages = [
-  { label: '接着看', title: '做过的系统', text: '四条业务线的系统，每张界面截图都能点开看', href: '/fde/cases/' },
+  { label: '接着看', title: '做过的系统', text: '四套系统，各解决了生意上的什么问题', href: '/fde/cases/' },
   { label: '接着看', title: '企业 AI 内训', text: '五门课、课上的练习、怎么安排', href: '/fde/training/' },
 ];
 

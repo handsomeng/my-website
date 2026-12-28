@@ -50,7 +50,7 @@ const subPage = (route, title, desc, extraHead = '') => {
 subPage('/fde/', '企业 AI 工作流建设 · 郭瀚森', '以业务结果为目标，把 AI 嵌入工作流中。提高单点人效，加速业务迭代，沉淀高价值资产。')
 subPage('/fde/training/', '企业 AI 内训 · 郭瀚森', '用你们公司自己的活来练 AI。AI 办公、生图、生视频、内容电商、AI 编程入门，按岗位分场讲。')
 // 站内有入口，但不让搜索引擎收录：保留 noindex，不进 sitemap、llms.txt、RSS
-subPage('/fde/cases/', '做过的系统 · 郭瀚森', '抖音投放的数据循环、新品开发 ERP、海外达人与独立站、跨国数据打通。', '\n    <meta name="robots" content="noindex">')
+subPage('/fde/cases/', '做过的系统 · 郭瀚森', '给电商公司做的四套系统，各解决了生意上的什么问题：抖音投放、新品开发、海外增长、跨国数据。', '\n    <meta name="robots" content="noindex">')
 
 // public 里给 AI 看的改动记录和说明文件不对外发布
 for (const f of fs.readdirSync(DIST, { recursive: true })) {
