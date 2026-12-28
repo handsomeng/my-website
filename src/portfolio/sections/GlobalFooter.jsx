@@ -18,6 +18,7 @@ export const GlobalFooter = ({
   beianInfo = '京ICP备12345678号',
   showBackToTop = true,
   className = '',
+  base = '',
 }) => (
   <footer className={`mt-8 border-t border-[#272624] px-6 ${className}`}>
     <div className="mx-auto max-w-6xl py-10 md:py-12">
@@ -36,7 +37,7 @@ export const GlobalFooter = ({
         <div className="flex flex-col gap-4 md:items-end">
           <nav aria-label="页脚导航" className="flex flex-wrap gap-x-6 gap-y-2 text-[13.5px]">
             {links.map((l) => (
-              <a key={l.label} href={l.href} className="text-[#C4C5BB] transition-colors hover:text-[#F2F1EA]">
+              <a key={l.label} href={l.href.startsWith('#') ? `${base}${l.href}` : l.href} className="text-[#C4C5BB] transition-colors hover:text-[#F2F1EA]">
                 {l.label}
               </a>
             ))}

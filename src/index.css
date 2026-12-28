@@ -31,12 +31,13 @@ html {
   scroll-padding-top: 72px;
 }
 
-html {
+/* main.jsx 在页面加载完后才加 data-smooth */
+html[data-smooth] {
   scroll-behavior: smooth;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html[data-smooth] {
     scroll-behavior: auto;
   }
 }

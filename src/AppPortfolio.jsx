@@ -1,5 +1,6 @@
 import { PortfolioApp } from './portfolio';
 import thoughtsIndex from './generated/thoughts.json';
+import { socialLinks, footerInfo } from './portfolio/siteData.js';
 
 /**
  * AppPortfolio - 个人网页应用
@@ -15,36 +16,6 @@ function AppPortfolio() {
     email: "martinwm2011@hotmail.com",
     location: "杭州 / 北京"
   };
-
-  // 社交媒体链接配置
-  const socialLinks = [
-    {
-      name: '公众号',
-      description: '关注我的公众号',
-      content: '蒙在鼓里',
-      icon: 'MessageCircle',
-      qrCode: '/images/qrcodes/wechat-public.png'
-    },
-    {
-      name: '微信',
-      description: '添加微信好友',
-      content: 'DamonWang1993',
-      icon: 'Phone',
-      qrCode: '/images/qrcodes/wechat-friend.png'
-    },
-    {
-      name: '即刻',
-      description: '即刻 App 关注我',
-      content: 'HandsoMeng',
-      icon: 'Zap'
-    },
-    {
-      name: '邮箱',
-      description: '发送邮件联系',
-      content: 'martinwm2011@hotmail.com',
-      icon: 'Mail'
-    }
-  ];
 
   // 工作经历
   const timelineData = [
@@ -197,12 +168,6 @@ function AppPortfolio() {
     { title: 'OpenClaw 城市活动特邀主讲', detail: '杭州西湖站，现场 150+ 开发者、创业者和企业代表。' },
     { title: '全网 20w+ 粉丝', detail: '抖音单条 600w+ 播放，单月播放量破 2000w。' }
   ];
-
-  // 版权信息
-  const footerInfo = {
-    copyright: "© 2026 郭瀚森",
-    beianInfo: "京ICP备2025130132号-1"
-  };
 
   return (
     <PortfolioApp

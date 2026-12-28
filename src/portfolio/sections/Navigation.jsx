@@ -6,7 +6,8 @@ import { Menu, X } from 'lucide-react';
  * Navigation - 顶部导航栏
  * 固定在页面顶部，提供快速导航到各个模块的功能
  */
-export const Navigation = ({ className = "" }) => {
+// 子页面传 base="/"（锚点和首页跳回主页）和 current（当前页的导航 id）
+export const Navigation = ({ className = "", base = "", current = "" }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -44,8 +45,17 @@ export const Navigation = ({ className = "" }) => {
 
   // 站内二级页直接跳转，其余平滑滚动
   const handleNavClick = (item) => {
+    // 点当前页回到本页顶部
+    if (item.id === current) {
+      scrollToSection('home');
+      return;
+    }
     if (item.href.startsWith('/')) {
       window.location.assign(item.href);
+      return;
+    }
+    if (base) {
+      window.location.assign(item.id === 'home' ? base : `${base}${item.href}`);
       return;
     }
     scrollToSection(item.id);
@@ -91,7 +101,7 @@ export const Navigation = ({ className = "" }) => {
         {/* Logo / 品牌名 */}
         <motion.div
           className="flex items-center cursor-pointer"
-          onClick={() => scrollToSection('home')}
+          onClick={() => (base ? window.location.assign(base) : scrollToSection('home'))}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -116,20 +126,21 @@ export const Navigation = ({ className = "" }) => {
               key={item.id}
               onClick={() => handleNavClick(item)}
               className="nav-item relative group"
+              aria-current={item.id === current ? 'page' : undefined}
               style={{
                 fontFamily: 'Inter, sans-serif',
                 fontWeight: 400,
                 fontSize: '14px',
                 lineHeight: 1.4,
                 letterSpacing: '0.01em',
-                color: '#CBCCC4',
+                color: item.id === current ? '#F2F1EA' : '#CBCCC4',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
                 transition: 'color 0.3s ease'
               }}
               whileHover={{ 
-                color: '#E9EBDF',
+                color: item.id === current ? '#F2F1EA' : '#E9EBDF',
                 transition: { duration: 0.2 }
               }}
               initial={false}
@@ -184,13 +195,14 @@ export const Navigation = ({ className = "" }) => {
                   key={item.id}
                   onClick={() => handleNavClick(item)}
                   className="text-left px-4 py-2 rounded-lg hover:bg-[#433E38]/20 transition-colors"
+                  aria-current={item.id === current ? 'page' : undefined}
                   style={{
                     fontFamily: 'Inter, sans-serif',
                     fontWeight: 400,
                     fontSize: '16px',
                     lineHeight: 1.4,
                     letterSpacing: '0.01em',
-                    color: '#CBCCC4',
+                    color: item.id === current ? '#F2F1EA' : '#CBCCC4',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer'
@@ -201,7 +213,7 @@ export const Navigation = ({ className = "" }) => {
                     x: 0,
                     transition: { delay: index * 0.05 }
                   }}
-                  whileHover={{ color: '#E9EBDF' }}
+                  whileHover={{ color: item.id === current ? '#F2F1EA' : '#E9EBDF' }}
                 >
                   {item.name}
                 </motion.button>
