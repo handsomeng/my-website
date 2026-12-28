@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Section, SectionHeader, CARD, STRIP, CELL, Em, ArrowLink } from './ui.jsx';
+import { Section, SectionHeader, CARD, STRIP, CELL, Em, ArrowLink, Crumbs, NextPages } from './ui.jsx';
 import { FxLayer } from './FxLayer.jsx';
 import { Navigation, FloatingSocial, GlobalFooter } from './sections';
 import { socialLinks, footerInfo } from './siteData.js';
@@ -102,6 +102,11 @@ const products = [
   },
 ];
 
+const nextPages = [
+  { label: '返回', title: '企业 AI 工作流建设', text: '怎么做、怎么合作、服务过的企业', href: '/fde/', back: true },
+  { label: '接着看', title: '企业 AI 内训', text: '五门课、课上的练习、怎么安排', href: '/fde/training/' },
+];
+
 /** 高亮卡片左上角的绿色渐变 */
 const Glow = () => (
   <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_0%_0%,rgba(127,168,147,0.11),transparent_65%)]" />
@@ -110,7 +115,8 @@ const Glow = () => (
 const Hero = () => (
   <section id="home" className="px-6 pb-8 pt-28 md:pb-12 md:pt-40">
     <div className="mx-auto max-w-6xl">
-      <h1 className="text-[clamp(1.5rem,7.6vw,2.125rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-[#F2F1EA] md:text-[3rem] lg:text-[3.25rem]">
+      <Crumbs items={[{ label: '主页', href: '/' }, { label: '企业 AI', href: '/fde/' }]} current="做过的系统" />
+      <h1 className="mt-5 text-[clamp(1.5rem,7.6vw,2.125rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-[#F2F1EA] md:text-[3rem] lg:text-[3.25rem]">
         我给电商公司做的系统
       </h1>
       <p className="mt-6 max-w-[46rem] text-[15px] leading-[1.85] text-[#B5B6AC] md:text-[16px]">
@@ -330,6 +336,7 @@ export const CasesPage = () => {
       ))}
       <Products />
       <Contact />
+      <NextPages items={nextPages} />
       <Viewer shot={shot} onClose={() => setShot(null)} />
 
       <GlobalFooter copyright={footerInfo.copyright} beianInfo={footerInfo.beianInfo} base="/" />

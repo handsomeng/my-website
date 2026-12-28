@@ -25,7 +25,7 @@ const template = fs.readFileSync(indexPath, 'utf8')
 if (!template.includes('<!--app-html-->')) throw new Error('dist/index.html 里找不到 <!--app-html--> 占位')
 fs.writeFileSync(indexPath, template.replace('<!--app-html-->', () => render()))
 
-// /fde/ 和 /fde/cases/：同一份模板，换掉 head 里首页的信息
+// /fde/、/fde/training/ 和 /fde/cases/：同一份模板，换掉 head 里首页的信息
 const swap = (html, re, value, route) => {
   if (!re.test(html)) throw new Error(`${route} 页面没替换到：${re}`)
   return html.replace(re, () => value)
@@ -48,7 +48,8 @@ const subPage = (route, title, desc, extraHead = '') => {
   fs.writeFileSync(path.join(DIST, route, 'index.html'), html)
 }
 subPage('/fde/', '企业 AI 工作流建设 · 郭瀚森', '以业务结果为目标，把 AI 嵌入工作流中。提高单点人效，加速业务迭代，沉淀高价值资产。')
-// 只凭链接访问：不进 sitemap、llms.txt、RSS，也不让搜索引擎收录
+subPage('/fde/training/', '企业 AI 内训 · 郭瀚森', '用你们公司自己的活来练 AI。AI 办公、生图、生视频、内容电商、AI 编程入门，按岗位分场讲。')
+// 站内有入口，但不让搜索引擎收录：保留 noindex，不进 sitemap、llms.txt、RSS
 subPage('/fde/cases/', '做过的系统 · 郭瀚森', '抖音投放的数据循环、新品开发 ERP、海外达人与独立站、跨国数据打通。', '\n    <meta name="robots" content="noindex">')
 
 // public 里给 AI 看的改动记录和说明文件不对外发布
@@ -240,6 +241,7 @@ const urls = [
   { loc: `${SITE}/`, lastmod: latest },
   { loc: `${SITE}/thoughts/`, lastmod: latest },
   { loc: `${SITE}/fde/`, lastmod: '2026-12-28' },
+  { loc: `${SITE}/fde/training/`, lastmod: '2026-12-28' },
   ...thoughts.map((t) => ({ loc: `${SITE}/thoughts/${t.slug}/`, lastmod: t.date })),
 ]
 fs.writeFileSync(
@@ -256,7 +258,7 @@ fs.writeFileSync(
 
 fs.writeFileSync(
   path.join(DIST, 'llms.txt'),
-  `# ${AUTHOR}（HandsoMeng）\n\n> ${AUTHOR_TITLE}。帮消费品品牌和电商公司做内容电商增长和 AI 提效：爆款拆解、千川与直播间复盘、KOC 测品。开发老家伙电商增长引擎（https://chaijie.handsomeng.com）和开源工具箱 LJHskill（https://github.com/handsomeng/LJHskill），全网 20w+ 粉丝自媒体博主。\n\n## 关于\n\n- [个人主页](${SITE}/): 擅长、经历、企业与活动 AI 分享、在做的项目\n- [企业 AI 工作流建设](https://handsomeng.com/fde/): 怎么把 AI 做进企业的业务流程，做法、服务内容和各行业案例\n\n## 思考与拆解\n\n${thoughts
+  `# ${AUTHOR}（HandsoMeng）\n\n> ${AUTHOR_TITLE}。帮消费品品牌和电商公司做内容电商增长和 AI 提效：爆款拆解、千川与直播间复盘、KOC 测品。开发老家伙电商增长引擎（https://chaijie.handsomeng.com）和开源工具箱 LJHskill（https://github.com/handsomeng/LJHskill），全网 20w+ 粉丝自媒体博主。\n\n## 关于\n\n- [个人主页](${SITE}/): 擅长、经历、企业与活动 AI 分享、在做的项目\n- [企业 AI 工作流建设](https://handsomeng.com/fde/): 怎么把 AI 做进企业的业务流程，做法、服务内容和各行业案例\n- [企业 AI 内训](https://handsomeng.com/fde/training/): 五门课、课上的练习、怎么安排\n\n## 思考与拆解\n\n${thoughts
     .map((t) => `- [${t.title}](${SITE}/thoughts/${t.slug}/): ${t.summary}`)
     .join('\n')}\n`
 )

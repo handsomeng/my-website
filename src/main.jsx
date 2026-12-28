@@ -3,12 +3,17 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import AppPortfolio from './AppPortfolio.jsx'
 import FdePage from './portfolio/FdePage.jsx'
 import CasesPage from './portfolio/CasesPage.jsx'
+import TrainingPage from './portfolio/TrainingPage.jsx'
 import './index.css'
 
 const root = document.getElementById('root')
 // 判断方式和 entry-server.jsx 一致
 const path = window.location.pathname
-const Page = path.startsWith('/fde/cases') ? CasesPage : path.startsWith('/fde') ? FdePage : AppPortfolio
+// 二级页 /fde 放最后判断，它是两个三级页的前缀
+const Page = path.startsWith('/fde/training') ? TrainingPage
+  : path.startsWith('/fde/cases') ? CasesPage
+  : path.startsWith('/fde') ? FdePage
+  : AppPortfolio
 const app = (
   <StrictMode>
     <Page />

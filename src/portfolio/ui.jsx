@@ -81,3 +81,42 @@ export const ArrowLink = ({ href, children }) => (
     <span aria-hidden="true" className="transition-transform group-hover/al:translate-x-0.5">→</span>
   </a>
 );
+
+/** 路径条：上级可点，当前页用绿色小标签 */
+export const Crumbs = ({ items, current }) => (
+  <nav aria-label="当前位置">
+    <ol className="flex items-center gap-2 whitespace-nowrap">
+      {items.map((it) => (
+        <li key={it.href} className="flex items-center gap-2">
+          {/* 上下内边距加大点击区域，负外边距抵消，视觉间距不变 */}
+          <a href={it.href} className="-my-2 inline-block py-2 text-[13px] text-[#A9A9A0] transition-colors hover:text-[#F2F1EA]">
+            {it.label}
+          </a>
+          <span aria-hidden="true" className="text-[13px] text-[#5A5650]">/</span>
+        </li>
+      ))}
+      <li aria-current="page">
+        <Chip tone="accent">{current}</Chip>
+      </li>
+    </ol>
+  </nav>
+);
+
+/** 页面最底部的两格导航，整格可点；back 表示返回上级 */
+export const NextPages = ({ items }) => (
+  <div className="px-6 pb-4 md:-mt-6">
+    <div className={`${STRIP} mx-auto max-w-6xl md:grid-cols-2`}>
+      {items.map((p) => (
+        <a key={p.href} href={p.href} className={`${CELL} group block p-5 md:p-6`}>
+          <span className="block text-[12.5px] text-[#8B867F]">{p.label}</span>
+          <span className="mt-1.5 flex items-center gap-1.5 text-[17px] font-semibold leading-snug text-[#F2F1EA] transition-colors group-hover:text-[#9CC7B0]">
+            {p.back && <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>}
+            {p.title}
+            {!p.back && <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>}
+          </span>
+          <span className="mt-2 block text-[14px] leading-[1.7] text-[#A9A9A0]">{p.text}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+);

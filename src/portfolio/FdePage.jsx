@@ -1,4 +1,4 @@
-import { Section, SectionHeader, CARD, STRIP, CELL, Chip, Chips, Points, Em, ArrowLink } from './ui.jsx';
+import { Section, SectionHeader, CARD, STRIP, CELL, Chips, Points, Em, ArrowLink, Crumbs, NextPages } from './ui.jsx';
 import { FxLayer } from './FxLayer.jsx';
 import { Navigation, FloatingSocial, GlobalFooter } from './sections';
 import { socialLinks, footerInfo } from './siteData.js';
@@ -61,6 +61,7 @@ const plans = [
       ['适合', '团队还停在「会聊天」，想让大家真正用 AI 干活，包括零基础学 AI 编程'],
       ['你会拿到', '围绕团队真实任务现场实操，每人带走一个能用的小工作流'],
     ],
+    link: { href: '/fde/training/', text: '看内训讲什么' },
   },
   {
     title: 'AI 工作流诊断 + 落地',
@@ -71,6 +72,7 @@ const plans = [
       ['你会拿到', '一套跑在你业务上的 AI 工作流、岗位 SOP，加一个会用、会改的团队'],
     ],
     highlight: true,
+    link: { href: '/fde/cases/', text: '看做过的系统' },
   },
 ];
 
@@ -121,6 +123,11 @@ const photos = [
   { src: '/images/fde/event-7.webp', width: 720, height: 540, alt: 'AI 分享现场' },
 ];
 
+const nextPages = [
+  { label: '接着看', title: '做过的系统', text: '四条业务线的系统，每张界面截图都能点开看', href: '/fde/cases/' },
+  { label: '接着看', title: '企业 AI 内训', text: '五门课、课上的练习、怎么安排', href: '/fde/training/' },
+];
+
 /** 高亮卡片左上角的绿色渐变 */
 const Glow = () => (
   <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_0%_0%,rgba(127,168,147,0.11),transparent_65%)]" />
@@ -132,7 +139,7 @@ const Hero = () => (
   <section id="home" className="px-6 pb-8 pt-28 md:pb-12 md:pt-40">
     <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-7">
-        <Chip tone="accent">企业 AI 工作流建设</Chip>
+        <Crumbs items={[{ label: '主页', href: '/' }]} current="企业 AI 工作流建设" />
         <h1 className="mt-5 text-[clamp(1.5rem,8.2vw,2.125rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-[#F2F1EA] md:text-[3rem] lg:text-[3.25rem]">
           <span className="block whitespace-nowrap">以业务结果为目标，</span>
           {/* 首屏标题的扫光把文字填充设成了透明，这一行单独指定填充色保住绿色 */}
@@ -145,7 +152,8 @@ const Hero = () => (
           <a href="#contact" className="inline-flex items-center rounded-full bg-[#E9EBDF] px-6 py-2.5 text-[14px] font-medium text-[#151515] transition-colors hover:bg-[#9CC7B0]">
             聊聊你的业务
           </a>
-          <ArrowLink href="#cases">看服务过的企业</ArrowLink>
+          <ArrowLink href="/fde/cases/">看做过的系统</ArrowLink>
+          <ArrowLink href="/fde/training/">看内训讲什么</ArrowLink>
         </div>
       </div>
       <figure className="lg:col-span-5">
@@ -250,6 +258,11 @@ const Plans = () => (
               </div>
             ))}
           </dl>
+          {p.link && (
+            <div className="relative mt-auto pt-5">
+              <ArrowLink href={p.link.href}>{p.link.text}</ArrowLink>
+            </div>
+          )}
         </article>
       ))}
     </div>
@@ -344,6 +357,7 @@ export const FdePage = () => (
     <Plans />
     <Cases />
     <Contact />
+    <NextPages items={nextPages} />
 
     <GlobalFooter copyright={footerInfo.copyright} beianInfo={footerInfo.beianInfo} base="/" />
   </div>
