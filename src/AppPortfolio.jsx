@@ -10,7 +10,7 @@ function AppPortfolio() {
   const personalInfo = {
     name: "郭瀚森",
     tagline: "专注互联网 / 电商 / AI / 增长",
-    taglineTags: ["电商 AI 增长顾问", "腾讯云官方合作讲师", "20w 粉博主", "敞开酒馆合伙人"],
+    taglineTags: ["电商 AI 增长顾问", "腾讯云官方合作 AI 讲师", "20w 粉博主", "敞开酒馆合伙人"],
     avatarSrc: "/images/avatar-2026.jpg",
     email: "martinwm2011@hotmail.com",
     location: "杭州 / 北京"
@@ -192,7 +192,7 @@ function AppPortfolio() {
   // 认可：评价原话（拿到本人同意后再加）和公开头衔
   const quotes = [];
   const credentials = [
-    { title: '腾讯云官方合作讲师', detail: '' },
+    { title: '腾讯云官方合作 AI 讲师', detail: '' },
     { title: '集团 AI-Hackathon 冠军', detail: '0 编程基础用 AI 做出 2 个上架 App，这个网站也是 AI 写的。' },
     { title: 'OpenClaw 城市活动特邀主讲', detail: '杭州西湖站，现场 150+ 开发者、创业者和企业代表。' },
     { title: '全网 20w+ 粉丝', detail: '抖音单条 600w+ 播放，单月播放量破 2000w。' }
